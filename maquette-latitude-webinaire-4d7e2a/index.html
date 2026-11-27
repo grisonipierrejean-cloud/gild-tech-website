@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette · Webinaire du 6 décembre · Académie Latitude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#01193D;--deep:#010F27;--panel:#04204A;--line:#183A66;--text:#FEFCF9;--muted:#B9C8DA;--acc:#0AECD3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Figtree,ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.tag{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag.acc{color:var(--acc)}
+h1,h2,h3{font-family:Montserrat,ui-sans-serif,sans-serif;font-weight:700;margin:0}
+.strip{background:var(--deep);text-align:center;padding:6px 12px}
+.strip .tag{font-size:11px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+header img{height:38px;width:auto;display:block}
+.ghost{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--acc);border-radius:999px;color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+.hero{position:relative;padding-top:20px}
+.num{position:absolute;right:-62px;top:10px;font-family:Montserrat,sans-serif;font-weight:800;font-size:176px;line-height:.78;letter-spacing:-.06em;color:var(--acc);pointer-events:none;user-select:none}
+.cols{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.kick{max-width:8.4em;min-height:122px;font-size:16px;line-height:1.4;color:var(--text);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}
+.kick b{font-weight:600}
+h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin-top:18px}
+h1 .q{color:var(--acc)}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.45;color:var(--muted);max-width:31em}
+.lead b{color:var(--text);font-weight:600}
+.when{margin:14px 0 0;font-weight:600;font-size:16px}
+form{display:flex;flex-direction:column;gap:12px}
+label,.lbl{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],input[type=email]{width:100%;height:48px;border:1px solid #2A4F80;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;color:var(--text);background:var(--deep)}
+.choices{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:999px;background:var(--acc);color:var(--deep);font:inherit;font-weight:600;font-size:16px;cursor:pointer;padding:6px 18px;text-decoration:none}
+.legal{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.legal a{color:var(--muted)}
+.side{display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.cover{flex:0 0 92px;height:122px;background:var(--text);color:var(--bg);border-radius:4px;padding:10px 9px;display:flex;flex-direction:column;justify-content:space-between;font-family:Montserrat,sans-serif;font-weight:700}
+.cover small{font-size:6.5px;letter-spacing:.14em}
+.cover strong{font-size:34px;line-height:.9;letter-spacing:-.04em;font-weight:800;display:block}
+.cover span{font-size:9px;line-height:1.15;display:block;margin-top:3px}
+.cover i{display:block;height:3px;width:26px;background:var(--acc)}
+.side p{margin:0;font-size:16px;line-height:1.45;color:var(--muted)}
+.side p b{color:var(--text);font-weight:600}
+.facts{display:none}
+section{margin-top:72px}
+h2{font-size:28px;line-height:1.12;letter-spacing:-.02em;margin-top:12px}
+.sub{margin:10px 0 0;color:var(--muted);max-width:34em}
+.ql{list-style:none;margin:18px 0 0;padding:0;max-width:860px}
+.ql li{display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.3}
+.ql li>.n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6F87AB}
+.ql li.on>.n{color:var(--acc)}
+.ql li.hot{font-weight:600}
+.ql li.hot>.n{font-weight:500}
+.red{display:flex;flex-wrap:nowrap;gap:8px 10px;align-items:center;color:#8FA5C4;white-space:nowrap}
+.red i{flex:1 1 30px;min-width:24px;max-width:var(--w,220px);height:1.05em;background:#12325E;display:block}
+.red em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6F87AB;white-space:nowrap}
+.video{aspect-ratio:16/9;max-width:820px;background:var(--panel);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;gap:10px}
+.video .play{width:54px;height:54px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center}
+.video strong{font-family:Montserrat,sans-serif;font-size:19px;letter-spacing:-.015em}
+.people{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px;max-width:920px}
+.person{padding:22px 0;border-top:1px solid var(--line)}
+.person:last-child{border-bottom:1px solid var(--line)}
+.person .top{display:flex;gap:14px;align-items:center}
+.mono{flex:0 0 52px;height:52px;border-radius:50%;border:1px solid #2A4F80;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;color:var(--acc)}
+.person h3{font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.person .role{font-size:14px;color:var(--muted);margin-top:2px}
+.person p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.5;max-width:34em}
+.last{border-top:1px solid var(--line);padding-top:36px}
+.last h2{font-size:28px;max-width:16em;margin:0 0 22px}
+.last .btn{display:inline-flex;padding:6px 28px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;line-height:1.5;color:var(--muted)}
+@media (min-width:861px){
+ .hero{padding-top:56px}
+ .num{font-size:300px;right:auto;left:270px;top:44px}
+ .cols{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:start}
+ .kick{max-width:13em;min-height:0;font-size:19px;padding-bottom:0}
+ h1{font-size:54px;line-height:1.08;margin-top:176px;text-indent:-.62em}
+ .lead{font-size:20px}
+ .when{font-size:17px}
+ .right{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:32px;position:relative}
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .choices .btn{padding:6px 8px;font-size:15.5px}
+ .facts{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:14px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+ .facts div{font-weight:600;font-size:15px;line-height:1.35}
+ .facts .tag{display:block;margin-bottom:4px;font-weight:400}
+ section{margin-top:112px}
+ h2{font-size:40px;letter-spacing:-.025em}
+ .ql li{font-size:21px;padding:20px 0}
+ .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+ .person:last-child{border-bottom:0}
+ .people{border-bottom:1px solid var(--line)}
+ .last h2{font-size:40px}
+}
+</style>
+</head>
+<body>
+<div class="strip"><span class="tag">Maquette GILD-TECH · formulaire inactif</span></div>
+<header><div class="wrap"><img src="logo-latitude.png" alt="Académie Latitude"><a class="ghost" href="#inscription">Je réserve ma place</a></div></header>
+
+<main class="wrap">
+<div class="hero">
+<div class="num" aria-hidden="true">07</div>
+<div class="cols">
+<div class="left">
+<p class="kick"><span>Avant d’investir dans une PME, <b>dix questions.</b> Voici la septième.</span></p>
+<h1><span class="q">«&nbsp;</span>Et si les choses<br>tournent mal&#8239;?<span class="q">&nbsp;»</span></h1>
+<p class="lead">Les neuf autres, <b>dimanche 6&nbsp;décembre à 18&nbsp;h</b>. En direct, en ligne, gratuit.</p>
+</div>
+<div class="right">
+<form id="inscription" onsubmit="return false">
+<div><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name"></div>
+<div><label for="email">Adresse email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+<div><span class="lbl">Je réserve ma place</span>
+<div class="choices"><button type="button" class="btn">Je veux investir</button><button type="button" class="btn">Je cherche des fonds</button></div></div>
+<p class="legal">Vous cherchez des fonds&nbsp;? Ce sont les questions qu’on vous posera. Le guide vous est offert dès l’inscription. Formation uniquement, aucun conseil en investissement personnalisé. <a href="#">Politique de confidentialité</a>.</p>
+</form>
+<div class="side"><div class="cover" aria-hidden="true"><small>ACADÉMIE LATITUDE</small><div><strong>10</strong><span>questions avant d’investir</span></div><i></i></div><p><b>Le guide PDF est offert</b> à l’inscription, dans la version qui vous concerne&nbsp;: investir, ou chercher des fonds.</p></div>
+<div class="facts"><div><span class="tag">Date</span>dim. 6&nbsp;décembre</div><div><span class="tag">Horaire</span>18&nbsp;h, Paris</div><div><span class="tag">Tarif</span>Gratuit</div></div>
+</div>
+</div>
+</div>
+
+<section>
+<span class="tag acc">Dimanche, en direct</span>
+<h2>Dix questions.<br>En voici quatre.</h2>
+<p class="sub">Les six autres sont dans le guide offert à l’inscription. David et Pascal les reprennent toutes en direct, puis répondent aux vôtres.</p>
+<ol class="ql">
+<li class="on"><span class="n">01</span><span>Qui porte le projet, et pourquoi vous&nbsp;?</span></li>
+<li><span class="n">02</span><span class="red">Quel problème <i style="--w:210px"></i><em>dimanche</em></span></li>
+<li class="on"><span class="n">03</span><span>Comment le projet gagne-t-il de l’argent&nbsp;?</span></li>
+<li><span class="n">04</span><span class="red">Où en <i style="--w:170px"></i><em>dimanche</em></span></li>
+<li><span class="n">05</span><span class="red">Quel montant <i style="--w:250px"></i><em>dimanche</em></span></li>
+<li><span class="n">06</span><span class="red">Sur quelles <i style="--w:230px"></i><em>dimanche</em></span></li>
+<li class="on hot"><span class="n">07</span><span>Que se passe-t-il si les choses tournent mal&nbsp;?</span></li>
+<li><span class="n">08</span><span class="red">Quelle part, <i style="--w:240px"></i><em>dimanche</em></span></li>
+<li class="on"><span class="n">09</span><span>Comment, et quand, l’investisseur récupère-t-il sa mise&nbsp;?</span></li>
+<li><span class="n">10</span><span class="red">Comment serai-je <i style="--w:200px"></i><em>dimanche</em></span></li>
+</ol>
+</section>
+
+<section>
+<div class="video"><div class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 2v16l13-8z" fill="#010F27"/></svg></div><strong>David et Pascal, en 45&nbsp;secondes</strong><span class="tag">Vidéo à tourner</span></div>
+</section>
+
+<section>
+<span class="tag acc">Vos deux animateurs</span>
+<h2>Un investisseur et un entrepreneur, des deux côtés de la table</h2>
+<div class="people">
+<div class="person"><div class="top"><div class="mono" aria-hidden="true">DB</div><div><h3>David-Richard Bouchat</h3><div class="role">Cofondateur · Investissement et structuration financière</div></div></div><p>Finance, immobilier, private equity. Administrateur et associé d’une société de gestion d’un fonds d’investissement luxembourgeois, puis fondateur d’une coopérative d’investissement participatif.</p></div>
+<div class="person"><div class="top"><div class="mono" aria-hidden="true">PN</div><div><h3>Pascal Notermans</h3><div class="role">Cofondateur · Direction opérationnelle et transformation digitale</div></div></div><p>Un parcours dans la création et la direction d’entreprises.</p></div>
+</div>
+</section>
+
+<section class="last">
+<h2>Dimanche 6&nbsp;décembre, 18&nbsp;h.<br>Dix questions, deux animateurs, et les vôtres en direct.</h2>
+<a class="btn" href="#inscription">Je réserve ma place gratuite</a>
+</section>
+
+<footer>Les contenus de l’Académie Latitude sont pédagogiques et ne constituent pas un conseil en investissement personnalisé. Académie Latitude · info@latitude-academie.eu<br><span class="tag" style="font-size:11px">Maquette de travail réalisée par GILD-TECH · formulaire inactif · textes à valider</span></footer>
+</main>
+</body>
+</html>
