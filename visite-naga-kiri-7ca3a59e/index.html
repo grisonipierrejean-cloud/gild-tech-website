@@ -1,108 +1,293 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* trailing slash needed for relative paths */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<script src="loadguard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Naga Kiri, villa 15 · Visite</title>
-<meta name="claude:search" content="Visite interactive d'une villa tropicale à Koh Samui : on arrive devant la façade, on prend de la hauteur en drone, le toit se soulève et on choisit une pièce à explorer en glissant le doigt. Démonstration de visite immobilière en images de synthèse, façon visite virtuelle.">
+<title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Naga Kiri Villa 15 in Lamai, Koh Samui, in interactive 3D: fly over the roof, lift it, pick a room and look around inside.">
+
+
 <style>
-:root{--ink:#1d1c1a;--mute:#6f6a62;--line:#dcd6cc;--paper:#f6f3ee;--stone:#ebe6dd}
-*{box-sizing:border-box;margin:0;padding:0}
-html{color-scheme:light}
-html,body{background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 40px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0 16px;border-bottom:1px solid var(--line)}
-.brand{font:500 13px/1 -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.tag{font-size:12px;color:var(--mute)}
-.title{margin:22px 0 4px;font:400 40px/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
-.sub{color:var(--mute);font-size:14px;margin-bottom:18px}
-.facts{display:flex;gap:22px;margin:0 0 18px;font-size:13px;color:var(--mute)}
-.facts b{display:block;color:var(--ink);font:400 22px/1.1 Georgia,serif}
-.stage{position:relative;width:100%;aspect-ratio:4/3;background:#111;border-radius:14px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-@media(min-width:760px){.stage{aspect-ratio:16/9}.title{font-size:56px}}
-.stage img,.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.layer{opacity:0;transition:opacity .5s ease}
-.layer.on{opacity:1}
-.stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none;z-index:1}
-.cap,.top,.spot,.hint{z-index:2}
-.cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}
-.cap .where{color:#fff;font:400 18px/1.15 Georgia,serif;text-shadow:0 1px 12px rgba(0,0,0,.45)}
-.cap .where small{display:block;font:500 11px/1.4 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.btn{pointer-events:auto;border:0;border-radius:999px;padding:12px 18px;font:600 14px/1 -apple-system,sans-serif;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.18)}
-.btn.ghost{background:rgba(20,20,20,.55);color:#fff;backdrop-filter:blur(6px)}
-.top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
-.pill{pointer-events:auto;background:rgba(20,20,20,.55);color:#fff;border:0;border-radius:999px;padding:8px 12px;font:600 12px/1 -apple-system,sans-serif;backdrop-filter:blur(6px);cursor:pointer}
-.spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:rgba(20,20,20,.55);color:#fff;font:600 13px/30px -apple-system,sans-serif;text-align:center;cursor:pointer;display:none;backdrop-filter:blur(4px);box-shadow:0 0 0 6px rgba(255,255,255,.18)}
-.spot.show{display:block}
-.spot span{position:absolute;left:50%;top:40px;transform:translateX(-50%);white-space:nowrap;font:600 11px/1 -apple-system,sans-serif;background:rgba(255,255,255,.92);color:var(--ink);padding:5px 8px;border-radius:999px}
-.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font:600 13px/1 -apple-system,sans-serif;background:rgba(20,20,20,.55);padding:10px 14px;border-radius:999px;opacity:0;transition:opacity .4s;pointer-events:none}
-.hint.show{opacity:1}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
-.steps button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.steps button b{display:block;font:400 17px/1.2 Georgia,serif}
-.steps button small{color:var(--mute);font-size:12px}
-.steps button[aria-current=true]{border-color:var(--ink)}
-.note{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
-.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;background:#111}
+:root{--ml:clamp(22px,3.2vw,64px);--tx:243,246,250;--glass:rgba(10,12,17,.56);--line:rgba(255,255,255,.22);--fs:13px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:rgb(var(--tx));font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{all:unset;cursor:pointer;box-sizing:border-box}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+body.hot #c{cursor:pointer}
+/* soft dark at the top, the bottom and the left, like the reel */
+.shade{position:fixed;left:0;right:0;pointer-events:none;z-index:1;transition:opacity .6s ease}
+.shade.t{top:0;height:24vh;background:linear-gradient(rgba(4,5,8,.55),transparent)}
+.shade.b{bottom:0;height:42vh;background:linear-gradient(transparent,rgba(4,5,8,.34) 50%,rgba(4,5,8,.72))}
+.shade.l{top:0;bottom:0;right:auto;width:56vw;background:linear-gradient(90deg,rgba(4,5,8,.62),rgba(4,5,8,.25) 55%,transparent);opacity:0}
+body[data-stop=hero] .shade.l{opacity:1}
+.ui{position:fixed;z-index:5;transition:opacity .45s ease,transform .45s ease}
+.off{opacity:0!important;pointer-events:none!important}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.28)}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);transition:background .2s,color .2s,transform .12s}
+.pill:hover{background:rgba(255,255,255,.18)}
+.pill.fill{background:#fff;color:rgb(12,13,17);box-shadow:none}
+.pill.fill:hover{background:#e3e3e3}
+.pill:active{transform:scale(.95)}
+/* top bar: the three tabs in the middle, units and contact on the right (as in the reel) */
+.top{top:max(36px,env(safe-area-inset-top,0px));left:var(--ml);right:var(--ml);display:flex;align-items:center;justify-content:flex-end;gap:14px;pointer-events:none}
+.top>*{pointer-events:auto}
+.tabs{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,20,24,.44);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.tabs button{height:32px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;color:rgba(var(--tx),.86);display:inline-flex;align-items:center;transition:background .2s,color .2s}
+.tabs button:hover{background:rgba(255,255,255,.16)}
+.tabs button[aria-current=true]{background:#fff;color:rgb(12,13,17)}
+#lang span{opacity:.45;transition:opacity .2s}#lang span.on{opacity:1}#lang i{font-style:normal;opacity:.5;margin:0 .3em}
+.note{right:var(--ml);bottom:14px;max-width:min(520px,60vw);text-align:right;font-size:11px;line-height:1.35;color:rgba(var(--tx),.55);pointer-events:none}
+body:not([data-stop=hero]) .note{opacity:0}
+@media (max-height:520px){.note{display:none}}
+/* hero */
+.hero{left:var(--ml);bottom:max(64px,9vh);max-width:720px}
+.hero h1{margin:0;font-size:clamp(52px,4.8vw,92px);line-height:1.03;letter-spacing:-.01em}
+.hero h1 b{display:block;font-weight:700}.hero h1 span{display:block;font-weight:300}
+.hero p{margin:clamp(18px,2.2vh,30px) 0 0;font-size:clamp(16px,1.15vw,22px);line-height:1.38;color:rgba(var(--tx),.82);max-width:30em}
+.hero .pill{margin-top:clamp(18px,2.4vh,30px)}
+.hero hr{border:0;height:1px;background:rgba(var(--tx),.25);margin:clamp(20px,3vh,34px) 0 clamp(16px,2.4vh,26px);width:min(700px,100%)}
+.stats{display:flex;gap:0}
+.stats div{width:clamp(170px,13vw,250px)}
+.stats b{display:block;font-weight:500;font-size:clamp(26px,1.8vw,34px);line-height:1}
+.stats sup{font-size:.42em;margin-left:3px;vertical-align:super}
+.stats span{display:block;margin-top:10px;font-size:clamp(13px,.9vw,17px);line-height:1.3;color:rgba(var(--tx),.7)}
+/* the glass label that follows the mouse on the building (the reel's «Rooftop · Sky pool», «Level 5 · 8 homes») */
+.lbl{left:0;top:0;padding:10px 16px 11px;border-radius:15px;pointer-events:none;transition:opacity .18s ease;white-space:nowrap}
+.lbl b{display:block;font-weight:600;font-size:19px}
+.lbl span{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:15px;color:rgba(var(--tx),.86)}
+.lbl span::before{content:'';width:9px;height:9px;border-radius:50%;background:#fff}
+.lbl em{display:block;margin-top:6px;font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:.1em;color:rgba(var(--tx),.55)}
+/* levels on the right */
+.levels{right:var(--ml);top:50%;transform:translateY(-58%);display:flex;flex-direction:column;gap:6px;align-items:center}
+.levels button{min-width:96px;height:38px;padding:0 16px;display:grid;place-items:center;border-radius:19px;font-weight:600;font-size:13px;letter-spacing:.06em;color:rgba(var(--tx),.8);background:rgba(20,28,40,.43);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);transition:background .2s,color .2s}
+.levels button:hover{background:rgba(255,255,255,.18)}
+.levels button.on{background:#fff;color:rgb(12,13,17);box-shadow:none}
+.facts .w{grid-column:1/-1}
+.pin.tr::after{content:'';position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.5);animation:ring 2.4s ease-out infinite;pointer-events:none}
+/* the card at the bottom left */
+.fcard{left:var(--ml);bottom:max(56px,8vh);width:760px;max-width:calc(100vw - 2*var(--ml));border-radius:28px;padding:26px 30px 26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.fcard .k{font-weight:600;font-size:13px;color:rgba(var(--tx),.8);display:flex;gap:10px;align-items:center;min-height:16px}
+.fcard .k button:hover{color:#fff}
+.fcard .k2{margin-top:22px;font-weight:600;font-size:12px;color:rgba(var(--tx),.55)}
+.fcard .m{display:flex;align-items:center;gap:30px;margin-top:6px;min-height:58px;border-radius:12px}
+.fcard .m.go{cursor:pointer}
+.fcard .n{font-weight:700;font-size:66px;line-height:.86;letter-spacing:-.01em;min-width:2.05em;overflow:hidden;height:60px}
+.fcard .n:empty{display:none}
+.fcard .n span{display:block}
+.fcard .t b{display:block;font-weight:500;font-size:24px;line-height:1.15}
+.fcard .m.go .t b::after{content:'›';margin-left:10px;opacity:.55;font-weight:400}
+.fcard .t span{display:block;margin-top:8px;font-size:16px;color:rgba(var(--tx),.62)}
+.fcard .bt{display:flex;flex-direction:column;gap:14px;flex:none}
+.fcard .bt .pill{height:46px;min-width:150px}
+.roll{animation:roll .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes roll{from{transform:translateY(60%);opacity:0}}
+/* the card that follows the pins */
+.hc{left:0;top:0;width:300px;border-radius:20px;padding:8px 8px 14px;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.hc.off{transform:scale(.96)}
+.hc canvas{display:block;width:284px;height:190px;border-radius:13px;background:#111}
+.hc b{display:block;margin:14px 10px 0;font-weight:500;font-size:18px}
+.hc span{display:block;margin:5px 10px 0;font-size:14px;color:rgba(var(--tx),.66)}
+.hc em{display:block;margin:9px 10px 0;font-style:normal;font-weight:600;font-size:11px;letter-spacing:.04em;color:rgba(var(--tx),.52)}
+/* pins: the homes of level 5 (dark, the chosen one white) and the street (white) */
+.pin{position:fixed;z-index:4;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;background:rgba(16,17,22,.92);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);font-weight:600;font-size:18px;transition:opacity .4s,transform .2s,background .2s,color .2s}
+.pin::before{content:'';position:absolute;left:50%;top:100%;margin:-5px 0 0 -8px;border:8px solid transparent;border-top:12px solid rgba(16,17,22,.92);border-bottom:0;transition:border-color .2s}
+.pin:hover,.pin.hv{transform:scale(1.14)}
+.pin.on{background:#fff;color:rgb(12,13,17)}
+.pin.on::before{border-top-color:#fff}
+.pin.st{width:40px;height:40px;margin:-20px 0 0 -20px;background:#fff;color:rgb(12,13,17);font-size:17px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.pin.st::before{display:none}
+.pin.st::after{content:'';position:absolute;inset:-7px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.55);opacity:0;transition:opacity .2s}
+.pin.st.hv::after,.pin.st:hover::after{opacity:1;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+/* the home panel (the reel's card with the photo, the facts and the thumbnails) and the home list */
+.hp{top:max(36px,env(safe-area-inset-top,0px));left:var(--ml);width:clamp(360px,31vw,600px);max-height:calc(100vh - 2*max(36px,env(safe-area-inset-top,0px)));overflow:auto;border-radius:28px;padding:8px 8px 26px;scrollbar-width:none;transform-origin:left center}
+.hp::-webkit-scrollbar{display:none}
+/* on the right (homes on the left of the plan stay visible): narrower, and it stops above the corner of «Get this for your project» */
+.hp.r{left:auto;right:var(--ml);top:calc(max(36px,env(safe-area-inset-top,0px)) + 64px);width:clamp(320px,26vw,460px);max-height:calc(100vh - 100px - 270px);transform-origin:right center}
+.hp.r .facts{grid-template-columns:repeat(3,1fr)}
+.hp.off{transform:translateX(-14px)}.hp.r.off{transform:translateX(14px)}
+.hp .media{position:relative;aspect-ratio:584/380;border-radius:20px;overflow:hidden;background:#111}
+.hp .media canvas,.hp .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease}
+.hp .media.turn{cursor:pointer}
+.hp .badge{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 10px;border-radius:999px;background:rgba(8,10,14,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);font-weight:600;font-size:12.5px;letter-spacing:.04em}
+.hp .badge svg{width:20px;height:20px}
+.hp .x{right:16px;top:16px}
+.hp .in{padding:26px 22px 0}
+.hp .k{font-weight:600;font-size:13px;color:rgba(var(--tx),.55)}
+.hp h3{margin:10px 0 0;font-weight:500;font-size:clamp(26px,1.9vw,36px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin-top:26px}
+.facts small{display:block;font-weight:600;font-size:12px;color:rgba(var(--tx),.5)}
+.facts b{display:block;margin-top:6px;font-weight:500;font-size:clamp(19px,1.3vw,24px)}
+.hp .acts{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.hp .acts .pill{height:54px;font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.thumbs button{aspect-ratio:178/120;border-radius:12px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 0 #fff;transition:box-shadow .2s}
+.thumbs button[aria-current=true]{box-shadow:inset 0 0 0 3px #fff}
+.list h3{margin:6px 0 18px}
+.list .rowh{display:grid;grid-template-columns:62px 1fr auto;align-items:center;width:100%;padding:12px 14px;border-radius:14px;transition:background .2s}
+.list .rowh:hover,.list .rowh.hv{background:rgba(255,255,255,.1)}
+.list .rowh b{font-weight:700;font-size:22px}
+.list .rowh span b{display:block;font-weight:500;font-size:16px}
+.list .rowh span small{display:block;margin-top:3px;font-size:13px;color:rgba(var(--tx),.6)}
+.list .rowh i{font-style:normal;font-weight:600;font-size:11px;padding:5px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);color:rgba(var(--tx),.85)}
+/* street: title and the three cards (as in the reel) */
+.stt{left:var(--ml);bottom:calc(max(56px,8vh) + 122px)}
+.stt button{font-weight:600;font-size:13px;color:rgba(var(--tx),.8)}.stt button:hover{color:#fff}
+.stt h2{margin:10px 0 0;font-weight:500;font-size:clamp(32px,2.1vw,40px)}
+.arr{left:var(--ml);bottom:max(56px,8vh);display:flex;gap:10px}
+.arr button{display:flex;gap:16px;align-items:center;width:310px;padding:12px;border-radius:16px;transition:box-shadow .2s,background .2s}
+.arr button:hover,.arr button.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.92),0 18px 50px rgba(0,0,0,.28)}
+.arr i{width:96px;height:76px;border-radius:10px;flex:none;background-size:cover;background-position:center;background-repeat:no-repeat}
+.arr b{display:block;font-weight:500;font-size:20px}.arr span{display:block;margin-top:6px;font-size:15px;color:rgba(var(--tx),.6)}
+/* the room: the turn inside the card */
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(2,4,8,.4);-webkit-backdrop-filter:blur(18px) brightness(.6);backdrop-filter:blur(18px) brightness(.6);transition:opacity .35s ease}
+.modal .box{position:relative;width:min(1240px,92vw,calc((100vh - 190px) * 16 / 9 + 32px));border-radius:28px;padding:16px;background:rgba(10,12,16,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 30px 80px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal.off .box{transform:scale(.92) translateY(14px)}
+/* the room and photo windows carry their own BOOK A CALL: the offer card steps aside while one is open */
+body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;transition:opacity .3s ease,visibility 0s .3s}
+.oc{transition:opacity .3s ease}
+.view{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0b0d10;cursor:grab;touch-action:none}
+.view.still{cursor:default}
+.view.drag{cursor:grabbing}
+.view canvas,.view img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.comp{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:16px;pointer-events:none}
+.comp svg{width:92px;height:92px}
+.comp b{display:block;font-weight:700;font-size:30px;line-height:1}.comp span{display:block;margin-top:6px;font-weight:600;font-size:11px;letter-spacing:.02em;color:rgba(var(--tx),.6)}
+.hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);height:40px;display:flex;align-items:center;padding:0 22px;border-radius:999px;background:rgba(8,10,14,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);font-weight:600;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.x{position:absolute;right:40px;top:40px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(8,10,14,.6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);font-size:28px;line-height:1;transition:background .2s,color .2s;z-index:2}
+.x:hover{background:#f0f0f0;color:rgb(12,13,17)}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px 8px 24px}
+.strip .k{font-weight:600;font-size:13px;color:rgba(var(--tx),.55)}
+.strip .nm{margin-top:6px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.strip .nm b{font-weight:500;font-size:32px}.strip .nm span{font-size:16px;color:rgba(var(--tx),.6)}
+.strip .pill{height:48px;padding:0 24px;font-size:15px}
+/* loading */
+.veil{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:#07080a;transition:opacity .7s ease,visibility 0s linear .7s}
+.veil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(6px);transform:scale(1.04)}
+.veil div{position:relative;text-align:center}
+.veil b{display:block;font-weight:600;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.01em}
+.veil small{display:block;margin-top:14px;font-weight:500;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(var(--tx),.78)}
+.veil.gone{opacity:0;visibility:hidden;pointer-events:none}
+.veil .err{display:none;margin-top:18px}.veil.fail .err{display:block}
+.veil .err button{padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);font-weight:600;font-size:13px}
+.tip{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top,0px));z-index:30;transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;padding:10px 16px;border-radius:999px;background:rgba(12,12,14,.52);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35);font-weight:600;font-size:13px;white-space:nowrap}
+.tip.on{opacity:1;transform:translate(-50%,0)}
+.rotate{display:none}
+@media (orientation:portrait) and (pointer:coarse){
+  .rotate{display:grid;place-items:center;position:fixed;inset:0;z-index:2147482500;background:#07080a;text-align:center;font-weight:600;font-size:20px;line-height:1.3}
+  .rotate small{display:block;margin-top:8px;font-weight:400;font-size:14px;color:rgba(255,255,255,.66)}
+  .rotate i{display:block;width:46px;height:78px;margin:0 auto 22px;border:2px solid #fff;border-radius:10px;animation:turn 2.2s ease-in-out infinite}
+}
+@keyframes turn{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+/* laptops */
+@media (max-width:1500px){
+  .fcard{width:640px;padding:22px 26px 22px 24px}.fcard .n{font-size:56px;height:52px}.fcard .t b{font-size:21px}.fcard .t span{font-size:14.5px}.fcard .k2{margin-top:16px}
+  .fcard .bt .pill{height:42px;min-width:140px}
+  .pin{width:46px;height:46px;margin:-23px 0 0 -23px;font-size:16px}
+  .arr button{width:280px}.arr i{width:84px;height:66px}.arr b{font-size:18px}.arr span{font-size:14px}
+  .hc{width:270px}.hc canvas{width:254px;height:170px}
+  .levels button{height:34px;min-width:88px;font-size:12px}
+}
+@media (max-width:1100px){.tabs{display:none}}
+/* phones on their side: everything smaller */
+@media (max-height:520px){
+  :root{--fs:10.5px;--ml:max(14px,env(safe-area-inset-left,0px))}
+  .top{top:max(10px,env(safe-area-inset-top,0px));gap:8px}
+  .top .pill{height:30px;padding:0 12px;font-size:11px}
+  .tabs{display:flex;top:0;padding:3px}.tabs button{height:24px;padding:0 11px;font-size:11px}
+  .hero{bottom:14px;max-width:58vw}.hero h1{font-size:34px}.hero p{font-size:12px;margin-top:8px}.hero .pill{height:30px;margin-top:10px;font-size:11px;padding:0 14px}
+  .hero hr{margin:10px 0 8px}
+  .stats div{width:118px}.stats b{font-size:18px}.stats span{font-size:10px;margin-top:4px}
+  .lbl{padding:6px 10px 7px;border-radius:11px}.lbl b{font-size:13px}.lbl span{font-size:11px;margin-top:2px}.lbl span::before{width:7px;height:7px}.lbl em{font-size:8.5px;margin-top:3px}
+  .levels{gap:3px}.levels button{min-width:60px;height:24px;font-size:9.5px;padding:0 8px}
+  .fcard{bottom:10px;width:400px;padding:10px 12px 10px 16px;border-radius:18px;gap:12px}
+  .fcard .k{font-size:10px;min-height:12px}.fcard .k2{margin-top:6px;font-size:9.5px}.fcard .m{gap:12px;margin-top:2px;min-height:34px}
+  .fcard .n{font-size:34px;height:31px}.fcard .t b{font-size:14.5px}.fcard .t span{font-size:11px;margin-top:3px}
+  .fcard .bt{gap:6px}.fcard .bt .pill{height:30px;min-width:104px;font-size:10.5px;padding:0 12px}
+  .hc{width:200px;padding:5px 5px 9px;border-radius:13px}.hc canvas{width:190px;height:116px;border-radius:9px}.hc b{font-size:12.5px;margin:7px 6px 0}.hc span{font-size:10.5px;margin:2px 6px 0}.hc em{font-size:8.5px;margin:4px 6px 0}
+  .pin{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:11px}.pin::before{margin:-3px 0 0 -5px;border-width:5px;border-top-width:8px}
+  .pin.st{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:11.5px}
+  .hp{top:8px;width:min(300px,46vw);max-height:calc(100vh - 16px);padding:5px 5px 12px;border-radius:16px}
+  .hp.r{top:44px;width:min(300px,46vw);max-height:calc(100vh - 52px)}
+  .hp .media{border-radius:12px}.hp .x{right:8px;top:8px}.hp .badge{left:8px;bottom:8px;height:26px;font-size:10px;padding:0 10px 0 7px}.hp .badge svg{width:15px;height:15px}
+  .hp .in{padding:10px 10px 0}.hp .k{font-size:9.5px}.hp h3{font-size:18px;margin-top:4px}
+  .facts{gap:8px 10px;margin-top:10px}.facts small{font-size:9px}.facts b{font-size:14px;margin-top:2px}
+  .hp .acts{gap:6px;margin-top:12px}.hp .acts .pill{height:32px;font-size:11px}
+  .thumbs{gap:6px;margin-top:8px}.thumbs button{border-radius:7px}
+  .list h3{margin:2px 0 6px}.list .rowh{grid-template-columns:40px 1fr auto;padding:6px 8px;border-radius:9px}.list .rowh b{font-size:15px}.list .rowh span b{font-size:12px}.list .rowh span small{font-size:10px;margin-top:1px}.list .rowh i{font-size:9px;padding:3px 6px}
+  .stt{bottom:84px}.stt button{font-size:10px}.stt h2{font-size:22px;margin-top:4px}
+  .arr{bottom:10px;gap:6px}.arr button{width:196px;padding:6px;gap:8px;border-radius:12px}.arr i{width:60px;height:46px;border-radius:7px}.arr b{font-size:13px}.arr span{font-size:11px;margin-top:2px}
+  .modal .box{width:min(92vw,calc((100vh - 86px) * 16 / 9 + 16px));padding:8px;border-radius:18px}
+  .view{border-radius:12px}.comp{left:8px;top:8px;gap:8px}.comp svg{width:50px;height:50px}.comp b{font-size:17px}.comp span{font-size:8px}
+  .hint{bottom:12px;height:28px;padding:0 14px;font-size:11px}
+  .x{right:16px;top:16px;width:32px;height:32px;font-size:21px}
+  .strip{padding:8px 8px 2px}.strip .k{font-size:9.5px}.strip .nm{margin-top:2px;gap:10px}.strip .nm b{font-size:17px}.strip .nm span{font-size:11.5px}.strip .pill{height:32px;padding:0 14px;font-size:11px}
+  .oc{top:52px!important;bottom:auto!important}
+  body:not([data-stop=hero]) .oc{display:none!important}
+}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header><div class="brand">Naga Kiri</div><div class="tag">Lamai, Koh Samui</div></header>
-  <h1 class="title">Villa 15</h1>
-  <p class="sub">Arrivez, montez au-dessus de la villa, ouvrez le toit, puis entrez dans les pièces.</p>
-  <div class="facts"><div><b>3</b>chambres</div><div><b>1</b>piscine privée</div><div><b>Lamai</b>3 min de la plage</div></div>
+<body data-stop="hero">
+<canvas id="c" aria-label="Naga Kiri Villa 15, a tropical pool villa in Lamai, Koh Samui"></canvas>
+<div class="shade t"></div><div class="shade b"></div><div class="shade l"></div>
 
-  <div class="stage" id="stage">
-    <img class="layer on" id="still" src="a/facade.jpg" alt="Façade de la villa 15 de Naga Kiri au coucher du soleil">
-    <video class="layer" id="vid" playsinline muted preload="auto"></video>
-    <canvas class="layer" id="room" width="1280" height="720"></canvas>
-    <button class="spot" data-room="salon" style="left:57%;top:70%">1<span>Salon</span></button>
-    <button class="spot" data-room="piscine" style="left:50%;top:42%">2<span>Terrasse</span></button>
-    <button class="spot" data-room="suite" style="left:73%;top:28%">3<span>Suite</span></button>
-    <div class="top"><button class="pill" id="back" hidden>Retour</button><span></span></div>
-    <div class="hint" id="hint">Glissez pour regarder autour</div>
-    <div class="cap"><div class="where" id="where"><small>Étape 1 sur 3</small>L'arrivée</div><button class="btn" id="go">Prendre de la hauteur</button></div>
-  </div>
+<header class="ui top" id="top">
+  <nav class="tabs" id="tabs"><button data-go="gr" data-t="tabRes">THE VILLA</button><button data-go="roof" data-t="tabRoof">FROM ABOVE</button><button data-go="arr" data-t="tabArr">ARRIVAL</button><button data-go="in" data-t="tabIn">INSIDE</button></nav>
+  <button class="pill" id="lang" aria-label="English or French"><span class="on" data-l="en">EN</span><i>/</i><span data-l="fr">FR</span></button>
+  <button class="pill fill" data-book data-t="contact">CONTACT</button>
+</header>
 
-  <div class="steps">
-    <button data-step="0" aria-current="true"><b>Arrivée</b><small>La façade</small></button>
-    <button data-step="1"><b>Vue du ciel</b><small>La villa entière</small></button>
-    <button data-step="2"><b>Intérieur</b><small>Le plan et les pièces</small></button>
-  </div>
+<section class="ui hero" id="hero">
+  <h1><b>Naga Kiri</b><span>Villa 15</span></h1>
+  <p data-t="heroP">A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.</p>
+  <button class="pill fill" id="pick" data-t="pick">PICK A ROOM</button>
+  <hr>
+  <div class="stats"><div><b>3</b><span data-t="s1">bedrooms,<br>one level</span></div><div><b>1</b><span data-t="s2">private pool<br>and rooftop sala</span></div><div><b id="st3"></b><span data-t="s3">THB, Naga Kiri<br>villas from</span></div></div>
+</section>
 
-  <p class="note">Démonstration réalisée par GILD-TECH à partir de la maquette 3D du projet. Images de synthèse : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.</p>
+<div class="ui lbl glass off" id="lbl"><b id="lbt"></b><span id="lbs"></span><em id="lbe"></em></div>
+<nav class="ui levels off" id="levels"><button data-go="roof" data-t="lvRoof">ROOF</button><button data-go="gr" data-t="lvOpen">ROOMS</button></nav>
+
+<div class="ui fcard glass off" id="card">
+  <div><div class="k" id="ck"></div><div class="k2" id="ck2"></div>
+    <div class="m" id="cm"><div class="n" id="cn"><span></span></div><div class="t"><b id="ct"></b><span id="cd"></span></div></div></div>
+  <div class="bt" id="cb"></div>
 </div>
+
+<div class="ui hc glass off" id="hc"><canvas id="hcv" width="568" height="380"></canvas><b id="hct"></b><span id="hcs"></span><em id="hce"></em></div>
+<div id="pins"></div>
+
+<aside class="ui hp glass off" id="hp"></aside>
+
+<div class="ui stt off" id="stt"><button data-act="house" data-t="backRooms">← THE ROOMS</button><h2 id="sth">Arrival</h2></div>
+<div class="ui arr off" id="arr"></div>
+
+<div class="modal off" id="modal" aria-modal="true" role="dialog" hidden>
+  <div class="box">
+    <div class="view" id="view"><canvas id="tv"></canvas><img id="still" alt="" hidden>
+      <div class="comp" id="comp"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="45" fill="rgba(8,10,14,.62)" stroke="rgba(255,255,255,.35)"/><circle cx="46" cy="46" r="36" fill="none" stroke="rgba(255,255,255,.22)"/><path id="cone" fill="rgba(255,255,255,.42)"/><path id="arc" fill="none" stroke="#fff" stroke-width="4"/><circle cx="46" cy="46" r="5" fill="#fff"/></svg>
+        <div><b id="deg">0°</b><span id="degs">OF 240° · LIVE VIEW</span></div></div>
+      <div class="hint" id="hint">‹&nbsp;&nbsp;&nbsp;DRAG TO LOOK AROUND&nbsp;&nbsp;&nbsp;›</div>
+    </div>
+    <button class="x" id="x" aria-label="Close">×</button>
+    <div class="strip"><div><div class="k" id="mk"></div><div class="nm"><b id="mn"></b><span id="md"></span></div></div><button class="pill fill" data-book data-t="book">ASK ABOUT THIS VILLA</button></div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="rotate"><div><i></i><span id="rt">Turn your phone</span><small id="rs">This villa is best seen in landscape</small></div></div>
+<div class="veil" id="veil"><img src="a/m/H0.webp" alt="" aria-hidden="true">
+  <div><b>Naga Kiri</b><small><span id="vl">Loading the villa</span> <span id="pct">0</span>%</small>
+    <div class="err"><button type="button" onclick="location.reload()" id="vr">Reload the page</button></div></div></div>
+<div class="ui note" id="note" data-t="note">Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.</div>
 <script>
-const $=s=>document.querySelector(s),still=$('#still'),vid=$('#vid'),room=$('#room'),go=$('#go'),where=$('#where'),back=$('#back'),hint=$('#hint'),stage=$('#stage');
-const spots=[...document.querySelectorAll('.spot')];
-const ROOMS={salon:{name:'Le salon'},suite:{name:'La suite parentale'},piscine:{name:'La terrasse de piscine'}};
-const N=73,COLS=9,FW=640,FH=360,cache={},ctx=room.getContext('2d');
-function pre(r){if(!cache[r]){const im=new Image();im.src=`a/tour_${r}.jpg`;cache[r]=im}return cache[r]}
-function draw(r,i){const im=pre(r);if(!im.complete){im.onload=()=>draw(r,i);return}const sx=(i%COLS)*FW,sy=Math.floor(i/COLS)*FH;ctx.drawImage(im,sx,sy,FW,FH,0,0,room.width,room.height)}
-let step=0,busy=false,cur=null,idx=0;
-const STEPS=[{img:'a/facade.jpg',label:"L'arrivée",btn:'Prendre de la hauteur'},{img:'a/end_clip1.jpg',label:'Vue du ciel',btn:'Ouvrir le toit'},{img:'a/end_clip2.jpg',label:"L'intérieur",btn:'Choisir une pièce'}];
-function setCap(i,label){where.innerHTML=`<small>Étape ${i+1} sur 3</small>${label}`;document.querySelectorAll('.steps button').forEach((b,j)=>b.setAttribute('aria-current',j===i))}
-function showSpots(on){spots.forEach(s=>s.classList.toggle('show',on));placeSpots()}
-function show(i){step=i;cur=null;room.classList.remove('on');vid.classList.remove('on');still.src=STEPS[i].img;still.classList.add('on');setCap(i,STEPS[i].label);go.textContent=STEPS[i].btn;go.hidden=i===2;back.hidden=i===0;showSpots(i===2);hint.classList.remove('show')}
-function play(src,next){if(busy)return;busy=true;showSpots(false);vid.src=src;vid.currentTime=0;const start=()=>{vid.classList.add('on');vid.play().catch(()=>{});};vid.oncanplay=()=>{vid.oncanplay=null;start()};vid.onended=()=>{busy=false;show(next);setTimeout(()=>vid.classList.remove('on'),60)}}
-go.onclick=()=>{if(step===0)play('a/w_clip1.mp4',1);else if(step===1){Object.keys(ROOMS).forEach(pre);play('a/w_clip2.mp4',2)}};
-document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{if(!busy)show(+b.dataset.step)});
-back.onclick=()=>{if(busy)return;if(cur)return show(2);show(Math.max(0,step-1))};
-function openRoom(r){cur=r;idx=0;draw(r,0);room.classList.add('on');still.classList.remove('on');showSpots(false);go.hidden=true;back.hidden=false;where.innerHTML=`<small>Pièce</small>${ROOMS[r].name}`;
- let k=0;const t=setInterval(()=>{if(cur!==r){clearInterval(t);return}k++;if(k>=N-1){clearInterval(t);hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),2200);return}idx=k;draw(r,k)},55)}
-spots.forEach(s=>s.onclick=e=>{e.stopPropagation();openRoom(s.dataset.room)});
-let dx=null,i0=0;
-stage.addEventListener('pointerdown',e=>{if(!cur)return;dx=e.clientX;i0=idx;stage.setPointerCapture(e.pointerId);hint.classList.remove('show')});
-stage.addEventListener('pointermove',e=>{if(dx===null||!cur)return;const d=(dx-e.clientX)/stage.clientWidth*N*1.1;idx=Math.max(0,Math.min(N-1,Math.round(i0+d)));draw(cur,idx)});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,()=>dx=null));
-// place hotspots on the image when it is cropped by object-fit:cover
-const BASE={salon:[.57,.70],piscine:[.50,.42],suite:[.73,.28]};
-function placeSpots(){const W=stage.clientWidth,H=stage.clientHeight,ir=16/9,sr=W/H;let sw=W,sh=H,ox=0,oy=0;if(sr<ir){sw=H*ir;ox=(W-sw)/2}else{sh=W/ir;oy=(H-sh)/2}spots.forEach(s=>{const [x,y]=BASE[s.dataset.room];s.style.left=(ox+x*sw)+'px';s.style.top=(oy+y*sh)+'px'})}
-addEventListener('resize',placeSpots);placeSpots();
-// warm up the first clip
-const w=document.createElement('link');w.rel='preload';w.as='video';w.href='a/w_clip1.mp4';document.head.append(w);
+window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
+<script src="app.js"></script>
 </body>
 </html>

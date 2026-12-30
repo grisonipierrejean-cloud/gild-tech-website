@@ -1,0 +1,549 @@
+// Naga Kiri Villa 15 · the live page. The clips and the photos where the camera stops are drawn on a canvas,
+// everything else (buttons, the dots of the rooms, the room cards) is HTML. Change ROOMS below for your villa.
+(function () {
+  'use strict';
+  const W = 1920, H = 1080;
+  const PHONE = !!window.__PHONE;
+  let LANG = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+  const TX = {
+    en: { tabRes: 'THE VILLA', tabRoof: 'FROM ABOVE', tabArr: 'ARRIVAL', tabIn: 'INSIDE', contact: 'CONTACT', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'PICK A ROOM', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, Naga Kiri<br>villas from', lvRoof: 'ROOF', lvOpen: 'ROOMS', backRooms: '← THE ROOMS', book: 'ASK ABOUT THIS VILLA', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
+      vl: 'Loading the villa', rt: 'Turn your phone', rs: 'This villa is best seen in landscape', allRooms: 'ALL ROOMS', theVilla: 'THE VILLA', roof: 'ROOF', roofT: 'Hip roofs and rooftop sala', roofD: 'Lift the roof to see every room', openVilla: 'LIFT THE ROOF', walk: 'LOOK AROUND', details: 'DETAILS', room: 'ROOM', level: 'LEVEL', ground: 'Ground floor', inside: 'INSIDE', view: '° view', photo: 'Photo and plan', what: 'WHAT YOU SEE', rooms: 'ROOMS', tapOpen: 'TAP AGAIN TO OPEN', clickOpen: 'CLICK TO OPEN', drag: 'DRAG TO LOOK AROUND', dragF: 'DRAG WITH YOUR FINGER TO LOOK AROUND', of: 'OF', live: 'LOOK AROUND', tapIn: 'Tap again to go in', tapStep: 'TAP AGAIN TO STEP INSIDE', clickStep: 'CLICK TO STEP INSIDE', villaSub: 'One level · 3 bedrooms · pool', arrival: 'Arrival', insideT: 'Inside', stepIn: 'STEP INSIDE', backArr: '← ARRIVAL', inT: 'Living and dining', inD: 'Through the glass doors, to the pool' },
+    fr: { tabRes: 'LA VILLA', tabRoof: 'VUE DU CIEL', tabArr: 'ARRIVÉE', tabIn: 'INTÉRIEUR', contact: 'CONTACT', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'CHOISIR UNE PIÈCE', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, villas Naga Kiri<br>à partir de', lvRoof: 'TOIT', lvOpen: 'PIÈCES', backRooms: '← LES PIÈCES', book: 'SE RENSEIGNER SUR CETTE VILLA', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
+      vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'TOUTES LES PIÈCES', theVilla: 'LA VILLA', roof: 'TOIT', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'LEVER LE TOIT', walk: 'REGARDER AUTOUR', details: 'DÉTAILS', room: 'PIÈCE', level: 'NIVEAU', ground: 'Rez-de-chaussée', inside: 'À L’INTÉRIEUR', view: '° de vue', photo: 'Photo et plan', what: 'CE QUE VOUS VOYEZ', rooms: 'PIÈCES', tapOpen: 'TOUCHEZ ENCORE POUR OUVRIR', clickOpen: 'CLIQUEZ POUR OUVRIR', drag: 'FAITES GLISSER POUR REGARDER AUTOUR', dragF: 'GLISSEZ LE DOIGT POUR REGARDER AUTOUR', of: 'SUR', live: 'VUE À 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'TOUCHEZ ENCORE POUR ENTRER', clickStep: 'CLIQUEZ POUR ENTRER', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'ENTRER', backArr: '← ARRIVÉE', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
+  };
+  const t_ = k => TX[LANG][k] || TX.en[k] || k;
+  const L2 = (en, fr) => LANG === 'fr' ? fr : en;
+  const ROOT = 'a/', DIR = ROOT + (PHONE ? 'm/' : 'd/');
+  const $ = id => document.getElementById(id);
+  const cv = $('c'), g = cv.getContext('2d');
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ss = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const s5 = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const now = () => performance.now() / 1000;
+
+  // ------------------------------------------------------------------ data
+  const LV = { gr: 'GROUND FLOOR' };
+  // pins: positions on the plan with the roof lifted (GR, 1920x1080)
+  const ROOMS = {
+    living: { lv: 'gr', nome: ['Living and dining', 'Séjour et salle à manger'], det: ['Glass walls on both sides, table for ten', 'Baies vitrées des deux côtés, table pour dix'], p: [1005, 640], foto: 'c_salon', turn: 'so', deg: 240 },
+    master: { lv: 'gr', nome: ['Master suite', 'Suite parentale'], det: ['Opens onto the pool, en-suite bathroom', 'Ouverte sur la piscine, salle de bain attenante'], p: [1310, 225], foto: 'c_suite', turn: 'su', deg: 240 },
+    pool: { lv: 'gr', nome: ['Pool terrace', 'Terrasse de la piscine'], det: ['Private pool, loungers, outdoor shower', 'Piscine privée, transats, douche extérieure'], p: [990, 410], foto: 'c_piscine', turn: 'pi', deg: 240 },
+    bed1: { lv: 'gr', nome: ['Bedroom two', 'Chambre deux'], det: ['Front wing', 'Aile côté rue'], p: [1300, 750] },
+    bed2: { lv: 'gr', nome: ['Bedroom three', 'Chambre trois'], det: ['Next to the pool', 'À côté de la piscine'], p: [590, 185] },
+    entry: { lv: 'gr', nome: ['Entrance', 'Entrée'], det: ['Teak gate and planted courtyard', 'Portail en teck et cour plantée'], p: [942, 845], foto: 'c_entree' },
+  };
+  const NM = r => LANG === 'fr' ? r.nome[1] : r.nome[0];
+  const DT = r => LANG === 'fr' ? r.det[1] : r.det[0];
+  const KEYS = { gr: [] };
+  for (const k in ROOMS) { const r = ROOMS[k]; KEYS[r.lv].push(k); r.n = KEYS[r.lv].length; }
+  const FIRST = { gr: 'living' };
+  const ARRIVO = [
+    { n: '1', nome: ['Step inside', 'Entrer'], det: ['Through the gate to the living room', 'Du portail jusqu’au séjour'], foto: 'IN', p: [926, 560], go: 'in' },
+    { n: '2', nome: ['Front garden', 'Jardin avant'], det: ['Teak gate, lit planters, stone wall', 'Portail en teck, jardinières éclairées, mur en pierre'], foto: 'c_entree', p: [1450, 690] },
+    { n: '3', nome: ['Pool terrace', 'Terrasse'], det: ['Behind the house: look around the pool', 'Derrière la maison : regarder autour de la piscine'], foto: 'c_piscine', p: [520, 330], walk: 'pool' },
+  ];
+  // the house in the first frame (a click on it steps inside)
+  const HOUSE = [[130, 190], [720, 180], [1760, 330], [1760, 700], [1100, 1000], [100, 1040]];
+
+  // ------------------------------------------------------------------ the chain
+  const STILL = { hero: 'H0', roof: 'R0', gr: 'GR', arr: 'AR', in: 'IN' };
+  const FLOORS = ['roof', 'gr'];
+  const DUR = { K1: 3.04, K1r: 3.04, L: 3.04, Lr: 3.04, V: 3.04, Vr: 3.04, E: 6.0, Er: 6.0 };
+  const END = { K1: 'R0', K1r: 'H0', L: 'GR', Lr: 'R0', V: 'AR', Vr: 'GR', E: 'IN', Er: 'AR' };
+  const PUSH = { hero: [960, 640], roof: [960, 520], gr: [960, 540], arr: [960, 600], in: [960, 560] };
+  const BACK = { roof: 'hero', gr: 'roof', arr: 'gr', in: 'arr' };
+  // a move is a list of clips (each starts where the last one ends), or null for the soft dissolve
+  const CH = ['hero', 'roof', 'gr', 'arr', 'in'], FW = ['K1', 'L', 'V', 'E'], BW = ['K1r', 'Lr', 'Vr', 'Er'], AT = ['H0', 'R0', 'GR', 'AR', 'IN'];
+  function route(a, b) {
+    const i = CH.indexOf(a), j = CH.indexOf(b); if (i < 0 || j < 0 || i === j) return null;
+    if (Math.abs(i - j) > 2) return null;
+    const out = [];
+    if (j > i) for (let k = i; k < j; k++) out.push({ c: FW[k], at: AT[k] });
+    else for (let k = i; k > j; k--) out.push({ c: BW[k - 1], at: AT[k] });
+    return out;
+  }
+  // ------------------------------------------------------------------ units
+  function stats() {
+    $('st3').innerHTML = '7.5<sup>M</sup>';
+    for (const s of $('lang').querySelectorAll('span')) s.classList.toggle('on', s.dataset.l === LANG);
+    document.documentElement.lang = LANG;
+    for (const e of document.querySelectorAll('[data-t]')) e.innerHTML = t_(e.dataset.t);
+    $('vl').textContent = t_('vl'); $('rt').textContent = t_('rt'); $('rs').textContent = t_('rs');
+  }
+
+  // ------------------------------------------------------------------ loading (the veil counts the bytes)
+  // What you are waiting for always comes first: while something is wanted now (urgent > 0) the clips loading for later
+  // stop reading, and at most two of them load at once, so a connection is always free for what you asked for.
+  const IMG = {}, VID = {}, prog = new Map();
+  const showPct = () => { let a = 0, b = 0; for (const [, v] of prog) { a += v[0]; b += v[1]; } $('pct').textContent = b ? Math.min(99, Math.floor(a / b * 100)) : 0; };
+  let urgent = 0, bgOn = 0;
+  const nap = ms => new Promise(r => setTimeout(r, ms));
+  function needNow(pr) { urgent++; const done = () => { urgent--; }; pr.then(done, done); return pr; }
+  async function grab(url, type, need, ref) {
+    let slot = false;
+    while (ref && ref.bg && bgOn >= 2) await nap(150);
+    if (ref && ref.bg) { bgOn++; slot = true; }
+    try {
+      const r = await fetch(url, { priority: need || !ref || !ref.bg ? 'high' : 'low' }); if (!r.ok || !r.body) throw new Error(url);
+      const tot = +r.headers.get('content-length') || 2e6, rd = r.body.getReader(), parts = [];
+      if (need) prog.set(url, [0, tot]);
+      for (;;) {
+        while (ref && ref.bg && urgent > 0) await nap(120);
+        const { done, value } = await rd.read(); if (done) break; parts.push(value); if (need) { prog.get(url)[0] += value.length; showPct(); }
+      }
+      return URL.createObjectURL(new Blob(parts, { type }));
+    } finally { if (slot) bgOn--; }
+  }
+  function still(k) {
+    if (IMG[k]) return IMG[k].p;
+    const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; im.src = DIR + k + '.webp';
+    IMG[k] = { im, p: needNow(im.decode().then(() => im, () => im)) };
+    return IMG[k].p;
+  }
+  function clip(k, need, now_) {
+    if (VID[k]) { if (now_ || need) VID[k].bg = false; return VID[k].p; }
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    VID[k] = { v, ok: false, p: null, bg: !(now_ || need) };
+    VID[k].p = grab(DIR + k + '.mp4', 'video/mp4', need, VID[k]).then(u => new Promise(res => { v.src = u; v.addEventListener('loadeddata', () => { VID[k].ok = true; res(v); }, { once: true }); v.load(); }));
+    return VID[k].p;
+  }
+  // the turns: the first frame first, then coarse to fine so a quick drag already finds frames
+  const TURN = {};
+  function turn(n, N) {
+    if (TURN[n]) return TURN[n];
+    const T = TURN[n] = { N, im: new Array(N), ok: new Array(N).fill(false), p: null };
+    const load = k => new Promise(res => {
+      const im = new Image(); im.decoding = 'async'; im.src = `${DIR}t_${n}/${String(k).padStart(2, '0')}.webp`;
+      im.decode().then(() => { T.im[k] = im; T.ok[k] = true; res(); }, () => res());
+    });
+    const order = [0]; for (const st of [12, 6, 3, 1]) for (let k = 0; k < N; k += st) if (!order.includes(k)) order.push(k);
+    T.p = (async () => { await needNow(load(0)); let i = 1; await Promise.all(Array.from({ length: 6 }, async () => { while (i < order.length) await load(order[i++]); })); })();
+    return T;
+  }
+  const nT = r => Math.round(r.deg / 6) + 1;
+  function nearest(T, k) { if (T.ok[k]) return k; for (let d = 1; d < T.N; d++) { if (k - d >= 0 && T.ok[k - d]) return k - d; if (k + d < T.N && T.ok[k + d]) return k + d; } return -1; }
+
+  // ------------------------------------------------------------------ canvas size and the camera
+  let VW = 0, VH = 0, DPR = 1, FK = 1, FX = 0, FY = 0;
+  function resize() {
+    VW = innerWidth; VH = innerHeight; DPR = Math.min(devicePixelRatio || 1, PHONE ? 2 : 1.6);
+    cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+    const ar = VW / VH;
+    FK = ar > 1.9 || ar < 1.25 ? Math.min(VW / W, VH / H) : Math.max(VW / W, VH / H);
+    FX = (VW - W * FK) / 2; FY = (VH - H * FK) / 2;
+    dirty = true;
+  }
+  const cam = { z: 1, cx: 960, cy: 540 };
+  const toScreen = p => [(cam.cx + (p[0] - cam.cx) * cam.z) * FK + FX, (cam.cy + (p[1] - cam.cy) * cam.z) * FK + FY];
+  const toScene = (x, y) => [((x - FX) / FK - cam.cx) / cam.z + cam.cx, ((y - FY) / FK - cam.cy) / cam.z + cam.cy];
+  function sceneT() { const k = FK * cam.z * DPR; g.setTransform(k, 0, 0, k, DPR * (FX + FK * cam.cx * (1 - cam.z)), DPR * (FY + FK * cam.cy * (1 - cam.z))); }
+  function dentroPoly(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+
+  // ------------------------------------------------------------------ state
+  let stop = 'hero', moving = null, dirty = true, stopT = now(), shown = 'H0';
+  const sel = { gr: FIRST.gr };
+  let lastTap = null, lastPT = 'mouse';
+  document.addEventListener('pointerdown', e => { lastPT = e.pointerType; }, true);
+  const touchy = () => PHONE || lastPT === 'touch';
+  const isFloor = s => s === 'gr';
+
+  // ------------------------------------------------------------------ moves
+  async function go(to) {
+    if (moving || to === stop || !STILL[to]) return;
+    closeModal(true); closePanel(true);
+    const from = stop, steps = route(from, to);
+    lastTap = null; ui(null); body.dataset.stop = 'moving'; tip.classList.remove('on');
+    moving = { kind: 'wait', from, to, z0: cam.z };
+    body.classList.add('moving');
+    const clips = (steps || []).filter(s => s.c), stills = (steps || []).map(s => s.f || s.at).filter(Boolean).concat([STILL[to]]);
+    let film = !!steps;
+    if (film && clips.length && !clips.every(s => VID[s.c] && VID[s.c].ok)) {
+      // on a slow line the move never hangs: the clip if it is here within 1.2 s, otherwise the soft dissolve
+      urgent++;
+      const all = Promise.all(clips.map(s => clip(s.c, false, true)).concat(stills.map(still))).then(() => true, () => false);
+      film = await Promise.race([all, nap(1200).then(() => false)]);
+      urgent--;
+      if (!film) for (const s of clips) if (VID[s.c] && !VID[s.c].ok) VID[s.c].bg = true;
+    }
+    if (film) {
+      await Promise.all(stills.map(still));
+      moving = { kind: 'steps', list: steps.slice(), from, to, z0: cam.z };
+      nextStep();
+    } else {
+      await still(STILL[to]);
+      moving = { kind: 'fade', a: shown, b: STILL[to], blur: true, t0: now(), d: 1.2, from, to, z0: cam.z, last: true };
+    }
+    dirty = true;
+  }
+  function nextStep() {
+    if (!moving.list.length) return arrive();
+    const s = moving.list.shift();
+    moving.t0 = now(); moving.z0 = cam.z;
+    if (s.f) { moving.kind = 'fade'; moving.a = shown; moving.b = s.f; moving.blur = false; moving.d = s.d; return; }
+    const v = VID[s.c].v; moving.kind = 'clip'; moving.v = v; moving.k = s.c; moving.at = s.at;
+    try { v.currentTime = 0; } catch (e) {}
+    const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+    v.onended = () => { if (moving && moving.v === v) endClip(); };
+  }
+  function endClip() {
+    const v = moving.v; v.onended = null; moving.v = null;
+    shown = END[moving.k];   // the clip's last frame, as a still (the next dissolve starts from it)
+    nextStep();
+  }
+  function arrive() {
+    const to = moving.to; if (moving.v) moving.v.onended = null;
+    moving = null; stop = to; shown = STILL[to]; stopT = now(); cam.z = 1; cam.cx = PUSH[to][0]; cam.cy = PUSH[to][1];
+    body.classList.remove('moving');
+    body.dataset.stop = stop; ui(stop); dirty = true;
+    // what comes next, in the background
+    const i = CH.indexOf(stop);
+    if (FW[i]) clip(FW[i]); if (i > 0) clip(BW[i - 1]);
+    for (const s of CH) still(STILL[s]);
+  }
+
+  // ------------------------------------------------------------------ drawing
+  function cover(src, a) { g.globalAlpha = a; sceneT(); g.drawImage(src, 0, 0, W, H); g.globalAlpha = 1; }
+  const imOf = k => IMG[k] && IMG[k].im;
+  function frame() {
+    const t = now();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
+    g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height);
+    if (moving && moving.kind === 'clip' && moving.v && (moving.v.ended || t - moving.t0 > (DUR[moving.k] || 3) + 2.5)) endClip();
+    if (!moving || moving.kind === 'wait') {
+      if (moving) { const im = imOf(shown); if (im) cover(im, 1); placePins(); return; }
+      const z = 1 + 0.028 * s5((t - stopT) / 14);
+      if (Math.abs(z - cam.z) > 1e-5) { cam.z = z; dirty = true; }
+      const im = imOf(STILL[stop]); if (im && im.complete) cover(im, 1);
+    } else if (moving.kind === 'clip') {
+      cam.z = lerp(moving.z0, 1, ss((t - moving.t0) / 0.6));
+      const v = moving.v;
+      if (v && v.readyState >= 2 && !v.seeking && v.currentTime > 0.001) cover(v, 1); else cover(imOf(moving.at), 1);
+      dirty = true;
+    } else if (moving.kind === 'fade') {
+      const u = s5((t - moving.t0) / moving.d);
+      cam.z = lerp(moving.z0, 1, u);
+      const blur = moving.blur ? Math.sin(Math.PI * u) * 12 * FK * DPR : 0;
+      if (blur > 0.5) g.filter = `blur(${blur}px)`;
+      cover(imOf(moving.a), 1); cover(imOf(moving.b), u);
+      g.filter = 'none';
+      if (u >= 1) { shown = moving.b; if (moving.last) arrive(); else nextStep(); }
+      dirty = true;
+    }
+    placePins();
+  }
+  function loop() { if (dirty || moving) { dirty = false; frame(); } requestAnimationFrame(loop); }
+
+  // ------------------------------------------------------------------ HTML on top
+  const body = document.body, hc = $('hc'), hcv = $('hcv'), hg = hcv.getContext('2d');
+  function show(el, on) { el.classList.toggle('off', !on); }
+  function copri(ctx, img, w, h, crop) {
+    if (!img || !img.naturalWidth) return; const iw = img.naturalWidth, ih = img.naturalHeight, k = crop[2] || 1;
+    let sw = iw * k, sh = sw * h / w; if (sh > ih * k) { sh = ih * k; sw = sh * w / h; }
+    if (sh > ih) { sh = ih; sw = sh * w / h; }
+    const sx = clamp(iw * crop[0] - sw / 2, 0, iw - sw), sy = clamp(ih * crop[1] - sh / 2, 0, ih - sh);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    return [sx, sy, sw, sh, iw, ih];
+  }
+  // a room without its own photo: the plan around it, with its pin where it really is
+  function planCrop(ctx, img, w, h, key, k) {
+    const r = ROOMS[key], p = r.p, res = copri(ctx, img, w, h, [p[0] / W, p[1] / H, k]); if (!res) return;
+    const [sx, sy, sw, sh, iw, ih] = res, x = (p[0] / W * iw - sx) * w / sw, y = (p[1] / H * ih - sy) * h / sh, R = Math.max(12, h * 0.075);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = R * 0.8; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - R * 0.32, y + R * 0.8); ctx.lineTo(x + R * 0.32, y + R * 0.8); ctx.lineTo(x, y + R * 1.42); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = 'rgb(12,13,17)'; ctx.font = `600 ${Math.round(R * 0.78)}px SFP, -apple-system, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(r.n), x, y + R * 0.04); ctx.restore();
+  }
+  const T_ = (en, fr) => L2(en, fr);
+  let rollPrev = '';
+  function card(k, k2, n, t, d, btns, goKey) {
+    $('ck').innerHTML = k; $('ck2').textContent = k2; const cn = $('cn');
+    if (n !== rollPrev) { cn.innerHTML = n ? `<span class="roll">${n}</span>` : ''; rollPrev = n; }
+    $('ct').textContent = t; $('cd').textContent = d;
+    const m = $('cm'); m.classList.toggle('go', !!goKey); if (goKey) m.dataset.r = goKey; else delete m.dataset.r;
+    $('cb').innerHTML = btns.map(([s, act, fill]) => `<button class="pill${fill ? ' fill' : ''}" data-act="${act}">${s}</button>`).join('');
+  }
+  function cardRoom(key) {
+    const r = ROOMS[key];
+    card(`<button data-act="list">← ${t_('allRooms')}</button>`, L2('GROUND FLOOR', 'REZ-DE-CHAUSSÉE'), String(r.n).padStart(2, '0'), NM(r), DT(r),
+      r.turn ? [[t_('walk'), 'walk:' + key, true], [t_('book'), 'book']] : [[t_('details'), 'det:' + key, true], [t_('book'), 'book']], key);
+  }
+  function cardRoof() {
+    card(`<button data-act="back">← ${t_('theVilla')}</button>`, t_('roof'), '', t_('roofT'), t_('roofD'), [[t_('openVilla'), 'go:gr', true], [t_('book'), 'book']]);
+  }
+  function cardIn() {
+    card(`<button data-act="back">${t_('backArr')}</button>`, t_('insideT').toUpperCase(), '', t_('inT'), t_('inD'), [[t_('walk'), 'walk:living', true], [t_('book'), 'book']]);
+  }
+  function ui(s) {
+    show($('hero'), s === 'hero');
+    show($('card'), (isFloor(s) || s === 'roof' || s === 'in') && !panel);
+    show($('levels'), (isFloor(s) || s === 'roof') && !(panel && panel.side === 'r'));
+    show($('stt'), s === 'arr'); show($('arr'), s === 'arr');
+    show($('lbl'), false); show(hc, false); body.classList.remove('hot');
+    for (const b of $('tabs').children) b.setAttribute('aria-current', String(b.dataset.go === s));
+    for (const b of $('levels').children) b.classList.toggle('on', b.dataset.go === s);
+    pins(s);
+    if (isFloor(s)) cardRoom(sel[s]);
+    if (s === 'roof') cardRoof();
+    if (s === 'arr') arrivo();
+    if (s === 'in') cardIn();
+  }
+
+  // pins
+  function pins(s) {
+    const box = $('pins'); box.innerHTML = '';
+    if (isFloor(s)) for (const k of KEYS[s]) { const r = ROOMS[k], b = document.createElement('button'); b.className = 'pin' + (k === sel[s] ? ' on' : '') + (r.turn ? ' tr' : ''); b.textContent = r.n; b.dataset.r = k; b.dataset.p = JSON.stringify(r.p); b.setAttribute('aria-label', NM(r)); box.appendChild(b); }
+    if (s === 'arr') ARRIVO.forEach((q, i) => { const b = document.createElement('button'); b.className = 'pin st'; b.textContent = q.n; b.dataset.s = i; b.dataset.p = JSON.stringify(q.p); b.setAttribute('aria-label', q.nome[0]); box.appendChild(b); });
+    placePins();
+  }
+  function placePins() { for (const b of $('pins').children) { const [x, y] = toScreen(JSON.parse(b.dataset.p)); b.style.left = x + 'px'; b.style.top = y + 'px'; } }
+  function setSel(key) {
+    const lv = ROOMS[key].lv; if (key === sel[lv]) return; sel[lv] = key;
+    for (const b of document.querySelectorAll('.pin[data-r]')) b.classList.toggle('on', b.dataset.r === key);
+    if (stop === lv) cardRoom(key);
+  }
+
+  // hover card next to a pin: photo, name, what it is, CLICK TO OPEN
+  let hcTok = 0, hcKey = null;
+  async function hoverRoom(key) {
+    const tok = ++hcTok; hcKey = key;
+    if (!key) { show(hc, false); return; }
+    const r = ROOMS[key];
+    $('hct').textContent = NM(r); $('hcs').textContent = DT(r);
+    $('hce').textContent = (touchy() ? t_('tapOpen') : t_('clickOpen')) + (r.turn ? ` · ${r.deg}°` : '');
+    const cr = hcv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.round((cr.width || 284) * d), hh = Math.round((cr.height || 190) * d);
+    if (hcv.width !== w || hcv.height !== hh) { hcv.width = w; hcv.height = hh; }
+    const im = await still(r.foto || STILL[r.lv]); if (tok !== hcTok) return;
+    hg.clearRect(0, 0, w, hh); if (r.foto) copri(hg, im, w, hh, [0.5, 0.5, 1]); else planCrop(hg, im, w, hh, key, 0.2);
+    const [px, py] = toScreen(r.p), rc = hc.getBoundingClientRect(), cw = rc.width || 300, ch = rc.height || 290;
+    const pr = (document.querySelector(`.pin[data-r="${key}"]`) || {}).offsetHeight || 52;
+    let x = clamp(px - cw / 2, 12, VW - cw - 12), y = py + pr / 2 + 18;
+    const c = $('card').classList.contains('off') ? null : $('card').getBoundingClientRect();
+    const hitsCard = c && x < c.right && x + cw > c.left && y + ch > c.top;
+    if (y + ch > VH - 12 || hitsCard) y = py - pr / 2 - 22 - ch;
+    if (y < 10) y = py + pr / 2 + 18;
+    hc.style.transform = `translate(${x}px,${y}px)`;
+    show(hc, true);
+  }
+
+  // ------------------------------------------------------------------ the room panel (photo, facts) and the list of the level
+  const hp = $('hp'); let panel = null;
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3.5 14a8.5 8.5 0 0 1 17 0"/><path d="M17 11.5l3.5 2.5 2-3.8"/><circle cx="12" cy="14" r="1.6" fill="#fff" stroke="none"/></svg>';
+  function openPanel(key) {
+    const r = ROOMS[key]; setSel(key); hoverRoom(null);
+    const pw = Math.min(600, Math.max(360, innerWidth * 0.31)), [px] = toScreen(r.p);
+    const side = PHONE ? (px < innerWidth * 0.55 ? 'r' : 'l') : (px < pw + 140 ? 'r' : 'l');
+    panel = { mode: 'room', key, side };
+    hp.className = 'ui hp glass off' + (side === 'r' ? ' r' : '');
+    hp.innerHTML = `<div class="media${r.turn ? ' turn' : ''}"${r.turn ? ` data-act="walk:${key}" role="button" aria-label="${t_('walk')}"` : ''}>${r.foto ? `<img src="${DIR}${r.foto}.webp" alt="${NM(r)}">` : '<canvas></canvas>'}${r.turn ? `<span class="badge">${ICON}${r.deg}°</span>` : ''}</div>
+      <button class="x" data-act="close" aria-label="Close">×</button>
+      <div class="in"><div class="k">${L2('GROUND FLOOR', 'REZ-DE-CHAUSSÉE')} · ${t_('room')} ${String(r.n).padStart(2, '0')}</div><h3>${NM(r)}</h3>
+      <div class="facts"><div><small>${t_('level')}</small><b>${t_('ground')}</b></div><div><small>${t_('inside')}</small><b>${r.turn ? r.deg + t_('view') : t_('photo')}</b></div><div class="w"><small>${t_('what')}</small><b>${DT(r)}</b></div></div>
+      <div class="acts">${r.turn ? `<button class="pill fill" data-act="walk:${key}">${t_('walk')}</button><button class="pill" data-act="book">${t_('book')}</button>` : `<button class="pill fill" data-act="book">${t_('book')}</button>`}</div></div>`;
+    if (!r.foto) still(STILL[r.lv]).then(im => { const c = hp.querySelector('.media canvas'); if (!c) return; const b = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(b.width * d); c.height = Math.round(b.height * d); planCrop(c.getContext('2d'), im, c.width, c.height, key, 0.3); });
+    if (r.turn) turn(r.turn, nT(r));
+    hp.scrollTop = 0; requestAnimationFrame(() => show(hp, true));
+    show($('card'), false); show($('levels'), side !== 'r');
+  }
+  function openList() {
+    hoverRoom(null); const lv = stop;
+    panel = { mode: 'list', side: 'l' };
+    hp.className = 'ui hp glass off';
+    hp.innerHTML = `<button class="x" data-act="close" aria-label="Close">×</button><div class="in list"><div class="k">${KEYS[lv].length} ${t_('rooms')}</div><h3>Naga Kiri · Villa 15</h3>
+      ${KEYS[lv].map(k => { const r = ROOMS[k]; return `<button class="rowh" data-row="${k}"><b>${String(r.n).padStart(2, '0')}</b><span><b>${NM(r)}</b><small>${DT(r)}</small></span>${r.turn ? `<i>${r.deg}°</i>` : '<i hidden></i>'}</button>`; }).join('')}</div>`;
+    hp.scrollTop = 0; requestAnimationFrame(() => show(hp, true));
+    show($('card'), false);
+  }
+  function closePanel(quick) {
+    if (!panel) return; panel = null; show(hp, false);
+    for (const b of document.querySelectorAll('.pin.hv')) b.classList.remove('hv');
+    if (isFloor(stop)) { show($('card'), true); show($('levels'), true); cardRoom(sel[stop]); }
+    if (quick) hp.innerHTML = '';
+  }
+
+  // ------------------------------------------------------------------ arrival (the reel's three cards and pins 1 2 3)
+  function arrivo() {
+    $('sth').textContent = t_('arrival');
+    $('arr').innerHTML = ARRIVO.map((q, i) => `<button class="glass" data-s="${i}"><i style="background-image:url(${DIR}${q.foto}.webp)"></i><span><b>${L2(q.nome[0], q.nome[1])}</b><span>${L2(q.det[0], q.det[1])}</span></span></button>`).join('');
+  }
+  function arrHL(i) {
+    for (const e of document.querySelectorAll('.arr [data-s]')) e.classList.toggle('on', e.dataset.s === String(i));
+    for (const e of document.querySelectorAll('.pin.st')) e.classList.toggle('hv', e.dataset.s === String(i));
+  }
+  function arrAct(i) { const q = ARRIVO[i]; if (q.go) return go(q.go); if (q.walk) return openTurn(q.walk); openPhoto(q.foto, L2('ARRIVAL · NAGA KIRI', 'ARRIVÉE · NAGA KIRI'), L2(q.nome[0], q.nome[1]), L2(q.det[0], q.det[1])); }
+
+  // ------------------------------------------------------------------ the room: the turn you drag (and the photos)
+  const modal = $('modal'), view = $('view'), tv = $('tv'), tg = tv.getContext('2d');
+  const M = { open: false, kind: null, key: null, T: null, deg: 180, pos: 0, target: 0, drag: null, moved: false };
+  function compass(p) {
+    const a = (-90 - M.deg * p) * Math.PI / 180, r = 36, c = 46, a0 = a - 35 * Math.PI / 180, a1 = a + 35 * Math.PI / 180;
+    const P = an => `${(c + r * Math.cos(an)).toFixed(2)} ${(c + r * Math.sin(an)).toFixed(2)}`;
+    $('cone').setAttribute('d', `M${c} ${c} L${P(a0)} A${r} ${r} 0 0 1 ${P(a1)} Z`);
+    $('arc').setAttribute('d', `M${P(a0)} A${r} ${r} 0 0 1 ${P(a1)}`);
+    $('deg').textContent = Math.round(M.deg * p) + '°';
+  }
+  function drawTurn() {
+    const r = tv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * d), h = Math.round(r.height * d);
+    if (!w || !h) return;
+    if (tv.width !== w || tv.height !== h) { tv.width = w; tv.height = h; }
+    const T = M.T, k0 = Math.floor(M.pos), u = M.pos - k0, a = nearest(T, k0);
+    if (a >= 0) {
+      tg.globalAlpha = 1; tg.drawImage(T.im[a], 0, 0, w, h);
+      if (a === k0 && u > 0.01 && k0 + 1 < T.N && T.ok[k0 + 1]) { tg.globalAlpha = u; tg.drawImage(T.im[k0 + 1], 0, 0, w, h); tg.globalAlpha = 1; }
+    }
+    compass(M.pos / (T.N - 1));
+  }
+  function turnLoop() {
+    if (!M.open || M.kind !== 'turn') return;
+    if (!M.drag) { const dd = M.target - M.pos; if (Math.abs(dd) > 0.002) M.pos += dd * 0.13; else M.pos = M.target; }
+    drawTurn(); requestAnimationFrame(turnLoop);
+  }
+  let peekT = [];
+  function openTurn(key) {
+    const r = ROOMS[key]; if (!r.turn) return;
+    hoverRoom(null); setSel(key); closePanel(true);
+    M.open = true; M.kind = 'turn'; M.key = key; M.deg = r.deg; M.pos = 0; M.target = 0; M.moved = false; M.drag = null; M.T = turn(r.turn, nT(r));
+    view.classList.remove('still'); $('still').hidden = true; tv.hidden = false; $('comp').hidden = false; $('hint').style.opacity = 1;
+    $('degs').textContent = `${t_('of')} ${r.deg}° · ${t_('live')}`; compass(0);
+    $('hint').innerHTML = `‹&nbsp;&nbsp;&nbsp;${touchy() ? t_('dragF') : t_('drag')}&nbsp;&nbsp;&nbsp;›`;
+    $('mk').textContent = `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
+    tg.clearRect(0, 0, tv.width, tv.height);
+    modal.hidden = false; requestAnimationFrame(() => { modal.classList.remove('off'); requestAnimationFrame(turnLoop); });
+    // a short look to the side and back, so you see it turns
+    peekT.forEach(clearTimeout);
+    peekT = [setTimeout(() => { if (M.open && M.kind === 'turn' && !M.moved) M.target = 4; }, 900), setTimeout(() => { if (M.open && M.kind === 'turn' && !M.moved) M.target = 0; }, 2000)];
+  }
+  function openPhoto(name, k, nm, det) {
+    M.open = true; M.kind = 'photo'; M.T = null;
+    view.classList.add('still'); tv.hidden = true; $('comp').hidden = true; $('hint').style.opacity = 0;
+    const st = $('still'); st.src = DIR + name + '.webp'; st.hidden = false;
+    $('mk').textContent = k; $('mn').textContent = nm; $('md').textContent = det;
+    modal.hidden = false; requestAnimationFrame(() => modal.classList.remove('off'));
+  }
+  function closeModal(quick) {
+    if (!M.open) return; M.open = false; M.drag = null; modal.classList.add('off'); peekT.forEach(clearTimeout);
+    setTimeout(() => { if (!M.open) modal.hidden = true; }, quick ? 0 : 380);
+  }
+  view.addEventListener('pointerdown', e => { if (M.kind !== 'turn') return; M.drag = { x: e.clientX, pos: M.pos }; view.setPointerCapture(e.pointerId); view.classList.add('drag'); });
+  view.addEventListener('pointermove', e => {
+    if (!M.drag) return; const r = view.getBoundingClientRect(), dx = e.clientX - M.drag.x, N = M.T.N;
+    if (Math.abs(dx) > 3) { M.moved = true; $('hint').style.opacity = 0; }
+    // the camera turns to the left: dragging to the right carries on, about 75° for 40% of the width
+    M.pos = clamp(M.drag.pos - dx / (0.42 * r.width) * 30, 0, N - 1); M.target = M.pos;
+  });
+  const endDrag = () => { if (!M.drag) return; M.drag = null; view.classList.remove('drag'); M.target = Math.round(M.pos); };
+  view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
+  $('x').addEventListener('click', () => closeModal());
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  // ------------------------------------------------------------------ the house on the first frame: the glass label
+  function pickHero(x, y) { if (stop !== 'hero' || moving) return null; return dentroPoly(toScene(x, y), HOUSE) ? 'house' : null; }
+  function heroLabel(k, x, y) {
+    body.classList.toggle('hot', !!k);
+    if (!k) { show($('lbl'), false); return; }
+    $('lbt').textContent = 'Naga Kiri · Villa 15'; $('lbs').textContent = t_('villaSub');
+    $('lbe').textContent = touchy() ? t_('tapStep') : t_('clickStep');
+    const l = $('lbl'), r = l.getBoundingClientRect();
+    const lx = clamp(x - 20, 8, VW - (r.width || 200) - 8), ly = clamp(y - (r.height || 80) - 22, 8, VH - 90);
+    l.style.transform = `translate(${lx}px,${ly}px)`; show(l, true);
+  }
+  const tip = $('tip'); let tipT = 0;
+  const say = s => { tip.textContent = s; tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 2200); };
+  cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const k = pickHero(e.clientX, e.clientY); heroLabel(k, e.clientX, e.clientY); } });
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') heroLabel(null); });
+  cv.addEventListener('click', e => {
+    if (isFloor(stop) && !moving) { if (panel) closePanel(); else { hoverRoom(null); lastTap = null; } return; }
+    const k = pickHero(e.clientX, e.clientY);
+    if (!k) { if (lastTap) { lastTap = null; heroLabel(null); } return; }
+    if (touchy()) {
+      if (lastTap !== k) { lastTap = k; heroLabel(k, e.clientX, e.clientY); say(t_('tapIn')); return; }
+      lastTap = null;
+    }
+    heroLabel(null); go('roof');
+  });
+
+  // ------------------------------------------------------------------ buttons, pins, rows
+  // the «ask» button: the WhatsApp of the person who answers buyers (empty = the buttons are hidden)
+  const WA_NUMBER = '61413330087';
+  const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
+  if (!WA_NUMBER) { const st = document.createElement('style'); st.textContent = '[data-book],[data-act=book]{display:none!important}'; document.head.appendChild(st); }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button,[data-book],[data-act]'); if (!b) return;
+    if (b.hasAttribute('data-book') || b.dataset.act === 'book') { if (WA_NUMBER) window.open(WA(), '_blank', 'noopener'); return; }
+    const a = b.dataset.act;
+    if (b.id === 'lang') { LANG = LANG === 'en' ? 'fr' : 'en'; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel) openList(); return; }
+    if (b.id === 'pick') return go('gr');
+    if (b.parentElement && (b.parentElement.id === 'tabs' || b.parentElement.id === 'levels')) return go(b.dataset.go);
+    if (a && a.startsWith('go:')) return go(a.slice(3));
+    if (a && a.startsWith('walk:')) return openTurn(a.slice(5));
+    if (a && a.startsWith('det:')) return openPanel(a.slice(4));
+    if (a === 'back') return BACK[stop] && go(BACK[stop]);
+    if (a === 'house') return go('gr');
+    if (a === 'list') return openList();
+    if (a === 'close') return closePanel();
+    if (b.dataset.row) return openPanel(b.dataset.row);
+    if (b.dataset.r && b.classList.contains('pin')) {
+      const k = b.dataset.r;
+      if (touchy()) {   // the first tap lights it and shows its card, the second opens it
+        if (lastTap !== 'r' + k) { lastTap = 'r' + k; setSel(k); hoverRoom(k); for (const p of document.querySelectorAll('.pin.hv')) p.classList.remove('hv'); b.classList.add('hv'); return; }
+        lastTap = null;
+      }
+      return openPanel(k);
+    }
+    if (b.dataset.s != null) {
+      const i = +b.dataset.s;
+      if (touchy() && b.classList.contains('pin')) { if (lastTap !== 's' + i) { lastTap = 's' + i; arrHL(i); return; } lastTap = null; }
+      return arrAct(i);
+    }
+  });
+  $('cm').addEventListener('click', () => { if ($('cm').dataset.r) openPanel($('cm').dataset.r); });
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.target.closest('.pin[data-r],.rowh,.arr [data-s],.pin.st'); if (!r) return;
+    if (r.dataset.r && !panel) { setSel(r.dataset.r); hoverRoom(r.dataset.r); }
+    if (r.dataset.row) { setSel(r.dataset.row); for (const p of document.querySelectorAll('.pin[data-r]')) p.classList.toggle('hv', p.dataset.r === r.dataset.row); }
+    if (r.dataset.s != null) arrHL(r.dataset.s);
+  });
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = e.target.closest('.pin[data-r],.rowh,.arr [data-s],.pin.st'); if (!r || r.contains(e.relatedTarget)) return;
+    if (r.dataset.r) hoverRoom(null);
+    if (r.dataset.row) for (const p of document.querySelectorAll('.pin.hv')) p.classList.remove('hv');
+    if (r.dataset.s != null) arrHL(-1);
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (M.open) closeModal(); else if (panel) closePanel(); else if (BACK[stop]) go(BACK[stop]); }
+    if (M.open && M.kind === 'turn') {
+      const st = 5;   // 30°
+      if (e.key === 'ArrowLeft') { M.moved = true; M.target = clamp(Math.round(M.target - st), 0, M.T.N - 1); }
+      if (e.key === 'ArrowRight') { M.moved = true; M.target = clamp(Math.round(M.target + st), 0, M.T.N - 1); }
+    }
+  });
+  addEventListener('resize', () => { resize(); placePins(); if (hcKey) hoverRoom(hcKey); });
+
+  // ------------------------------------------------------------------ start
+  resize(); stats();
+  const veil = $('veil');
+  const fail = setTimeout(() => veil.classList.add('fail'), 60000);
+  Promise.all([
+    still('H0'), Promise.race([clip('K1', true), nap(2500)]),   /* on a slow line the house opens anyway after 2.5 s; the flight keeps loading */
+    document.fonts && document.fonts.load('500 13px SFP').catch(() => {}),
+  ]).then(() => {
+    clearTimeout(fail); $('pct').textContent = '100';
+    setTimeout(() => veil.classList.add('gone'), 250);
+    body.dataset.stop = 'hero'; ui('hero'); dirty = true;
+    requestAnimationFrame(loop);
+    // then the rest, in the order you meet it
+    (async () => {
+      for (const s of ['R0', 'GR', 'AR', 'IN']) still(s);
+      await clip('L').catch(() => {});
+      await turn('so', nT(ROOMS.living)).p;
+      for (const s of ['c_salon', 'c_suite', 'c_piscine', 'c_entree']) still(s);
+      await turn('su', nT(ROOMS.master)).p; await turn('pi', nT(ROOMS.pool)).p;
+      for (const k of ['V', 'E', 'K1r', 'Lr', 'Vr', 'Er']) await clip(k).catch(() => {});
+    })();
+  }, err => { console.error(err); veil.classList.add('fail'); });
+  window.__naga = { go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, TURN };
+})();
