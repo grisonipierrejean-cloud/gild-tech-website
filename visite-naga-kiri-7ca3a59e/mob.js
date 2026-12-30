@@ -11,7 +11,7 @@
       c: [
         { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai.', go: 'Fly in' },
         { k: 'From above', t: 'Around the pool', b: 'Three bedrooms on one level, all opening onto the garden and the pool.', go: 'Lift the roof' },
-        { k: 'Tap a number', t: 'Lift the roof', b: 'Tap a number to see the room, or look around inside.', go: 'Go to the gate' },
+        { k: 'Tap a number', t: 'Choose a room', b: 'Tap a number to see the room, or look around inside.', go: 'Go to the gate' },
         { k: 'Arrival', t: 'The teak gate', b: 'A planted courtyard, then glass doors straight through to the pool.', go: 'Step inside' },
         { k: 'Inside', t: 'Living and dining', b: 'Glass on both sides: the pool on one, the garden on the other.', go: 'Look around' }
       ],
@@ -24,7 +24,7 @@
       c: [
         { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'Une villa de plain-pied avec piscine et sala sur le toit, dans une rue calme de Lamai.', go: 'Entrer en vol' },
         { k: 'Vue du ciel', t: 'Autour de la piscine', b: 'Trois chambres de plain-pied, toutes ouvertes sur le jardin et la piscine.', go: 'Lever le toit' },
-        { k: 'Touchez un numéro', t: 'Le toit se lève', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
+        { k: 'Touchez un numéro', t: 'Choisissez une pièce', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
         { k: 'Arrivée', t: 'Le portail en teck', b: 'Une cour plantée, puis des baies vitrées jusqu’à la piscine.', go: 'Entrer' },
         { k: 'Intérieur', t: 'Séjour et salle à\u00a0manger', b: 'Vitré des deux côtés : la piscine d’un côté, le jardin de l’autre.', go: 'Regarder autour' }
       ],
@@ -75,11 +75,29 @@
     $('chap').classList.toggle('compact', cur === 2 && !pick);
     segs(); pins();
   }
+  // once the roof is off the camera rises: the whole villa sits between the wordmark and the words, every number in view
+  const PLAN = [330, 1620];   // top and bottom of the villa on the vertical frame, in pixels
+  let rise = null, landed = false;
+  function frame() {
+    const W = mob.clientWidth, H = mob.clientHeight, c = Math.max(W / IW, H / IH), cx = (W - IW * c) * FX, cy = (H - IH * c) / 2;
+    if (cur !== 2) return { W, H, s: c, ox: cx, oy: cy };
+    if (!rise) {
+      const top = $('vtopbar').offsetTop + $('vtopbar').offsetHeight + 14, bot = $('chap').offsetTop - 18;
+      const s = Math.min(W / IW, (bot - top) / (PLAN[1] - PLAN[0]));
+      rise = { s, ox: (W - IW * s) / 2, oy: top - PLAN[0] * s + Math.max(0, (bot - top - (PLAN[1] - PLAN[0]) * s) / 2) };
+    }
+    const k = rise.s / c;
+    vs.style.transform = `translate(${rise.ox - k * cx}px,${rise.oy - k * cy}px) scale(${k})`;
+    $('stage').classList.add('z');
+    return { W, H, s: rise.s, ox: rise.ox, oy: rise.oy };
+  }
+  function settle() { rise = null; vs.style.transform = ''; $('stage').classList.remove('z'); }
   // the numbers on the plan follow the picture however the phone crops it
   function pins() {
     const box = $('vpins'); box.innerHTML = '';
     if (cur !== 2) return;
-    const W = mob.clientWidth, H = mob.clientHeight, s = Math.max(W / IW, H / IH), ox = (W - IW * s) * FX, oy = (H - IH * s) / 2;
+    const { W, s, ox, oy } = frame();
+    if (landed) { landed = false; box.classList.add('zin'); setTimeout(() => box.classList.remove('zin'), 1600); }
     for (const k in PIN) {
       const r = R[k]; if (!r) continue;
       const b = document.createElement('button'); b.type = 'button'; b.className = k === pick ? 'on' : ''; b.textContent = r.n; b.dataset.pin = k;
@@ -87,7 +105,7 @@
       box.appendChild(b);
     }
     // a number never sits under the words at the bottom
-    const top = $('chap').getBoundingClientRect().top - 8;
+    const top = $('chap').offsetTop - 8;
     box.querySelectorAll('button').forEach(b => { if (b.dataset.pin !== pick && parseFloat(b.style.top) + 22 > top) b.style.visibility = 'hidden'; });
   }
   function sheetFill() {
@@ -106,10 +124,11 @@
     if (busy || n === cur || n < 0 || n >= CH.length) return;
     if (Math.abs(n - cur) > 1) return go(cur + Math.sign(n - cur));
     busy = true; pick = null; mob.classList.add('playing'); $('vpins').innerHTML = '';
+    if (cur === 2 && rise) { settle(); await new Promise(r => setTimeout(r, 720)); }   // the camera comes back down before the clip
     const fwd = n > cur, name = fwd ? CH[cur].next : CH[n].next + 'r';
     const url = await Promise.race([clip(name), new Promise(r => setTimeout(() => r(null), 1500))]);
     await still(CH[n].img);
-    const done = () => { cur = n; mob.classList.remove('playing'); busy = false; chapter(); };
+    const done = () => { cur = n; landed = n === 2; mob.classList.remove('playing'); busy = false; chapter(); };
     const land = () => { vs.src = V + CH[n].img + '.webp'; requestAnimationFrame(() => { vc.classList.remove('on'); done(); }); };
     if (!url) { vs.style.opacity = 0; setTimeout(() => { vs.src = V + CH[n].img + '.webp'; vs.style.opacity = 1; done(); }, 600); return; }
     // the clip plays once; whatever happens (ended, refused, never started) the next shot lands exactly once
@@ -151,7 +170,7 @@
   sheet.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
   sheet.addEventListener('touchend', e => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (dy > 70 && sheet.scrollTop <= 0) closeSheet(); }, { passive: true });
   addEventListener('keydown', e => { if (!UP.matches || N.M.open) return; if (e.key === 'ArrowDown' || e.key === ' ') go(cur + 1); if (e.key === 'ArrowUp') go(cur - 1); if (e.key === 'Escape') closeSheet(); });
-  addEventListener('resize', pins);
+  addEventListener('resize', () => { if (cur === 2) { rise = null; } pins(); });
 
   texts();
   if (UP.matches) warm(); else UP.addEventListener('change', () => { if (UP.matches) { warm(); pins(); } }, { once: true });

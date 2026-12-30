@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* trailing slash needed for relative paths */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
-<script src="loadguard.js?v=9"></script>
+<script src="loadguard.js?v=10"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
@@ -240,7 +240,7 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .vfacts b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1}.vfacts span{display:block;margin-top:5px;font-size:12.5px;color:#9AA5B1}
 .vask{margin:18px 0 16px;font-size:14.5px;line-height:1.5;color:rgba(243,238,230,.8)}
 .vlegal{margin:16px 0 0;font-size:11.5px;line-height:1.5;color:#8893A0}
-.chap.compact .vt{font-size:clamp(38px,11vw,48px)}.chap.compact .vb{display:none}.chap.compact .vact{margin-top:16px}
+.chap.compact .vt{font-size:clamp(42px,12.5vw,56px)}.chap.compact .vb{display:none}.chap.compact .vact{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.vhint svg{animation:none}.chap,.segs i::after,.sheet{transition:none}}
 /* laptops */
 @media (max-width:1500px){
@@ -330,6 +330,14 @@ body.info .note{opacity:0!important;pointer-events:none}
 .vrows{margin:18px 0 0;border-top:1px solid rgba(243,238,230,.12)}
 .vrows div{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(243,238,230,.07);font-size:13.5px;line-height:1.45;color:#F3EEE6}
 .vrows small{font-size:12.5px;color:#9AA5B1}
+/* shot 3: the camera rises over the plan */
+.stage::before{content:"";position:absolute;inset:-60px;background:url(a/v/GR.webp) 47% 50%/cover;filter:blur(30px) brightness(.38);opacity:0;transition:opacity .7s ease}
+.stage.z::before{opacity:1}
+.stage.z img.media{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent);mask-composite:intersect}
+.stage img.media{transform-origin:0 0;transition:opacity .6s ease,transform .7s cubic-bezier(.3,.7,.2,1)}
+.pins.zin button{animation:pinin .45s ease .55s both}
+@keyframes pinin{from{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.stage img.media{transition:opacity .6s ease}.pins.zin button{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -391,7 +399,7 @@ body.info .note{opacity:0!important;pointer-events:none}
     <div class="pins" id="vpins"></div>
   </div>
   <div class="segs" id="vsegs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="vtop"><b>Naga Kiri</b><div class="vlang"><button type="button" data-ml="en">EN</button><button type="button" data-ml="fr">FR</button></div></div>
+  <div class="vtop" id="vtopbar"><b>Naga Kiri</b><div class="vlang"><button type="button" data-ml="en">EN</button><button type="button" data-ml="fr">FR</button></div></div>
   <div class="chap" id="chap">
     <p class="ix" id="vix"></p>
     <h1 class="vt" id="vt"></h1>
@@ -418,7 +426,7 @@ body.info .note{opacity:0!important;pointer-events:none}
 <script>
 window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
-<script src="app.js?v=9"></script>
-<script src="mob.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="mob.js?v=10"></script>
 </body>
 </html>
