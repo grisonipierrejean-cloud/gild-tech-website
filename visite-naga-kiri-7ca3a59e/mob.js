@@ -1,75 +1,149 @@
-// Naga Kiri Villa 15 · the page for a phone held upright. It reuses the look-around of app.js (window.__naga).
+// Naga Kiri Villa 15 · the film for a phone held upright. Five shots, a clip between each, swipe up to go on.
+// The look-around (panoramas) is the one of app.js, through window.__naga.
 (function () {
   'use strict';
   const N = window.__naga; if (!N) return;
+  const UP = matchMedia('(orientation:portrait) and (pointer:coarse)');
   const $ = id => document.getElementById(id);
+  const V = 'a/v/', IW = 1080, IH = 1920, FX = 0.47;   // the frame of the vertical film, and where it is centred
   const TX = {
-    en: { kick: 'Lamai, Koh Samui', lead: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai.', walk: 'Walk through the villa', pd: 'Price and details',
-      st1: 'bedrooms on one level', st2: 'private pool with garden', st3: 'on the roof terrace', st4: 'THB, Naga Kiri villas from',
-      roofT: 'Lift the roof', roofD: 'Every room, seen from above. Tap a number, then look around inside.',
-      roomsT: 'The rooms', roomsD: 'Three rooms in 240°. Drag with your finger inside.',
-      arrT: 'Arrival', arrD: 'A teak gate, a planted courtyard, then glass doors straight through to the pool.', arrGo: 'Step inside',
-      detT: 'The details', dPrice: 'Price', dPriceV: 'Naga Kiri villas from 7.5 M THB', dLay: 'Layout', dLayV: '3 bedrooms, one level', dOut: 'Outside', dOutV: 'Private pool, garden, rooftop sala', dLoc: 'Location',
+    en: {
+      c: [
+        { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai.', go: 'Fly in' },
+        { k: 'From above', t: 'Around the pool', b: 'Three bedrooms on one level, all opening onto the garden and the pool.', go: 'Lift the roof' },
+        { k: 'Every room', t: 'Lift the roof', b: 'Tap a number to see the room, or look around inside.', go: 'Go to the gate' },
+        { k: 'Arrival', t: 'The teak gate', b: 'A planted courtyard, then glass doors straight through to the pool.', go: 'Step inside' },
+        { k: 'Inside', t: 'Living and dining', b: 'Glass on both sides: the pool on one, the garden on the other.', go: 'Look around' }
+      ],
+      swipe: 'Swipe up', more: 'Price and contact', look: 'Look around', photo: 'See the photo', plan: 'On the plan', room: 'Room',
+      sheetT: 'Villa 15', deg: 'Look around 240°', ph: 'Photo',
+      facts: [['3', 'bedrooms on one level'], ['1', 'private pool and garden'], ['Sala', 'on the roof terrace'], ['7.5 M', 'THB, Naga Kiri villas from']],
       ask: 'Ask on WhatsApp for the price of villa 15, the completion date, the payment schedule and the ownership options for foreign buyers.',
-      cT: 'Questions about villa 15?', cD: 'Ask directly on WhatsApp. English spoken.', cGo: 'Ask on WhatsApp',
-      legal: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.", by: '3D tour by GILD-TECH',
-      room: 'Room', look: 'Look around', photo: 'See the photo', plan: 'On the plan', deg: 'Look around 240°', ph: 'Photo' },
-    fr: { kick: 'Lamai, Koh Samui', lead: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai.', walk: 'Visiter la villa', pd: 'Prix et détails',
-      st1: 'chambres de plain-pied', st2: 'piscine privée et jardin', st3: 'sur le toit-terrasse', st4: 'THB, villas Naga Kiri à partir de',
-      roofT: 'Levez le toit', roofD: 'Chaque pièce, vue d’en haut. Touchez un numéro, puis regardez autour de vous.',
-      roomsT: 'Les pièces', roomsD: 'Trois pièces à 240°. Faites glisser votre doigt à l’intérieur.',
-      arrT: 'Arrivée', arrD: 'Un portail en teck, une cour plantée, puis des baies vitrées jusqu’à la piscine.', arrGo: 'Entrer',
-      detT: 'Les détails', dPrice: 'Prix', dPriceV: 'Villas Naga Kiri à partir de 7,5 M THB', dLay: 'Plan', dLayV: '3 chambres, de plain-pied', dOut: 'Extérieur', dOutV: 'Piscine privée, jardin, sala sur le toit', dLoc: 'Emplacement',
-      ask: 'Demandez sur WhatsApp le prix de la villa 15, la date de livraison, l’échéancier de paiement et les options de propriété pour un acheteur étranger.',
-      cT: 'Une question sur la villa 15 ?', cD: 'Écrivez directement sur WhatsApp. On vous répond en anglais.', cGo: 'Écrire sur WhatsApp',
-      legal: 'Images de synthèse réalisées à partir de la maquette 3D du projet : vue d’artiste, non contractuelle. Les finitions peuvent différer.', by: 'Visite 3D par GILD-TECH',
-      room: 'Pièce', look: 'Regarder autour', photo: 'Voir la photo', plan: 'Sur le plan', deg: 'Regarder autour à 240°', ph: 'Photo' }
+      wa: 'Ask about this villa on WhatsApp',
+      legal: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ. 3D tour by GILD-TECH."
+    },
+    fr: {
+      c: [
+        { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'Une villa de plain-pied avec piscine et sala sur le toit, dans une rue calme de Lamai.', go: 'Entrer en vol' },
+        { k: 'Vue du ciel', t: 'Autour de la piscine', b: 'Trois chambres de plain-pied, toutes ouvertes sur le jardin et la piscine.', go: 'Lever le toit' },
+        { k: 'Chaque pièce', t: 'Le toit se lève', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
+        { k: 'Arrivée', t: 'Le portail en teck', b: 'Une cour plantée, puis des baies vitrées jusqu’à la piscine.', go: 'Entrer' },
+        { k: 'Intérieur', t: 'Séjour et salle à manger', b: 'Vitré des deux côtés : la piscine d’un côté, le jardin de l’autre.', go: 'Regarder autour' }
+      ],
+      swipe: 'Glissez vers le haut', more: 'Prix et contact', look: 'Regarder autour', photo: 'Voir la photo', plan: 'Sur le plan', room: 'Pièce',
+      sheetT: 'Villa 15', deg: 'Regarder autour à 240°', ph: 'Photo',
+      facts: [['3', 'chambres de plain-pied'], ['1', 'piscine privée et jardin'], ['Sala', 'sur le toit-terrasse'], ['7,5 M', 'THB, villas Naga Kiri à partir de']],
+      ask: 'Demandez sur WhatsApp le prix de la villa 15, la date de livraison, l’échéancier et les options de propriété pour un acheteur étranger.',
+      wa: 'Se renseigner sur WhatsApp',
+      legal: 'Images de synthèse réalisées à partir de la maquette 3D du projet : vue d’artiste, non contractuelle. Les finitions peuvent différer. Visite 3D par GILD-TECH.'
+    }
   };
-  let sel = 'living';
-  const T = k => TX[N.lang][k] || TX.en[k];
-  const R = N.ROOMS;
-  const NM = r => N.lang === 'fr' ? r.nome[1] : r.nome[0];
+  const T = () => TX[N.lang] || TX.en;
+  // the shots, and the clip that leads from each to the next
+  const CH = [{ img: 'H0', next: 'K1' }, { img: 'R0', next: 'L' }, { img: 'GR', next: 'V' }, { img: 'AR', next: 'E' }, { img: 'IN' }];
+  // the rooms on the plan with the roof lifted, in pixels of the vertical frame (from the 3D model's camera)
+  const PIN = { living: [667, 903], master: [138, 514], pool: [374, 922], bed1: [808, 527], bed2: [87, 1432], entry: [929, 983] };
+  const R = N.ROOMS, NM = r => N.lang === 'fr' ? r.nome[1] : r.nome[0];
+  const mob = $('mob'), vs = $('vs'), vc = $('vc'), sheet = $('vsheet');
+  let cur = 0, busy = false, pick = null;
 
+  // ---- loading: the shots first, then the clips in the order you meet them
+  const IMG = {}, CLIP = {};
+  const still = k => IMG[k] || (IMG[k] = new Promise(res => { const im = new Image(); im.decoding = 'async'; im.src = V + k + '.webp'; im.decode().then(() => res(true), () => res(false)); }));
+  const clip = k => CLIP[k] || (CLIP[k] = fetch(V + k + '.mp4').then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => URL.createObjectURL(b)).catch(() => null));
+  function warm() { (async () => { for (const c of CH) await still(c.img); for (const c of CH) if (c.next) await clip(c.next); })(); }
+
+  // ---- what the screen says
+  function segs() { $('vsegs').querySelectorAll('i').forEach((s, i) => s.classList.toggle('on', i <= cur)); }
+  function chapter() {
+    const c = T().c[cur], last = cur === CH.length - 1;
+    $('vix').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(CH.length).padStart(2, '0')}  ·  ${c.k}`;
+    $('vt').textContent = c.t; $('vb').textContent = c.b;
+    let h = '';
+    if (pick && cur === 2) {
+      const r = R[pick];
+      $('vix').textContent = `${T().room} ${r.n}`; $('vt').textContent = NM(r); $('vb').textContent = N.lang === 'fr' ? r.det[1] : r.det[0];
+      if (r.turn) h += `<button type="button" class="vbtn" data-do="pano:${pick}">${T().look}</button>`;
+      else if (r.foto) h += `<button type="button" class="vbtn" data-do="photo:${pick}">${T().photo}</button>`;
+      h += `<button type="button" class="vlink" data-do="next">${c.go}</button>`;
+    } else if (last) {
+      h = `<button type="button" class="vbtn" data-do="pano:living">${c.go}</button><button type="button" class="vlink" data-do="sheet">${T().more}</button>`;
+    } else {
+      h = `<button type="button" class="vbtn" data-do="next">${c.go}</button>`;
+      if (cur === 0) h += `<span class="vhint" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>${T().swipe}</span>`;
+      else h += `<button type="button" class="vlink" data-do="sheet">${T().more}</button>`;
+    }
+    $('vact').innerHTML = h;
+    segs(); pins();
+  }
+  // the numbers on the plan follow the picture however the phone crops it
   function pins() {
-    const box = $('mpins'); box.querySelectorAll('.mpin').forEach(p => p.remove());
-    for (const k in R) {
-      const r = R[k], b = document.createElement('button');
-      b.type = 'button'; b.className = 'mpin' + (k === sel ? ' on' : ''); b.textContent = r.n; b.dataset.k = k;
-      b.style.left = (r.p[0] / 19.2) + '%'; b.style.top = (r.p[1] / 10.8) + '%'; b.setAttribute('aria-label', NM(r));
+    const box = $('vpins'); box.innerHTML = '';
+    if (cur !== 2) return;
+    const W = mob.clientWidth, H = mob.clientHeight, s = Math.max(W / IW, H / IH), ox = (W - IW * s) * FX, oy = (H - IH * s) / 2;
+    for (const k in PIN) {
+      const r = R[k]; if (!r) continue;
+      const b = document.createElement('button'); b.type = 'button'; b.className = k === pick ? 'on' : ''; b.textContent = r.n; b.dataset.pin = k;
+      b.style.left = (ox + PIN[k][0] * s) + 'px'; b.style.top = (oy + PIN[k][1] * s) + 'px'; b.setAttribute('aria-label', NM(r));
       box.appendChild(b);
     }
   }
-  function card() {
-    const r = R[sel];
-    $('mck').textContent = `${T('room')} ${r.n}`; $('mcn').textContent = NM(r);
-    const go = $('mcgo'); go.hidden = false;
-    if (r.turn) { go.textContent = T('look'); go.dataset.k = sel; go.dataset.kind = 'pano'; }
-    else if (r.foto) { go.textContent = T('photo'); go.dataset.k = sel; go.dataset.kind = 'photo'; }
-    else go.hidden = true;
+  function sheetFill() {
+    const t = T();
+    $('vsht').textContent = t.sheetT;
+    $('vrooms').innerHTML = Object.keys(R).filter(k => R[k].foto).map(k => { const r = R[k]; return `<button type="button" data-do="${r.turn ? 'pano' : 'photo'}:${k}"><img src="a/d/${r.foto}.webp" alt="${NM(r)}" loading="lazy"><b>${NM(r)}</b><span>${r.turn ? t.deg : t.ph}</span></button>`; }).join('');
+    $('vfacts').innerHTML = t.facts.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+    $('vask').textContent = t.ask; $('vwa').textContent = t.wa; $('vlegal').textContent = t.legal;
   }
-  function rail() {
-    $('mrail').innerHTML = Object.keys(R).filter(k => R[k].foto).map(k => {
-      const r = R[k];
-      return `<button type="button" data-${r.turn ? 'pano' : 'room'}="${k}"><img src="a/d/${r.foto}.webp" alt="${NM(r)}" loading="lazy"><b>${NM(r)}</b><span>${r.turn ? T('deg') : T('ph')}</span></button>`;
-    }).join('');
-  }
-  function texts() {
-    document.querySelectorAll('#mob [data-m]').forEach(el => { const v = TX[N.lang][el.dataset.m]; if (v) el.textContent = v; });
-    document.querySelectorAll('.mlang button').forEach(b => b.classList.toggle('on', b.dataset.ml === N.lang));
-    pins(); card(); rail();
-  }
-  function photoOf(k) { const r = R[k]; N.openPhoto(r.foto, `Naga Kiri · ${T('room')} ${r.n}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
+  function texts() { document.querySelectorAll('.vlang button').forEach(b => b.classList.toggle('on', b.dataset.ml === N.lang)); chapter(); sheetFill(); }
 
-  $('mob').addEventListener('click', e => {
-    const b = e.target.closest('button,a'); if (!b) return;
+  // ---- moving between shots: the clip plays, and the next shot takes its place on the last frame
+  async function go(n) {
+    if (busy || n === cur || n < 0 || n >= CH.length) return;
+    if (Math.abs(n - cur) > 1) return go(cur + Math.sign(n - cur));
+    busy = true; pick = null; mob.classList.add('playing'); $('vpins').innerHTML = '';
+    const fwd = n > cur, name = fwd ? CH[cur].next : CH[n].next + 'r';
+    const url = await Promise.race([clip(name), new Promise(r => setTimeout(() => r(null), 1500))]);
+    await still(CH[n].img);
+    const done = () => { cur = n; mob.classList.remove('playing'); busy = false; chapter(); };
+    const land = () => { vs.src = V + CH[n].img + '.webp'; requestAnimationFrame(() => { vc.classList.remove('on'); done(); }); };
+    if (!url) { vs.style.opacity = 0; setTimeout(() => { vs.src = V + CH[n].img + '.webp'; vs.style.opacity = 1; done(); }, 600); return; }
+    vc.src = url; vc.currentTime = 0;
+    vc.onplaying = () => vc.classList.add('on');
+    vc.onended = land;
+    vc.play().catch(() => { vc.onended = null; land(); });
+    if (!fwd) clip(CH[n].next + 'r');
+  }
+  const openSheet = () => { sheet.hidden = false; requestAnimationFrame(() => sheet.classList.remove('off')); };
+  const closeSheet = () => { sheet.classList.add('off'); setTimeout(() => { sheet.hidden = true; }, 450); };
+  sheet.classList.add('off');
+
+  mob.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ml) { N.setLang(b.dataset.ml); texts(); return; }
-    if (b.classList.contains('mpin')) { sel = b.dataset.k; pins(); card(); return; }
-    if (b.id === 'mcgo') { if (b.dataset.kind === 'pano') N.openTurn(b.dataset.k); else photoOf(b.dataset.k); return; }
-    if (b.dataset.pano) { N.openTurn(b.dataset.pano); return; }
-    if (b.dataset.room) { photoOf(b.dataset.room); return; }
-    if (b.dataset.photo) { N.openPhoto(b.dataset.photo, 'Naga Kiri', T('arrT'), T('arrD')); return; }
+    if (b.dataset.pin) { pick = pick === b.dataset.pin ? null : b.dataset.pin; chapter(); return; }
+    if (b.id === 'vclose') return closeSheet();
+    const d = b.dataset.do; if (!d) return;
+    if (d === 'next') return go(cur + 1);
+    if (d === 'sheet') return openSheet();
+    const [kind, k] = d.split(':');
+    if (kind === 'pano') return N.openTurn(k);
+    if (kind === 'photo') { const r = R[k]; return N.openPhoto(r.foto, `Naga Kiri · ${T().room} ${r.n}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
   });
+  // swipe up to go on, down to go back; the sheet closes with a swipe down
+  let y0 = null, t0 = 0;
+  $('stage').addEventListener('touchstart', e => { y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  $('stage').addEventListener('touchend', e => {
+    if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null;
+    if (Date.now() - t0 > 900 || Math.abs(dy) < 50) return;
+    if (dy < 0) go(cur + 1); else go(cur - 1);
+  }, { passive: true });
+  sheet.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener('touchend', e => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (dy > 70 && sheet.scrollTop <= 0) closeSheet(); }, { passive: true });
+  addEventListener('keydown', e => { if (!UP.matches || N.M.open) return; if (e.key === 'ArrowDown' || e.key === ' ') go(cur + 1); if (e.key === 'ArrowUp') go(cur - 1); if (e.key === 'Escape') closeSheet(); });
+  addEventListener('resize', pins);
+
   texts();
-  // the panorama of the living room is the first thing people open: fetch it early
-  if (matchMedia('(orientation:portrait) and (pointer:coarse)').matches) N.preload('pano_salon');
+  if (UP.matches) warm(); else UP.addEventListener('change', () => { if (UP.matches) { warm(); pins(); } }, { once: true });
+  window.__vfilm = { go, get cur() { return cur; }, get busy() { return busy; } };
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* trailing slash needed for relative paths */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
-<script src="loadguard.js?v=5"></script>
+<script src="loadguard.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
@@ -180,8 +180,9 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .mob{display:none}
 /* phone held upright: a page that scrolls, the look-around opens full screen */
 @media (orientation:portrait) and (pointer:coarse){
-  .mob{display:block;position:fixed;inset:0;z-index:15;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0D141C;color:#F2EDE4;font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.5}
-  body>.ui,body>.tip,#note,.tabs{display:none!important}
+  .mob{display:block;position:fixed;inset:0;z-index:15;overflow:hidden;background:#0B1016;color:#F3EEE6;font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.5}
+  body>.ui,body>.tip,#note,.tabs,.veil{display:none!important}
+  body{overflow:hidden}
   .modal{background:#000}
   .modal .box{width:100vw;height:100dvh;border-radius:0;padding:0;background:#0D141C;box-shadow:none;display:flex;flex-direction:column}
   .modal.off .box{transform:translateY(24px)}
@@ -195,53 +196,51 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
   .comp span{letter-spacing:0}
 }
 .mob *{box-sizing:border-box}
-.mob a,.mob button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mob button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mob .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
-.mob .mute{color:#9BA6B2}
-.mob .lnk{border-bottom:1px solid rgba(242,237,228,.4);padding-bottom:2px}
-.mob .btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 24px;border-radius:999px;background:#F2EDE4;color:#0D141C;font-weight:600}
-.mob .btn.full{display:flex;width:100%}
-.mob .btn.line{background:none;color:#F2EDE4;box-shadow:inset 0 0 0 1px rgba(242,237,228,.38)}
-.mh{position:relative;height:min(100svh,760px);min-height:600px;overflow:hidden}
-.mh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%;animation:mkb 18s ease-out both}
-@keyframes mkb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.mh .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,28,.6) 0%,rgba(13,20,28,0) 20%,rgba(13,20,28,0) 36%,rgba(13,20,28,.85) 64%,#0D141C 94%)}
-.mh nav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
-.mh nav b{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600}
-.mlang{display:flex;gap:4px;font-size:13px;font-weight:600}.mlang button{min-width:44px;height:44px;border-radius:999px;color:rgba(242,237,228,.55)}.mlang button.on{color:#F2EDE4;box-shadow:inset 0 0 0 1px rgba(242,237,228,.35)}
-.mh .tx{position:absolute;left:24px;right:24px;bottom:34px}
-.mh .k{margin:0;font-size:13px;letter-spacing:.03em;color:#D8CFC0}
-.mh h1{margin:6px 0 0;font-size:66px;line-height:.95}
-.mh p.l{margin:14px 0 0;font-size:16px;line-height:1.45;color:rgba(242,237,228,.88);max-width:330px}
-.mh .cta{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:22px}
-.mstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin:4px 24px 44px;padding-top:24px;border-top:1px solid rgba(242,237,228,.14)}
-.mstats b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1}.mstats span{display:block;margin-top:6px;font-size:13px;color:#9BA6B2}
-.msec{padding:0 24px 48px}
-.msec h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;line-height:1.05}
-.msec>p{margin:10px 0 18px;color:rgba(242,237,228,.8)}
-.mplan{position:relative;height:410px;border-radius:18px;overflow:hidden;background:#16202B}
-.mplan .in{position:absolute;top:0;height:100%;aspect-ratio:16/9;left:50%;transform:translateX(-49.5%)}
-.mplan .in img{width:100%;height:100%;display:block}
-.mpin{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;background:rgba(13,20,28,.85)!important;box-shadow:inset 0 0 0 1.5px rgba(242,237,228,.85)}
-.mpin.on{background:#F2EDE4!important;color:#0D141C!important}
-.mcard{margin-top:12px;padding:14px 16px;border-radius:14px;background:#16202B;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.mcard small{display:block;font-size:12px;color:#9BA6B2}.mcard b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:23px;line-height:1.15}
-.mcard .lnk{white-space:nowrap;font-size:14px}
-.mrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 4px;margin:0 -24px;scrollbar-width:none}.mrail::-webkit-scrollbar{display:none}
-.mrail button{flex:0 0 74%;scroll-snap-align:start;text-align:left}
-.mrail img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
-.mrail b{display:block;margin-top:12px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:23px}.mrail span{font-size:13px;color:#9BA6B2}
-.marr{position:relative;height:540px;overflow:hidden;margin-bottom:48px}
-.marr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.marr .sh{position:absolute;inset:0;background:linear-gradient(180deg,#0D141C 0%,rgba(13,20,28,0) 24%,rgba(13,20,28,0) 50%,rgba(13,20,28,.92) 100%)}
-.marr .tx{position:absolute;left:24px;right:24px;bottom:28px}.marr p{margin:8px 0 14px;color:rgba(242,237,228,.85)}
-.mrows{border-top:1px solid rgba(242,237,228,.14);margin-top:18px}
-.mrows div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(242,237,228,.14)}.mrows div span:first-child{color:#9BA6B2}.mrows div span:last-child{text-align:right}
-.mask{margin-top:16px;color:rgba(242,237,228,.8)}
-.mcontact{margin:0 24px 36px;padding:24px;border-radius:18px;background:#16202B}
-.mcontact p{margin:6px 0 20px;color:rgba(242,237,228,.82)}
-.mfoot{padding:0 24px calc(40px + env(safe-area-inset-bottom,0px));font-size:12px;line-height:1.55;color:#8A95A1}.mfoot p{margin:0 0 12px}
-@media (prefers-reduced-motion:reduce){.mh img{animation:none}}
+.stage{position:absolute;inset:0;overflow:hidden;background:#0B1016;touch-action:none}
+.stage .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
+.stage video{opacity:0;transition:opacity .12s linear}
+.stage video.on{opacity:1}
+.stage img{transition:opacity .6s ease}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,17,.55) 0%,rgba(8,12,17,0) 16%,rgba(8,12,17,0) 48%,rgba(8,12,17,.72) 76%,rgba(8,12,17,.92) 100%);transition:opacity .5s}
+.mob.playing .shade{opacity:.35}
+.segs{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:16px;display:flex;gap:5px;z-index:3}
+.segs i{flex:1;height:2px;border-radius:2px;background:rgba(243,238,230,.28);overflow:hidden;position:relative}
+.segs i::after{content:"";position:absolute;inset:0;background:#F3EEE6;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.segs i.on::after{transform:scaleX(1)}
+.vtop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 20px);left:20px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.vtop b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.01em}
+.vlang{display:flex}.vlang button{min-width:44px;height:44px;font-size:13px;font-weight:600;color:rgba(243,238,230,.5)}.vlang button.on{color:#F3EEE6}
+.chap{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:3;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.mob.playing .chap{opacity:0;transform:translateY(14px);pointer-events:none}
+.ix{margin:0 0 10px;font-size:12px;letter-spacing:.12em;color:rgba(243,238,230,.72)}
+.vt{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(46px,14vw,64px);line-height:.95;letter-spacing:-.005em}
+.vb{margin:12px 0 0;max-width:320px;font-size:16px;line-height:1.45;color:rgba(243,238,230,.86)}
+.vact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#F3EEE6!important;color:#0B1016!important;font-weight:600!important;font-size:15px!important}
+.vbtn.full{display:flex;width:100%}
+.vlink{height:44px;display:inline-flex;align-items:center;font-size:15px;color:#F3EEE6;border-bottom:1px solid rgba(243,238,230,.45)!important;padding-bottom:1px!important}
+.vhint{display:inline-flex;align-items:center;gap:8px;height:44px;font-size:14px;color:rgba(243,238,230,.8)}
+.vhint svg{animation:vup 1.8s ease-in-out infinite}
+@keyframes vup{0%,100%{transform:translateY(2px);opacity:.6}50%{transform:translateY(-4px);opacity:1}}
+.pins{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+.pins button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:rgba(11,16,22,.72)!important;box-shadow:inset 0 0 0 1.5px rgba(243,238,230,.85);font-weight:600;font-size:14px}
+.pins button.on{background:#F3EEE6!important;color:#0B1016!important}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88svh;overflow-y:auto;z-index:5;padding:14px 22px calc(env(safe-area-inset-bottom,0px) + 22px);background:#10171F;border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.45);transform:translateY(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sheet.off{transform:translateY(105%)}
+.grab{width:40px;height:4px;border-radius:4px;background:rgba(243,238,230,.25);margin:0 auto 14px}
+.vclose{position:absolute;top:10px;right:12px;width:44px;height:44px;display:grid;place-items:center;color:rgba(243,238,230,.8)}
+.sheet h2{margin:6px 0 16px;font-size:34px;line-height:1.05}
+.vrooms{display:flex;gap:10px;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.vrooms::-webkit-scrollbar{display:none}
+.vrooms button{flex:0 0 46%;scroll-snap-align:start;text-align:left}
+.vrooms img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.vrooms b{display:block;margin-top:8px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;line-height:1.15}.vrooms span{font-size:12px;color:#9AA5B1}
+.vfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:22px 0 4px;padding-top:18px;border-top:1px solid rgba(243,238,230,.12)}
+.vfacts b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1}.vfacts span{display:block;margin-top:5px;font-size:12.5px;color:#9AA5B1}
+.vask{margin:18px 0 16px;font-size:14.5px;line-height:1.5;color:rgba(243,238,230,.8)}
+.vlegal{margin:16px 0 0;font-size:11.5px;line-height:1.5;color:#8893A0}
+@media (prefers-reduced-motion:reduce){.vhint svg{animation:none}.chap,.segs i::after,.sheet{transition:none}}
 /* laptops */
 @media (max-width:1500px){
   .fcard{width:640px;padding:22px 26px 22px 24px}.fcard .n{font-size:56px;height:52px}.fcard .t b{font-size:21px}.fcard .t span{font-size:14.5px}.fcard .k2{margin-top:16px}
@@ -342,55 +341,31 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 <div class="tip" id="tip"></div>
 <span id="rt" hidden></span><span id="rs" hidden></span>
 <div class="mob" id="mob" aria-label="Naga Kiri Villa 15">
-  <header class="mh">
-    <img src="a/d/H0.webp" alt="Naga Kiri Villa 15 at dusk" fetchpriority="high">
-    <div class="sh"></div>
-    <nav><b>Naga Kiri</b><div class="mlang"><button type="button" data-ml="en">EN</button><button type="button" data-ml="fr">FR</button></div></nav>
-    <div class="tx">
-      <p class="k" data-m="kick">Lamai, Koh Samui</p>
-      <h1 class="serif">Villa 15</h1>
-      <p class="l" data-m="lead">A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai.</p>
-      <div class="cta"><button type="button" class="btn" data-pano="living" data-m="walk">Walk through the villa</button><a href="#mdet" class="lnk" data-m="pd">Price and details</a></div>
-    </div>
-  </header>
-  <div class="mstats">
-    <div><b>3</b><span data-m="st1">bedrooms on one level</span></div>
-    <div><b>1</b><span data-m="st2">private pool with garden</span></div>
-    <div><b>Sala</b><span data-m="st3">on the roof terrace</span></div>
-    <div><b>7.5 M</b><span data-m="st4">THB, Naga Kiri villas from</span></div>
+  <div class="stage" id="stage">
+    <img id="vs" class="media" src="a/v/H0.webp" alt="Naga Kiri Villa 15 at dusk" fetchpriority="high">
+    <video id="vc" class="media" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="pins" id="vpins"></div>
   </div>
-  <section class="msec">
-    <h2 data-m="roofT">Lift the roof</h2>
-    <p data-m="roofD">Every room, seen from above. Tap a number, then look around inside.</p>
-    <div class="mplan"><div class="in" id="mpins"><img src="a/d/GR.webp" alt="The villa from above with the roof lifted" loading="lazy"></div></div>
-      <div class="mcard"><div><small id="mck"></small><b id="mcn"></b></div><button type="button" class="lnk" id="mcgo"></button></div>
-  </section>
-  <section class="msec">
-    <h2 data-m="roomsT">The rooms</h2>
-    <p data-m="roomsD">Three rooms in 240°. Drag with your finger inside.</p>
-    <div class="mrail" id="mrail"></div>
-  </section>
-  <section class="marr">
-    <img src="a/d/AR.webp" alt="The teak front gate between lit planters" loading="lazy">
-    <div class="sh"></div>
-    <div class="tx"><h2 class="serif" style="margin:0;font-size:38px" data-m="arrT">Arrival</h2><p data-m="arrD">A teak gate, a planted courtyard, then glass doors straight through to the pool.</p><button type="button" class="lnk" data-photo="IN" data-m="arrGo">Step inside</button></div>
-  </section>
-  <section class="msec" id="mdet">
-    <h2 data-m="detT">The details</h2>
-    <div class="mrows">
-      <div><span data-m="dPrice">Price</span><span data-m="dPriceV">Naga Kiri villas from 7.5 M THB</span></div>
-      <div><span data-m="dLay">Layout</span><span data-m="dLayV">3 bedrooms, one level</span></div>
-      <div><span data-m="dOut">Outside</span><span data-m="dOutV">Private pool, garden, rooftop sala</span></div>
-      <div><span data-m="dLoc">Location</span><span>Lamai, Koh Samui</span></div>
-    </div>
-    <p class="mask" data-m="ask">Ask on WhatsApp for the price of villa 15, the completion date, the payment schedule and the ownership options for foreign buyers.</p>
-  </section>
-  <div class="mcontact">
-    <b class="serif" style="font-size:28px;display:block;line-height:1.1" data-m="cT">Questions about villa 15?</b>
-    <p data-m="cD">Ask directly on WhatsApp. English spoken.</p>
-    <button type="button" class="btn full" data-book data-m="cGo">Ask on WhatsApp</button>
+  <div class="segs" id="vsegs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vtop"><b>Naga Kiri</b><div class="vlang"><button type="button" data-ml="en">EN</button><button type="button" data-ml="fr">FR</button></div></div>
+  <div class="chap" id="chap">
+    <p class="ix" id="vix"></p>
+    <h1 class="vt" id="vt"></h1>
+    <p class="vb" id="vb"></p>
+    <div class="vact" id="vact"></div>
   </div>
-  <footer class="mfoot"><p data-m="legal">Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.</p><p data-m="by">3D tour by GILD-TECH</p></footer>
+  <div class="sheet" id="vsheet" role="dialog" aria-modal="true" aria-labelledby="vsht" hidden>
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="vclose" id="vclose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 class="serif" id="vsht"></h2>
+    <div class="vrooms" id="vrooms"></div>
+    <div class="vfacts" id="vfacts"></div>
+    <p class="vask" id="vask"></p>
+    <button type="button" class="vbtn full" data-book id="vwa"></button>
+    <p class="vlegal" id="vlegal"></p>
+  </div>
 </div>
 <div class="veil" id="veil"><img src="a/d/H0.webp" alt="" aria-hidden="true">
   <div><b>Naga Kiri</b><small><span id="vl">Loading the villa</span> <span id="pct">0</span>%</small>
@@ -399,7 +374,7 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 <script>
 window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
-<script src="app.js?v=5"></script>
-<script src="mob.js?v=5"></script>
+<script src="app.js?v=6"></script>
+<script src="mob.js?v=6"></script>
 </body>
 </html>
