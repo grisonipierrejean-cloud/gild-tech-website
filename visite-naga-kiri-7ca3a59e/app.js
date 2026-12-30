@@ -30,6 +30,19 @@
       ask: 'Demandez sur WhatsApp la disponibilité et le prix exact de la villa 15, ainsi que la date de livraison.',
       src: 'Informations issues de l’annonce de vente publiée du projet (août 2026) : indicatives, à confirmer. Images de synthèse réalisées à partir de la maquette 3D : vue d’artiste, non contractuelle.' }
   };
+  // on gild-tech.com itself the tour is GILD-TECH's showcase: the questions come to GILD-TECH, not to the villa
+  const HOME = !!window.GT_HOME;
+  if (HOME) {
+    TX.en.book = TXU.en.book = 'Get this tour for your project'; TX.fr.book = TXU.fr.book = 'La même visite pour votre projet';
+    INFO.en.ask = "This tour is a GILD-TECH demo, made from the developer's 3D model of villa 15. Want the same for your project?";
+    INFO.fr.ask = 'Cette visite est une démo GILD-TECH, réalisée à partir de la maquette 3D du promoteur. Vous voulez la même pour votre projet ?';
+    // on the home page the visitor is told whose work this is: one quiet line, above the title and under the wordmark
+    TX.en.by = '3D tour by GILD-TECH'; TX.fr.by = 'Visite 3D par GILD-TECH';
+    const h1 = document.querySelector('.hero h1'); if (h1) h1.insertAdjacentHTML('beforebegin', '<p class="by" data-t="by">3D tour by GILD-TECH</p>');
+    const wm = document.querySelector('#vtopbar b'); if (wm) wm.insertAdjacentHTML('beforeend', '<small data-t="by">3D tour by GILD-TECH</small>');
+  }
+  // a title that rises word by word, like the titles of a film
+  const riseHTML = t => String(t).split(' ').map((w, i) => `<i class="rw"><i style="--d:${(0.08 + i * 0.09).toFixed(2)}s">${w}</i></i>`).join(' ');
   const t_ = k => (UPRIGHT.matches && TXU[LANG][k]) || TX[LANG][k] || TX.en[k] || k;
   const L2 = (en, fr) => LANG === 'fr' ? fr : en;
   const ROOT = 'a/', DIR = ROOT + 'd/';
@@ -272,7 +285,7 @@
   function card(k, k2, n, t, d, btns, goKey) {
     $('ck').innerHTML = k; $('ck2').textContent = k2; const cn = $('cn');
     if (n !== rollPrev) { cn.innerHTML = n ? `<span class="roll">${n}</span>` : ''; rollPrev = n; }
-    $('ct').textContent = t; $('cd').textContent = d;
+    $('ct').innerHTML = riseHTML(t); $('cd').textContent = d;
     const m = $('cm'); m.classList.toggle('go', !!goKey); if (goKey) m.dataset.r = goKey; else delete m.dataset.r;
     $('cb').innerHTML = btns.map(([s, act, fill]) => `<button class="pill${fill ? ' fill' : ''}" data-act="${act}">${s}</button>`).join('');
   }
@@ -377,7 +390,7 @@
       <p class="ask">${I.ask}</p>
       <div class="acts"><button class="pill fill" data-act="book">${t_('book')}</button></div>
       <div class="rw">${I.rows.map(f => `<div><small>${f[0]}</small><span>${f[1]}</span></div>`).join('')}</div>
-      <p class="src">${I.src}</p></div>`;
+      <p class="src">${I.src}</p>${HOME ? `<a class="agl" href="${L2('/agencies/', '/index-fr.html')}">${L2('GILD-TECH for estate agencies', 'GILD-TECH pour les agences immobilières')}</a>` : ''}</div>`;
     hp.scrollTop = 0; requestAnimationFrame(() => show(hp, true));
     show($('card'), false);
   }
@@ -523,8 +536,8 @@
 
   // ------------------------------------------------------------------ buttons, pins, rows
   // the «ask» button: the WhatsApp of the person who answers buyers (empty = the buttons are hidden)
-  const WA_NUMBER = '61413330087';
-  const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
+  const WA_NUMBER = HOME ? '33699080539' : '61413330087';
+  const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(HOME ? L2('Hello, I have just seen the Naga Kiri 3D tour on gild-tech.com and I would like the same for my project.', 'Bonjour, je viens de voir la visite 3D de Naga Kiri sur gild-tech.com et j’aimerais la même pour mon projet.') : L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
   if (!WA_NUMBER) { const st = document.createElement('style'); st.textContent = '[data-book],[data-act=book]{display:none!important}'; document.head.appendChild(st); }
   function setLang(l) { if (l === LANG) return; LANG = l; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel && panel.mode === 'info') openInfo(); else if (panel) openList(); }
   document.addEventListener('click', e => {
@@ -606,5 +619,5 @@
     })();
   }, err => { console.error(err); veil.classList.add('fail'); });
   UPRIGHT.addEventListener('change', () => { try { ui(stop); } catch (e) {} });
-  window.__naga = { INFO, openInfo, go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
+  window.__naga = { HOME, riseHTML, INFO, openInfo, go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
 })();

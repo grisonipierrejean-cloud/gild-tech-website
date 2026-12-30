@@ -34,6 +34,7 @@
       legal: 'Visite 3D par GILD-TECH.'
     }
   };
+  if (N.HOME) { TX.en.wa = 'Get this tour for your project'; TX.fr.wa = 'La même visite pour votre projet'; }
   const T = () => TX[N.lang] || TX.en;
   // the shots, and the clip that leads from each to the next
   const CH = [{ img: 'H0', next: 'K1' }, { img: 'R0', next: 'L' }, { img: 'GR', next: 'V' }, { img: 'AR', next: 'E' }, { img: 'IN' }];
@@ -54,11 +55,11 @@
   function chapter() {
     const c = T().c[cur], last = cur === CH.length - 1;
     $('vix').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(CH.length).padStart(2, '0')}  ·  ${c.k}`;
-    $('vt').textContent = c.t; $('vb').textContent = c.b;
+    $('vt').innerHTML = N.riseHTML(c.t); $('vb').textContent = c.b;
     let h = '';
     if (pick && cur === 2) {
       const r = R[pick];
-      $('vix').textContent = `${T().room} ${String(r.n).padStart(2, '0')}`; $('vt').textContent = NM(r); $('vb').textContent = N.lang === 'fr' ? r.det[1] : r.det[0];
+      $('vix').textContent = `${T().room} ${String(r.n).padStart(2, '0')}`; $('vt').innerHTML = N.riseHTML(NM(r)); $('vb').textContent = N.lang === 'fr' ? r.det[1] : r.det[0];
       if (r.turn) h += `<button type="button" class="vbtn" data-do="pano:${pick}">${T().look}</button>`;
       else if (r.foto) h += `<button type="button" class="vbtn" data-do="photo:${pick}">${T().photo}</button>`;
       h += `<button type="button" class="vlink" data-do="next">${c.go}</button>`;
@@ -73,6 +74,7 @@
     }
     $('vact').innerHTML = h;
     $('chap').classList.toggle('compact', cur === 2 && !pick);
+    const ch = $('chap'); ch.classList.remove('in'); void ch.offsetWidth; ch.classList.add('in');   // the words rise again
     segs(); pins();
   }
   // once the roof is off the camera rises: the whole villa sits between the wordmark and the words, every number in view
@@ -116,6 +118,7 @@
     $('vfacts').innerHTML = I.tiles.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
     $('vrows').innerHTML = I.rows.map(f => `<div><small>${f[0]}</small><span>${f[1]}</span></div>`).join('');
     $('vask').textContent = I.ask; $('vwa').textContent = t.wa; $('vlegal').textContent = I.src + ' ' + t.legal;
+    if (N.HOME) $('vlegal').insertAdjacentHTML('beforeend', ` <a class="agl" href="${N.lang === 'fr' ? '/index-fr.html' : '/agencies/'}">${N.lang === 'fr' ? 'GILD-TECH pour les agences immobilières' : 'GILD-TECH for estate agencies'}</a>`);
   }
   function texts() { document.querySelectorAll('.vlang button').forEach(b => b.classList.toggle('on', b.dataset.ml === N.lang)); chapter(); sheetFill(); }
 

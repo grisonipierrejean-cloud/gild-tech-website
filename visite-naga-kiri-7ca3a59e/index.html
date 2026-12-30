@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* trailing slash needed for relative paths */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
-<script src="loadguard.js?v=10"></script>
+<script src="loadguard.js?v=11"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
@@ -338,6 +338,25 @@ body.info .note{opacity:0!important;pointer-events:none}
 .pins.zin button{animation:pinin .45s ease .55s both}
 @keyframes pinin{from{opacity:0;transform:scale(.7)}}
 @media (prefers-reduced-motion:reduce){.stage img.media{transition:opacity .6s ease}.pins.zin button{animation:none}}
+/* titles that rise word by word (film titles), then the words and the buttons */
+.rw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .18em;margin:0 -.04em -.18em;font-style:normal}
+.rw>i{display:inline-block;font-style:normal}
+@keyframes rwUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes rwFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mob .chap.in .vt .rw>i,body[data-stop=hero] .hero h1 .rw>i,#ct .rw>i{animation:rwUp .9s cubic-bezier(.2,.85,.25,1) both;animation-delay:var(--d,0s)}
+.mob .chap.in .vix{animation:rwFade .5s ease both}
+.mob .chap.in .vb{animation:rwFade .6s ease .45s both}
+.mob .chap.in .vact{animation:rwFade .6s ease .62s both}
+body[data-stop=hero] .hero p{animation:rwFade .7s ease .55s both}
+body[data-stop=hero] .hero #pick{animation:rwFade .7s ease .7s both}
+body[data-stop=hero] .hero hr,body[data-stop=hero] .hero .stats{animation:rwFade .8s ease .82s both}
+#cb>button{animation:rwFade .6s ease .45s both}
+.agl{display:block;margin-top:14px;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.mob .agl{display:inline;margin:0;font-size:inherit}
+@media (prefers-reduced-motion:reduce){.rw>i,.mob .chap.in .vix,.mob .chap.in .vb,.mob .chap.in .vact,.hero p,.hero #pick,.hero hr,.hero .stats,#cb>button{animation:none!important}}
+.hero .by{margin:0 0 14px;font-size:13px;letter-spacing:.02em;opacity:.8}
+#vtopbar b small{display:block;margin-top:1px;font-family:'DM Sans',system-ui,sans-serif;font-size:11px;font-weight:400;letter-spacing:.02em;opacity:.75}
+body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -353,7 +372,7 @@ body.info .note{opacity:0!important;pointer-events:none}
 </header>
 
 <section class="ui hero" id="hero">
-  <h1><b>Naga Kiri</b><span>Villa 15</span></h1>
+  <h1><b><i class="rw"><i style="--d:.08s">Naga</i></i> <i class="rw"><i style="--d:.17s">Kiri</i></i></b><span><i class="rw"><i style="--d:.3s">Villa</i></i> <i class="rw"><i style="--d:.42s">15</i></i></span></h1>
   <p data-t="heroP">A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.</p>
   <button class="pill fill" id="pick" data-t="pick">Pick a room</button>
   <hr>
@@ -426,7 +445,7 @@ body.info .note{opacity:0!important;pointer-events:none}
 <script>
 window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
-<script src="app.js?v=10"></script>
-<script src="mob.js?v=10"></script>
+<script src="app.js?v=11"></script>
+<script src="mob.js?v=11"></script>
 </body>
 </html>
