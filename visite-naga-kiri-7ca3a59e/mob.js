@@ -87,7 +87,7 @@
     for (const k in PIN) {
       const r = R[k]; if (!r) continue;
       const b = document.createElement('button'); b.type = 'button'; b.className = k === pick ? 'on' : ''; b.textContent = r.n; b.dataset.pin = k;
-      b.style.left = (ox + PIN[k][0] * s) + 'px'; b.style.top = (oy + PIN[k][1] * s) + 'px'; b.setAttribute('aria-label', NM(r));
+      b.style.left = Math.min(W - 24, Math.max(24, ox + PIN[k][0] * s)) + 'px'; b.style.top = (oy + PIN[k][1] * s) + 'px'; b.setAttribute('aria-label', NM(r));
       box.appendChild(b);
     }
   }
