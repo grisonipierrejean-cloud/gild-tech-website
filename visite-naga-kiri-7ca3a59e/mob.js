@@ -58,7 +58,7 @@
     document.querySelectorAll('.mlang button').forEach(b => b.classList.toggle('on', b.dataset.ml === N.lang));
     pins(); card(); rail();
   }
-  function photoOf(k) { const r = R[k]; N.openPhoto(r.foto, `NAGA KIRI · ${T('room').toUpperCase()} ${String(r.n).padStart(2, '0')}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
+  function photoOf(k) { const r = R[k]; N.openPhoto(r.foto, `Naga Kiri · ${T('room')} ${r.n}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
 
   $('mob').addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b) return;
@@ -67,7 +67,7 @@
     if (b.id === 'mcgo') { if (b.dataset.kind === 'pano') N.openTurn(b.dataset.k); else photoOf(b.dataset.k); return; }
     if (b.dataset.pano) { N.openTurn(b.dataset.pano); return; }
     if (b.dataset.room) { photoOf(b.dataset.room); return; }
-    if (b.dataset.photo) { N.openPhoto(b.dataset.photo, 'NAGA KIRI', T('arrT'), T('arrD')); return; }
+    if (b.dataset.photo) { N.openPhoto(b.dataset.photo, 'Naga Kiri', T('arrT'), T('arrD')); return; }
   });
   texts();
   // the panorama of the living room is the first thing people open: fetch it early

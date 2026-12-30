@@ -2,6 +2,7 @@
 // everything else (buttons, the dots of the rooms, the room cards) is HTML. Change ROOMS below for your villa.
 (function () {
   'use strict';
+  const UPRIGHT = matchMedia('(orientation:portrait) and (pointer:coarse)');
   const W = 1920, H = 1080;
   const PHONE = !!window.__PHONE;
   let LANG = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
@@ -11,11 +12,15 @@
     fr: { tabRes: 'LA VILLA', tabRoof: 'VUE DU CIEL', tabArr: 'ARRIVÉE', tabIn: 'INTÉRIEUR', contact: 'CONTACT', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'CHOISIR UNE PIÈCE', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, villas Naga Kiri<br>à partir de', lvRoof: 'TOIT', lvOpen: 'PIÈCES', backRooms: '← LES PIÈCES', book: 'SE RENSEIGNER SUR CETTE VILLA', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
       vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'TOUTES LES PIÈCES', theVilla: 'LA VILLA', roof: 'TOIT', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'LEVER LE TOIT', walk: 'REGARDER AUTOUR', details: 'DÉTAILS', room: 'PIÈCE', level: 'NIVEAU', ground: 'Rez-de-chaussée', inside: 'À L’INTÉRIEUR', view: '° de vue', photo: 'Photo et plan', what: 'CE QUE VOUS VOYEZ', rooms: 'PIÈCES', tapOpen: 'TOUCHEZ ENCORE POUR OUVRIR', clickOpen: 'CLIQUEZ POUR OUVRIR', drag: 'FAITES GLISSER POUR REGARDER AUTOUR', dragF: 'GLISSEZ LE DOIGT POUR REGARDER AUTOUR', of: 'SUR', live: 'VUE À 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'TOUCHEZ ENCORE POUR ENTRER', clickStep: 'CLIQUEZ POUR ENTRER', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'ENTRER', backArr: '← ARRIVÉE', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
   };
-  const t_ = k => TX[LANG][k] || TX.en[k] || k;
+  // a phone held upright gets the quieter page: words in sentence case, not capitals
+  const TXU = {
+    en: { book: 'Ask about this villa', dragF: 'Drag to look around', drag: 'Drag to look around', of: 'of', live: 'look around', room: 'Room', contact: 'Contact' },
+    fr: { book: 'Se renseigner sur cette villa', dragF: 'Glissez pour regarder autour', drag: 'Glissez pour regarder autour', of: 'sur', live: 'regarder autour', room: 'Pièce', contact: 'Contact' }
+  };
+  const t_ = k => (UPRIGHT.matches && TXU[LANG][k]) || TX[LANG][k] || TX.en[k] || k;
   const L2 = (en, fr) => LANG === 'fr' ? fr : en;
   const ROOT = 'a/', DIR = ROOT + 'd/';
   const $ = id => document.getElementById(id);
-  const UPRIGHT = matchMedia('(orientation:portrait) and (pointer:coarse)');
   const cv = $('c'), g = cv.getContext('2d');
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const ss = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -433,7 +438,7 @@
     const st = $('still'); if (!M.T.ok) { st.src = DIR + r.foto + '.webp'; st.hidden = false; } else st.hidden = true;
     $('degs').textContent = `${t_('of')} 240° · ${t_('live')}`;
     $('hint').innerHTML = `‹&nbsp;&nbsp;&nbsp;${touchy() ? t_('dragF') : t_('drag')}&nbsp;&nbsp;&nbsp;›`;
-    $('mk').textContent = `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
+    $('mk').textContent = UPRIGHT.matches ? `Naga Kiri · ${t_('room')} ${r.n}` : `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
     modal.hidden = false; requestAnimationFrame(() => { modal.classList.remove('off'); requestAnimationFrame(turnLoop); });
     // a short look to the side and back, so you see it turns
     peekT.forEach(clearTimeout);
@@ -573,5 +578,6 @@
       for (const k of ['V', 'E', 'K1r', 'Lr', 'Vr', 'Er']) await clip(k).catch(() => {});
     })();
   }, err => { console.error(err); veil.classList.add('fail'); });
+  UPRIGHT.addEventListener('change', () => { try { ui(stop); } catch (e) {} });
   window.__naga = { go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
 })();
