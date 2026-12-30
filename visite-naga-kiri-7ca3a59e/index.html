@@ -218,9 +218,9 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .vt{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(46px,14vw,64px);line-height:.95;letter-spacing:-.005em}
 .vb{margin:12px 0 0;max-width:320px;font-size:16px;line-height:1.45;color:rgba(243,238,230,.86)}
 .vact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
-.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#F3EEE6!important;color:#0B1016!important;font-weight:600!important;font-size:15px!important}
-.vbtn.full{display:flex;width:100%}
-.vlink{height:44px;display:inline-flex;align-items:center;font-size:15px;color:#F3EEE6;border-bottom:1px solid rgba(243,238,230,.45)!important;padding-bottom:1px!important}
+.mob .vbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#F3EEE6!important;color:#0B1016!important;font-weight:600!important;font-size:15px!important}
+.mob .vbtn.full{display:flex;width:100%}
+.mob .vlink{height:44px;display:inline-flex;align-items:center;font-size:15px;color:#F3EEE6;border-bottom:1px solid rgba(243,238,230,.45)!important;padding-bottom:1px!important}
 .vhint{display:inline-flex;align-items:center;gap:8px;height:44px;font-size:14px;color:rgba(243,238,230,.8)}
 .vhint svg{animation:vup 1.8s ease-in-out infinite}
 @keyframes vup{0%,100%{transform:translateY(2px);opacity:.6}50%{transform:translateY(-4px);opacity:1}}
@@ -240,6 +240,7 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .vfacts b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1}.vfacts span{display:block;margin-top:5px;font-size:12.5px;color:#9AA5B1}
 .vask{margin:18px 0 16px;font-size:14.5px;line-height:1.5;color:rgba(243,238,230,.8)}
 .vlegal{margin:16px 0 0;font-size:11.5px;line-height:1.5;color:#8893A0}
+.chap.compact .vt{font-size:clamp(38px,11vw,48px)}.chap.compact .vb{display:none}.chap.compact .vact{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.vhint svg{animation:none}.chap,.segs i::after,.sheet{transition:none}}
 /* laptops */
 @media (max-width:1500px){

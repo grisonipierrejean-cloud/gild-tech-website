@@ -11,7 +11,7 @@
       c: [
         { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai.', go: 'Fly in' },
         { k: 'From above', t: 'Around the pool', b: 'Three bedrooms on one level, all opening onto the garden and the pool.', go: 'Lift the roof' },
-        { k: 'Every room', t: 'Lift the roof', b: 'Tap a number to see the room, or look around inside.', go: 'Go to the gate' },
+        { k: 'Tap a number', t: 'Lift the roof', b: 'Tap a number to see the room, or look around inside.', go: 'Go to the gate' },
         { k: 'Arrival', t: 'The teak gate', b: 'A planted courtyard, then glass doors straight through to the pool.', go: 'Step inside' },
         { k: 'Inside', t: 'Living and dining', b: 'Glass on both sides: the pool on one, the garden on the other.', go: 'Look around' }
       ],
@@ -26,7 +26,7 @@
       c: [
         { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'Une villa de plain-pied avec piscine et sala sur le toit, dans une rue calme de Lamai.', go: 'Entrer en vol' },
         { k: 'Vue du ciel', t: 'Autour de la piscine', b: 'Trois chambres de plain-pied, toutes ouvertes sur le jardin et la piscine.', go: 'Lever le toit' },
-        { k: 'Chaque pièce', t: 'Le toit se lève', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
+        { k: 'Touchez un numéro', t: 'Le toit se lève', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
         { k: 'Arrivée', t: 'Le portail en teck', b: 'Une cour plantée, puis des baies vitrées jusqu’à la piscine.', go: 'Entrer' },
         { k: 'Intérieur', t: 'Séjour et salle à manger', b: 'Vitré des deux côtés : la piscine d’un côté, le jardin de l’autre.', go: 'Regarder autour' }
       ],
@@ -66,6 +66,8 @@
       if (r.turn) h += `<button type="button" class="vbtn" data-do="pano:${pick}">${T().look}</button>`;
       else if (r.foto) h += `<button type="button" class="vbtn" data-do="photo:${pick}">${T().photo}</button>`;
       h += `<button type="button" class="vlink" data-do="next">${c.go}</button>`;
+    } else if (cur === 2) {
+      h = `<button type="button" class="vbtn" data-do="next">${c.go}</button><button type="button" class="vlink" data-do="sheet">${T().more}</button>`;
     } else if (last) {
       h = `<button type="button" class="vbtn" data-do="pano:living">${c.go}</button><button type="button" class="vlink" data-do="sheet">${T().more}</button>`;
     } else {
@@ -74,6 +76,7 @@
       else h += `<button type="button" class="vlink" data-do="sheet">${T().more}</button>`;
     }
     $('vact').innerHTML = h;
+    $('chap').classList.toggle('compact', cur === 2 && !pick);
     segs(); pins();
   }
   // the numbers on the plan follow the picture however the phone crops it
