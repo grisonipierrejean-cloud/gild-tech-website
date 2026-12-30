@@ -4,40 +4,33 @@
 
   <url>
     <loc>https://gild-tech.com/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://gild-tech.com/agencies/</loc>
     <lastmod>2026-07-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gild-tech.com/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gild-tech.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gild-tech.com/index-fr"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gild-tech.com/index-ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gild-tech.com/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gild-tech.com/"/>
   </url>
   <url>
     <loc>https://gild-tech.com/index-fr</loc>
     <lastmod>2026-07-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gild-tech.com/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gild-tech.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gild-tech.com/index-fr"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gild-tech.com/index-ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gild-tech.com/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gild-tech.com/"/>
   </url>
   <url>
     <loc>https://gild-tech.com/index-ru</loc>
     <lastmod>2026-07-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gild-tech.com/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gild-tech.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gild-tech.com/index-fr"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://gild-tech.com/index-ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gild-tech.com/agencies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gild-tech.com/"/>
   </url>
   <url>
     <loc>https://gild-tech.com/sarah-uk</loc>
