@@ -14,8 +14,8 @@
   const t_ = k => TX[LANG][k] || TX.en[k] || k;
   const L2 = (en, fr) => LANG === 'fr' ? fr : en;
   const ROOT = 'a/', DIR = ROOT + 'd/';
-  const TURNMETA = {"so":{"N":59,"c":[0.0,0.004,0.01,0.0181,0.0286,0.0415,0.0575,0.0751,0.0936,0.1133,0.1332,0.1549,0.1767,0.1981,0.219,0.2401,0.2598,0.2789,0.2986,0.3201,0.3427,0.3664,0.3906,0.4143,0.4358,0.4566,0.4766,0.4972,0.5192,0.5426,0.5653,0.5871,0.6072,0.6258,0.6432,0.6607,0.6788,0.699,0.7242,0.748,0.7705,0.7932,0.8146,0.836,0.8549,0.8714,0.8844,0.8965,0.9106,0.9232,0.9361,0.9486,0.9598,0.9706,0.9799,0.987,0.9924,0.9965,1.0]},"su":{"N":88,"c":[0.0,0.0022,0.0044,0.0068,0.009,0.0114,0.0135,0.0161,0.0186,0.0212,0.0236,0.0264,0.0296,0.0337,0.0382,0.043,0.0489,0.0555,0.0627,0.071,0.0798,0.0893,0.0992,0.1097,0.1207,0.1322,0.1438,0.1559,0.1681,0.1811,0.1949,0.2097,0.2257,0.2428,0.2605,0.278,0.2954,0.312,0.3297,0.3476,0.3662,0.3845,0.4025,0.4206,0.4369,0.4539,0.4706,0.486,0.5017,0.517,0.5321,0.547,0.5622,0.5786,0.5964,0.6133,0.6289,0.6437,0.6586,0.6734,0.6888,0.7041,0.7196,0.7358,0.7537,0.7719,0.7901,0.8075,0.8244,0.8414,0.8598,0.8767,0.8924,0.9067,0.92,0.9316,0.9419,0.951,0.9592,0.9665,0.9729,0.9787,0.9837,0.988,0.9916,0.995,0.9975,1.0]},"pi":{"N":38,"c":[0.0,0.0058,0.0133,0.0229,0.0344,0.0478,0.0633,0.0811,0.101,0.1236,0.1481,0.1759,0.2073,0.2427,0.2792,0.3174,0.3561,0.3924,0.427,0.4618,0.4979,0.5334,0.5668,0.5998,0.6303,0.658,0.6842,0.7104,0.7355,0.76,0.7838,0.8072,0.8313,0.8602,0.8919,0.9263,0.9631,1.0]}};
   const $ = id => document.getElementById(id);
+  const UPRIGHT = matchMedia('(orientation:portrait) and (pointer:coarse)');
   const cv = $('c'), g = cv.getContext('2d');
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const ss = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -27,9 +27,9 @@
   const LV = { gr: 'GROUND FLOOR' };
   // pins: positions on the plan with the roof lifted (GR, 1920x1080)
   const ROOMS = {
-    living: { lv: 'gr', nome: ['Living and dining', 'Séjour et salle à manger'], det: ['Glass walls on both sides, long dining table', 'Baies vitrées des deux côtés, grande table'], p: [1005, 640], foto: 'c_salon', turn: 'so', deg: 240 },
-    master: { lv: 'gr', nome: ['Master suite', 'Suite parentale'], det: ['Opens onto the pool, en-suite bathroom', 'Ouverte sur la piscine, salle de bain attenante'], p: [1310, 225], foto: 'c_suite', turn: 'su', deg: 240 },
-    pool: { lv: 'gr', nome: ['Pool terrace', 'Terrasse de la piscine'], det: ['Private pool, loungers, outdoor shower', 'Piscine privée, transats, douche extérieure'], p: [990, 410], foto: 'c_piscine', turn: 'pi', deg: 120 },
+    living: { lv: 'gr', nome: ['Living and dining', 'Séjour et salle à manger'], det: ['Glass walls on both sides, long dining table', 'Baies vitrées des deux côtés, grande table'], p: [1005, 640], foto: 'c_salon', turn: 'pano_salon', deg: 240 },
+    master: { lv: 'gr', nome: ['Master suite', 'Suite parentale'], det: ['Opens onto the pool, en-suite bathroom', 'Ouverte sur la piscine, salle de bain attenante'], p: [1310, 225], foto: 'c_suite', turn: 'pano_suite', deg: 240 },
+    pool: { lv: 'gr', nome: ['Pool terrace', 'Terrasse de la piscine'], det: ['Private pool, loungers, outdoor shower', 'Piscine privée, transats, douche extérieure'], p: [990, 410], foto: 'c_piscine', turn: 'pano_piscine', deg: 240 },
     bed1: { lv: 'gr', nome: ['Bedroom two', 'Chambre deux'], det: ['Front wing', 'Aile côté rue'], p: [1300, 750] },
     bed2: { lv: 'gr', nome: ['Bedroom three', 'Chambre trois'], det: ['Next to the pool', 'À côté de la piscine'], p: [590, 185] },
     entry: { lv: 'gr', nome: ['Entrance', 'Entrée'], det: ['Teak gate and planted courtyard', 'Portail en teck et cour plantée'], p: [942, 845], foto: 'c_entree' },
@@ -109,24 +109,14 @@
     VID[k].p = grab(DIR + k + '.mp4', 'video/mp4', need, VID[k]).then(u => new Promise(res => { v.src = u; v.addEventListener('loadeddata', () => { VID[k].ok = true; res(v); }, { once: true }); v.load(); }));
     return VID[k].p;
   }
-  // the turns: the first frame first, then coarse to fine so a quick drag already finds frames
-  const TURN = {};
+  // the panoramas: one 240° cylinder per room, cut from the 3D model then dressed with light and materials
+  const PANO = {};
   function turn(n) {
-    if (TURN[n]) return TURN[n];
-    const N = TURNMETA[n].N, C = TURNMETA[n].c;
-    const T = TURN[n] = { N, C, im: new Array(N), ok: new Array(N).fill(false), p: null };
-    const load = k => new Promise(res => {
-      const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}t_${n}/${String(k).padStart(2, '0')}.webp`;
-      im.decode().then(() => { T.im[k] = im; T.ok[k] = true; res(); }, () => res());
-    });
-    const order = [0]; for (const st of [8, 4, 2, 1]) for (let k = 0; k < N; k += st) if (!order.includes(k)) order.push(k);
-    T.p = (async () => { await needNow(load(0)); let i = 1; await Promise.all(Array.from({ length: 6 }, async () => { while (i < order.length) await load(order[i++]); })); })();
-    return T;
+    if (PANO[n]) return PANO[n];
+    const P = PANO[n] = { im: null, ok: false, p: null };
+    P.p = new Promise(res => { const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}p/${n}.webp?v=1`; im.decode().then(() => { P.im = im; P.ok = true; res(P); }, () => res(P)); });
+    return P;
   }
-  const nT = r => 0;
-  // angle fraction (0..1) to a frame position, following the measured motion of the clip
-  function framePos(T, u) { const C = T.C; u = clamp(u); let k = 0; while (k < C.length - 2 && C[k + 1] < u) k++; const span = C[k + 1] - C[k] || 1; return k + clamp((u - C[k]) / span); }
-  function nearest(T, k) { if (T.ok[k]) return k; for (let d = 1; d < T.N; d++) { if (k - d >= 0 && T.ok[k - d]) return k - d; if (k + d < T.N && T.ok[k + d]) return k + d; } return -1; }
 
   // ------------------------------------------------------------------ canvas size and the camera
   let VW = 0, VH = 0, DPR = 1, FK = 1, FX = 0, FY = 0;
@@ -379,45 +369,75 @@
   function arrAct(i) { const q = ARRIVO[i]; if (q.go) return go(q.go); if (q.walk) return openTurn(q.walk); openPhoto(q.foto, L2('ARRIVAL · NAGA KIRI', 'ARRIVÉE · NAGA KIRI'), L2(q.nome[0], q.nome[1]), L2(q.det[0], q.det[1])); }
 
   // ------------------------------------------------------------------ the room: the turn you drag (and the photos)
-  const modal = $('modal'), view = $('view'), tv = $('tv'), tg = tv.getContext('2d');
-  const M = { open: false, kind: null, key: null, T: null, deg: 180, pos: 0, target: 0, drag: null, moved: false };
-  function compass(p) {
-    const a = (-90 - M.deg * p) * Math.PI / 180, r = 36, c = 46, a0 = a - 35 * Math.PI / 180, a1 = a + 35 * Math.PI / 180;
+  const modal = $('modal'), view = $('view'), tv = $('tv');
+  // M.pos: 0..1 across the angles the window can face; the panorama itself spans SPAN degrees
+  const M = { open: false, kind: null, key: null, T: null, deg: 240, pos: 0.5, target: 0.5, drag: null, moved: false, v: 0 };
+  const SPAN = 240 * Math.PI / 180;
+  // ---- WebGL: each pixel of the window looks up its direction on the cylinder, so walls stay straight
+  let gl = null, glProg = null, glTex = null, glTexOf = null;
+  function glInit() {
+    if (gl) return true;
+    gl = tv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false }); if (!gl) return false;
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = 'precision highp float;uniform sampler2D tex;uniform vec2 res;uniform float yaw,tV,tH,span,tmax;' +
+      'void main(){vec2 n=gl_FragCoord.xy/res*2.-1.;float x=n.x*tH,y=n.y*tV;float a=yaw+atan(x);float t=y/sqrt(1.+x*x);' +
+      'gl_FragColor=texture2D(tex,vec2(a/span+.5,.5-t/(2.*tmax)));}';
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    glProg = gl.createProgram(); gl.attachShader(glProg, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(glProg, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(glProg); gl.useProgram(glProg);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(glProg, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return true;
+  }
+  // the window: taller on a phone held upright, wider on a screen
+  function lens(w, h) { const asp = w / h, tV = Math.min(0.84, 0.66 / Math.pow(asp, 0.35)), tH = tV * asp; return { tV, tH, lim: SPAN / 2 - Math.atan(tH) }; }
+  const yawOf = (L, p) => (p * 2 - 1) * L.lim;
+  function compass(L) {
+    const frac = (yawOf(L, M.pos) + SPAN / 2) / SPAN, half = Math.atan(L.tH) * 180 / Math.PI;
+    const a = (-90 - 240 * (frac - 0.5)) * Math.PI / 180, r = 36, c = 46, a0 = a - half * Math.PI / 180, a1 = a + half * Math.PI / 180;
     const P = an => `${(c + r * Math.cos(an)).toFixed(2)} ${(c + r * Math.sin(an)).toFixed(2)}`;
     $('cone').setAttribute('d', `M${c} ${c} L${P(a0)} A${r} ${r} 0 0 1 ${P(a1)} Z`);
     $('arc').setAttribute('d', `M${P(a0)} A${r} ${r} 0 0 1 ${P(a1)}`);
-    $('deg').textContent = Math.round(M.deg * p) + '°';
+    $('deg').textContent = Math.round(240 * frac) + '°';
   }
   function drawTurn() {
     const r = tv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * d), h = Math.round(r.height * d);
-    if (!w || !h) return;
+    if (!w || !h || !gl) return;
     if (tv.width !== w || tv.height !== h) { tv.width = w; tv.height = h; }
-    const T = M.T, fp = framePos(T, M.pos), k0 = Math.floor(fp), u = fp - k0, a = nearest(T, k0);
-    if (a >= 0) {
-      tg.globalAlpha = 1; tg.drawImage(T.im[a], 0, 0, w, h);
-      if (a === k0 && u > 0.02 && k0 + 1 < T.N && T.ok[k0 + 1]) { tg.globalAlpha = u; tg.drawImage(T.im[k0 + 1], 0, 0, w, h); tg.globalAlpha = 1; }
-    }
-    compass(M.pos);
+    const P = M.T, L = lens(w, h);
+    if (P && P.ok && glTexOf !== P) { gl.bindTexture(gl.TEXTURE_2D, glTex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, P.im); glTexOf = P; $('still').hidden = true; }
+    if (glTexOf !== P) return;
+    const tmax = SPAN * P.im.naturalHeight / P.im.naturalWidth / 2, u = n => gl.getUniformLocation(glProg, n);
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(u('res'), w, h); gl.uniform1f(u('yaw'), yawOf(L, M.pos)); gl.uniform1f(u('tV'), L.tV); gl.uniform1f(u('tH'), L.tH); gl.uniform1f(u('span'), SPAN); gl.uniform1f(u('tmax'), tmax);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    compass(L);
   }
   function turnLoop() {
     if (!M.open || M.kind !== 'turn') return;
-    if (!M.drag) { const dd = M.target - M.pos; if (Math.abs(dd) > 0.0005) M.pos += dd * 0.16; else M.pos = M.target; }
+    if (!M.drag) {
+      if (Math.abs(M.v) > 0.00005) { M.target = clamp(M.target + M.v); M.v *= 0.92; }
+      const dd = M.target - M.pos; if (Math.abs(dd) > 0.0002) M.pos += dd * 0.2; else M.pos = M.target;
+    }
     drawTurn(); requestAnimationFrame(turnLoop);
   }
   let peekT = [];
   function openTurn(key) {
     const r = ROOMS[key]; if (!r.turn) return;
     hoverRoom(null); setSel(key); closePanel(true);
-    M.open = true; M.kind = 'turn'; M.key = key; M.deg = r.deg; M.pos = 0; M.target = 0; M.moved = false; M.drag = null; M.T = turn(r.turn);
-    view.classList.remove('still'); $('still').hidden = true; tv.hidden = false; $('comp').hidden = false; $('hint').style.opacity = 1;
-    $('degs').textContent = `${t_('of')} ${r.deg}° · ${t_('live')}`; compass(0);
+    if (!glInit()) { openPhoto(r.foto, `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`, NM(r), DT(r)); return; }
+    M.open = true; M.kind = 'turn'; M.key = key; M.deg = 240; M.pos = 0.5; M.target = 0.5; M.v = 0; M.moved = false; M.drag = null; M.T = turn(r.turn);
+    view.classList.remove('still'); tv.hidden = false; $('comp').hidden = false; $('hint').style.opacity = 1;
+    // until the panorama is ready, the room's photo holds the place
+    const st = $('still'); if (!M.T.ok) { st.src = DIR + r.foto + '.webp'; st.hidden = false; } else st.hidden = true;
+    $('degs').textContent = `${t_('of')} 240° · ${t_('live')}`;
     $('hint').innerHTML = `‹&nbsp;&nbsp;&nbsp;${touchy() ? t_('dragF') : t_('drag')}&nbsp;&nbsp;&nbsp;›`;
     $('mk').textContent = `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
-    tg.clearRect(0, 0, tv.width, tv.height);
     modal.hidden = false; requestAnimationFrame(() => { modal.classList.remove('off'); requestAnimationFrame(turnLoop); });
     // a short look to the side and back, so you see it turns
     peekT.forEach(clearTimeout);
-    peekT = [setTimeout(() => { if (M.open && M.kind === 'turn' && !M.moved) M.target = 0.06; }, 900), setTimeout(() => { if (M.open && M.kind === 'turn' && !M.moved) M.target = 0; }, 2000)];
+    peekT = [setTimeout(() => { if (M.open && M.kind === 'turn' && !M.moved) M.target = 0.56; }, 1100), setTimeout(() => { if (M.open && M.kind === 'turn' && !M.moved) M.target = 0.5; }, 2300)];
   }
   function openPhoto(name, k, nm, det) {
     M.open = true; M.kind = 'photo'; M.T = null;
@@ -430,14 +450,16 @@
     if (!M.open) return; M.open = false; M.drag = null; modal.classList.add('off'); peekT.forEach(clearTimeout);
     setTimeout(() => { if (!M.open) modal.hidden = true; }, quick ? 0 : 380);
   }
-  view.addEventListener('pointerdown', e => { if (M.kind !== 'turn') return; M.drag = { x: e.clientX, pos: M.pos }; view.setPointerCapture(e.pointerId); view.classList.add('drag'); });
+  // the room follows the finger: what you drag to the left comes from the right
+  view.addEventListener('pointerdown', e => { if (M.kind !== 'turn') return; M.drag = { x: e.clientX, pos: M.pos, lx: e.clientX, lt: performance.now() }; M.v = 0; view.setPointerCapture(e.pointerId); view.classList.add('drag'); });
   view.addEventListener('pointermove', e => {
-    if (!M.drag) return; const r = view.getBoundingClientRect(), dx = e.clientX - M.drag.x, N = M.T.N;
+    if (!M.drag) return; const r = view.getBoundingClientRect(), dx = e.clientX - M.drag.x;
     if (Math.abs(dx) > 3) { M.moved = true; $('hint').style.opacity = 0; }
-    // the camera turns to the left: dragging to the right carries on, about 75° for 40% of the width
-    M.pos = clamp(M.drag.pos - dx / (0.42 * r.width) * (75 / M.deg)); M.target = M.pos;
+    const L = lens(r.width, r.height), per = 2 * Math.atan(L.tH) / r.width / (2 * L.lim);
+    const p = clamp(M.drag.pos - dx * per), now = performance.now(), dt = Math.max(8, now - M.drag.lt);
+    M.v = (p - M.pos) * 16 / dt; M.pos = p; M.target = p; M.drag.lt = now;
   });
-  const endDrag = () => { if (!M.drag) return; M.drag = null; view.classList.remove('drag'); M.target = M.pos; };
+  const endDrag = () => { if (!M.drag) return; M.drag = null; view.classList.remove('drag'); M.target = M.pos; if (Math.abs(M.v) > 0.03) M.v = Math.sign(M.v) * 0.03; };
   view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
   $('x').addEventListener('click', () => closeModal());
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
@@ -473,11 +495,12 @@
   const WA_NUMBER = '61413330087';
   const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
   if (!WA_NUMBER) { const st = document.createElement('style'); st.textContent = '[data-book],[data-act=book]{display:none!important}'; document.head.appendChild(st); }
+  function setLang(l) { if (l === LANG) return; LANG = l; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel) openList(); }
   document.addEventListener('click', e => {
     const b = e.target.closest('button,[data-book],[data-act]'); if (!b) return;
     if (b.hasAttribute('data-book') || b.dataset.act === 'book') { if (WA_NUMBER) window.open(WA(), '_blank', 'noopener'); return; }
     const a = b.dataset.act;
-    if (b.id === 'lang') { LANG = LANG === 'en' ? 'fr' : 'en'; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel) openList(); return; }
+    if (b.id === 'lang') return setLang(LANG === 'en' ? 'fr' : 'en');
     if (b.id === 'pick') return go('gr');
     if (b.parentElement && (b.parentElement.id === 'tabs' || b.parentElement.id === 'levels')) return go(b.dataset.go);
     if (a && a.startsWith('go:')) return go(a.slice(3));
@@ -532,7 +555,7 @@
   const veil = $('veil');
   const fail = setTimeout(() => veil.classList.add('fail'), 60000);
   Promise.all([
-    still('H0'), Promise.race([clip('K1', true), nap(2500)]),   /* on a slow line the house opens anyway after 2.5 s; the flight keeps loading */
+    still('H0'), Promise.race([UPRIGHT.matches ? Promise.resolve() : clip('K1', true), nap(2500)]),   /* on a slow line the house opens anyway after 2.5 s; the flight keeps loading */
     document.fonts && document.fonts.load('500 13px SFP').catch(() => {}),
   ]).then(() => {
     clearTimeout(fail); $('pct').textContent = '100';
@@ -542,12 +565,13 @@
     // then the rest, in the order you meet it
     (async () => {
       for (const s of ['R0', 'GR', 'AR', 'IN']) still(s);
+      if (UPRIGHT.matches) { await turn('pano_salon').p; await turn('pano_suite').p; await turn('pano_piscine').p; return; }
       await clip('L').catch(() => {});
-      await turn('so').p;
+      await turn('pano_salon').p;
       for (const s of ['c_salon', 'c_suite', 'c_piscine', 'c_entree']) still(s);
-      await turn('su').p; await turn('pi').p;
+      await turn('pano_suite').p; await turn('pano_piscine').p;
       for (const k of ['V', 'E', 'K1r', 'Lr', 'Vr', 'Er']) await clip(k).catch(() => {});
     })();
   }, err => { console.error(err); veil.classList.add('fail'); });
-  window.__naga = { go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, TURN };
+  window.__naga = { go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
 })();
