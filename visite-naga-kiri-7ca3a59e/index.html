@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* trailing slash needed for relative paths */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
-<script src="loadguard.js?v=6"></script>
+<script src="loadguard.js?v=7"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
@@ -288,6 +288,25 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
   .oc{top:52px!important;bottom:auto!important}
   body:not([data-stop=hero]) .oc{display:none!important}
 }
+
+/* ---- finish: the same hand as the vertical film (warm cream on night blue, serif titles, quiet buttons) */
+:root{--tx:243,238,230;--glass:rgba(11,16,22,.6);--line:rgba(243,238,230,.18)}
+html,body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.pill{text-transform:none;letter-spacing:0;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px rgba(243,238,230,.42)}
+.pill:hover{background:rgba(243,238,230,.12)}
+.pill.fill{background:#F3EEE6;color:#0B1016;box-shadow:none}
+.pill.fill:hover{background:#E6DFD3}
+.tabs{background:rgba(11,16,22,.5)}
+.tabs button{font-weight:500;font-size:14px}
+.tabs button[aria-current=true]{background:#F3EEE6;color:#0B1016}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(58px,5.4vw,104px);line-height:.98;letter-spacing:-.005em}
+.hero h1 b{font-weight:600;font-size:.62em;letter-spacing:.01em;margin-bottom:.1em}.hero h1 span{font-weight:500}
+.stats b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(32px,2.2vw,42px)}
+.strip .nm b,.hp h3,.list h3,.stt h2,.hc b,.lbl b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.hp h3{font-size:clamp(30px,2.2vw,42px)}.hc b{font-size:21px}.lbl b{font-size:21px}
+.hc em{letter-spacing:0;font-weight:500;font-size:12px}
+.strip .nm b{font-size:34px}
+.modal .box{background:rgba(11,16,22,.86)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -297,21 +316,21 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 <div class="shade t"></div><div class="shade b"></div><div class="shade l"></div>
 
 <header class="ui top" id="top">
-  <nav class="tabs" id="tabs"><button data-go="gr" data-t="tabRes">THE VILLA</button><button data-go="roof" data-t="tabRoof">FROM ABOVE</button><button data-go="arr" data-t="tabArr">ARRIVAL</button><button data-go="in" data-t="tabIn">INSIDE</button></nav>
+  <nav class="tabs" id="tabs"><button data-go="gr" data-t="tabRes">The villa</button><button data-go="roof" data-t="tabRoof">From above</button><button data-go="arr" data-t="tabArr">Arrival</button><button data-go="in" data-t="tabIn">Inside</button></nav>
   <button class="pill" id="lang" aria-label="English or French"><span class="on" data-l="en">EN</span><i>/</i><span data-l="fr">FR</span></button>
-  <button class="pill fill" data-book data-t="contact">CONTACT</button>
+  <button class="pill fill" data-book data-t="contact">Contact</button>
 </header>
 
 <section class="ui hero" id="hero">
   <h1><b>Naga Kiri</b><span>Villa 15</span></h1>
   <p data-t="heroP">A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.</p>
-  <button class="pill fill" id="pick" data-t="pick">PICK A ROOM</button>
+  <button class="pill fill" id="pick" data-t="pick">Pick a room</button>
   <hr>
   <div class="stats"><div><b>3</b><span data-t="s1">bedrooms,<br>one level</span></div><div><b>1</b><span data-t="s2">private pool<br>and rooftop sala</span></div><div><b id="st3"></b><span data-t="s3">THB, Naga Kiri<br>villas from</span></div></div>
 </section>
 
 <div class="ui lbl glass off" id="lbl"><b id="lbt"></b><span id="lbs"></span><em id="lbe"></em></div>
-<nav class="ui levels off" id="levels"><button data-go="roof" data-t="lvRoof">ROOF</button><button data-go="gr" data-t="lvOpen">ROOMS</button></nav>
+<nav class="ui levels off" id="levels"><button data-go="roof" data-t="lvRoof">Roof</button><button data-go="gr" data-t="lvOpen">Rooms</button></nav>
 
 <div class="ui fcard glass off" id="card">
   <div><div class="k" id="ck"></div><div class="k2" id="ck2"></div>
@@ -324,18 +343,18 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 
 <aside class="ui hp glass off" id="hp"></aside>
 
-<div class="ui stt off" id="stt"><button data-act="house" data-t="backRooms">← THE ROOMS</button><h2 id="sth">Arrival</h2></div>
+<div class="ui stt off" id="stt"><button data-act="house" data-t="backRooms">← The rooms</button><h2 id="sth">Arrival</h2></div>
 <div class="ui arr off" id="arr"></div>
 
 <div class="modal off" id="modal" aria-modal="true" role="dialog" hidden>
   <div class="box">
     <div class="view" id="view"><canvas id="tv"></canvas><img id="still" alt="" hidden>
       <div class="comp" id="comp"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="45" fill="rgba(8,10,14,.62)" stroke="rgba(255,255,255,.35)"/><circle cx="46" cy="46" r="36" fill="none" stroke="rgba(255,255,255,.22)"/><path id="cone" fill="rgba(255,255,255,.42)"/><path id="arc" fill="none" stroke="#fff" stroke-width="4"/><circle cx="46" cy="46" r="5" fill="#fff"/></svg>
-        <div><b id="deg">0°</b><span id="degs">OF 240° · LIVE VIEW</span></div></div>
-      <div class="hint" id="hint">‹&nbsp;&nbsp;&nbsp;DRAG TO LOOK AROUND&nbsp;&nbsp;&nbsp;›</div>
+        <div><b id="deg">0°</b><span id="degs">of 240° · look around</span></div></div>
+      <div class="hint" id="hint">‹&nbsp;&nbsp;&nbsp;Drag to look around&nbsp;&nbsp;&nbsp;›</div>
     </div>
     <button class="x" id="x" aria-label="Close">×</button>
-    <div class="strip"><div><div class="k" id="mk"></div><div class="nm"><b id="mn"></b><span id="md"></span></div></div><button class="pill fill" data-book data-t="book">ASK ABOUT THIS VILLA</button></div>
+    <div class="strip"><div><div class="k" id="mk"></div><div class="nm"><b id="mn"></b><span id="md"></span></div></div><button class="pill fill" data-book data-t="book">Ask about this villa</button></div>
   </div>
 </div>
 
@@ -375,7 +394,7 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 <script>
 window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
-<script src="app.js?v=6"></script>
-<script src="mob.js?v=6"></script>
+<script src="app.js?v=7"></script>
+<script src="mob.js?v=7"></script>
 </body>
 </html>

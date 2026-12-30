@@ -7,10 +7,10 @@
   const PHONE = !!window.__PHONE;
   let LANG = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
   const TX = {
-    en: { tabRes: 'THE VILLA', tabRoof: 'FROM ABOVE', tabArr: 'ARRIVAL', tabIn: 'INSIDE', contact: 'CONTACT', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'PICK A ROOM', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, Naga Kiri<br>villas from', lvRoof: 'ROOF', lvOpen: 'ROOMS', backRooms: '← THE ROOMS', book: 'ASK ABOUT THIS VILLA', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
-      vl: 'Loading the villa', rt: 'Turn your phone', rs: 'This villa is best seen in landscape', allRooms: 'ALL ROOMS', theVilla: 'THE VILLA', roof: 'ROOF', roofT: 'Hip roofs and rooftop sala', roofD: 'Lift the roof to see every room', openVilla: 'LIFT THE ROOF', walk: 'LOOK AROUND', details: 'DETAILS', room: 'ROOM', level: 'LEVEL', ground: 'Ground floor', inside: 'INSIDE', view: '° view', photo: 'Photo and plan', what: 'WHAT YOU SEE', rooms: 'ROOMS', tapOpen: 'TAP AGAIN TO OPEN', clickOpen: 'CLICK TO OPEN', drag: 'DRAG TO LOOK AROUND', dragF: 'DRAG WITH YOUR FINGER TO LOOK AROUND', of: 'OF', live: 'LOOK AROUND', tapIn: 'Tap again to go in', tapStep: 'TAP AGAIN TO STEP INSIDE', clickStep: 'CLICK TO STEP INSIDE', villaSub: 'One level · 3 bedrooms · pool', arrival: 'Arrival', insideT: 'Inside', stepIn: 'STEP INSIDE', backArr: '← ARRIVAL', inT: 'Living and dining', inD: 'Through the glass doors, to the pool' },
-    fr: { tabRes: 'LA VILLA', tabRoof: 'VUE DU CIEL', tabArr: 'ARRIVÉE', tabIn: 'INTÉRIEUR', contact: 'CONTACT', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'CHOISIR UNE PIÈCE', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, villas Naga Kiri<br>à partir de', lvRoof: 'TOIT', lvOpen: 'PIÈCES', backRooms: '← LES PIÈCES', book: 'SE RENSEIGNER SUR CETTE VILLA', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
-      vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'TOUTES LES PIÈCES', theVilla: 'LA VILLA', roof: 'TOIT', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'LEVER LE TOIT', walk: 'REGARDER AUTOUR', details: 'DÉTAILS', room: 'PIÈCE', level: 'NIVEAU', ground: 'Rez-de-chaussée', inside: 'À L’INTÉRIEUR', view: '° de vue', photo: 'Photo et plan', what: 'CE QUE VOUS VOYEZ', rooms: 'PIÈCES', tapOpen: 'TOUCHEZ ENCORE POUR OUVRIR', clickOpen: 'CLIQUEZ POUR OUVRIR', drag: 'FAITES GLISSER POUR REGARDER AUTOUR', dragF: 'GLISSEZ LE DOIGT POUR REGARDER AUTOUR', of: 'SUR', live: 'VUE À 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'TOUCHEZ ENCORE POUR ENTRER', clickStep: 'CLIQUEZ POUR ENTRER', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'ENTRER', backArr: '← ARRIVÉE', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
+    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, Naga Kiri<br>villas from', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
+      vl: 'Loading the villa', rt: 'Turn your phone', rs: 'This villa is best seen in landscape', allRooms: 'All rooms', theVilla: 'The villa', roof: 'Roof', roofT: 'Hip roofs and rooftop sala', roofD: 'Lift the roof to see every room', openVilla: 'Lift the roof', walk: 'Look around', details: 'Details', room: 'Room', level: 'Level', ground: 'Ground floor', inside: 'Inside', view: '° view', photo: 'Photo and plan', what: 'What you see', rooms: 'Rooms', tapOpen: 'Tap again to open', clickOpen: 'Click to open', drag: 'Drag to look around', dragF: 'Drag with your finger to look around', of: 'of', live: 'look around', tapIn: 'Tap again to go in', tapStep: 'Tap again to step inside', clickStep: 'Click to step inside', villaSub: 'One level · 3 bedrooms · pool', arrival: 'Arrival', insideT: 'Inside', stepIn: 'Step inside', backArr: '← Arrival', inT: 'Living and dining', inD: 'Through the glass doors, to the pool' },
+    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, villas Naga Kiri<br>à partir de', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
+      vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'Toutes les pièces', theVilla: 'La villa', roof: 'Toit', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'Lever le toit', walk: 'Regarder autour', details: 'Détails', room: 'Pièce', level: 'Niveau', ground: 'Rez-de-chaussée', inside: 'À l’intérieur', view: '° de vue', photo: 'Photo et plan', what: 'Ce que vous voyez', rooms: 'Pièces', tapOpen: 'Touchez encore pour ouvrir', clickOpen: 'Cliquez pour ouvrir', drag: 'Faites glisser pour regarder autour', dragF: 'Glissez le doigt pour regarder autour', of: 'sur', live: 'vue à 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'Touchez encore pour entrer', clickStep: 'Cliquez pour entrer', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'Entrer', backArr: '← Arrivée', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
   };
   // a phone held upright gets the quieter page: words in sentence case, not capitals
   const TXU = {
@@ -29,7 +29,7 @@
   const now = () => performance.now() / 1000;
 
   // ------------------------------------------------------------------ data
-  const LV = { gr: 'GROUND FLOOR' };
+  const LV = { gr: 'Ground floor' };
   // pins: positions on the plan with the roof lifted (GR, 1920x1080)
   const ROOMS = {
     living: { lv: 'gr', nome: ['Living and dining', 'Séjour et salle à manger'], det: ['Glass walls on both sides, long dining table', 'Baies vitrées des deux côtés, grande table'], p: [1005, 640], foto: 'c_salon', turn: 'pano_salon', deg: 240 },
@@ -265,7 +265,7 @@
   }
   function cardRoom(key) {
     const r = ROOMS[key];
-    card(`<button data-act="list">← ${t_('allRooms')}</button>`, L2('GROUND FLOOR', 'REZ-DE-CHAUSSÉE'), String(r.n).padStart(2, '0'), NM(r), DT(r),
+    card(`<button data-act="list">← ${t_('allRooms')}</button>`, L2('Ground floor', 'Rez-de-chaussée'), String(r.n).padStart(2, '0'), NM(r), DT(r),
       r.turn ? [[t_('walk'), 'walk:' + key, true], [t_('book'), 'book']] : [[t_('details'), 'det:' + key, true], [t_('book'), 'book']], key);
   }
   function cardRoof() {
@@ -338,7 +338,7 @@
     hp.className = 'ui hp glass off' + (side === 'r' ? ' r' : '');
     hp.innerHTML = `<div class="media${r.turn ? ' turn' : ''}"${r.turn ? ` data-act="walk:${key}" role="button" aria-label="${t_('walk')}"` : ''}>${r.foto ? `<img src="${DIR}${r.foto}.webp" alt="${NM(r)}">` : '<canvas></canvas>'}${r.turn ? `<span class="badge">${ICON}${r.deg}°</span>` : ''}</div>
       <button class="x" data-act="close" aria-label="Close">×</button>
-      <div class="in"><div class="k">${L2('GROUND FLOOR', 'REZ-DE-CHAUSSÉE')} · ${t_('room')} ${String(r.n).padStart(2, '0')}</div><h3>${NM(r)}</h3>
+      <div class="in"><div class="k">${L2('Ground floor', 'Rez-de-chaussée')} · ${t_('room')} ${String(r.n).padStart(2, '0')}</div><h3>${NM(r)}</h3>
       <div class="facts"><div><small>${t_('level')}</small><b>${t_('ground')}</b></div><div><small>${t_('inside')}</small><b>${r.turn ? r.deg + t_('view') : t_('photo')}</b></div><div class="w"><small>${t_('what')}</small><b>${DT(r)}</b></div></div>
       <div class="acts">${r.turn ? `<button class="pill fill" data-act="walk:${key}">${t_('walk')}</button><button class="pill" data-act="book">${t_('book')}</button>` : `<button class="pill fill" data-act="book">${t_('book')}</button>`}</div></div>`;
     if (!r.foto) still(STILL[r.lv]).then(im => { const c = hp.querySelector('.media canvas'); if (!c) return; const b = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(b.width * d); c.height = Math.round(b.height * d); planCrop(c.getContext('2d'), im, c.width, c.height, key, 0.3); });
@@ -371,7 +371,7 @@
     for (const e of document.querySelectorAll('.arr [data-s]')) e.classList.toggle('on', e.dataset.s === String(i));
     for (const e of document.querySelectorAll('.pin.st')) e.classList.toggle('hv', e.dataset.s === String(i));
   }
-  function arrAct(i) { const q = ARRIVO[i]; if (q.go) return go(q.go); if (q.walk) return openTurn(q.walk); openPhoto(q.foto, L2('ARRIVAL · NAGA KIRI', 'ARRIVÉE · NAGA KIRI'), L2(q.nome[0], q.nome[1]), L2(q.det[0], q.det[1])); }
+  function arrAct(i) { const q = ARRIVO[i]; if (q.go) return go(q.go); if (q.walk) return openTurn(q.walk); openPhoto(q.foto, L2('Naga Kiri · Arrival', 'Naga Kiri · Arrivée'), L2(q.nome[0], q.nome[1]), L2(q.det[0], q.det[1])); }
 
   // ------------------------------------------------------------------ the room: the turn you drag (and the photos)
   const modal = $('modal'), view = $('view'), tv = $('tv');
@@ -438,7 +438,7 @@
     const st = $('still'); if (!M.T.ok) { st.src = DIR + r.foto + '.webp'; st.hidden = false; } else st.hidden = true;
     $('degs').textContent = `${t_('of')} 240° · ${t_('live')}`;
     $('hint').innerHTML = `‹&nbsp;&nbsp;&nbsp;${touchy() ? t_('dragF') : t_('drag')}&nbsp;&nbsp;&nbsp;›`;
-    $('mk').textContent = UPRIGHT.matches ? `Naga Kiri · ${t_('room')} ${r.n}` : `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
+    $('mk').textContent = `Naga Kiri · ${t_('room')} ${r.n}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
     modal.hidden = false; requestAnimationFrame(() => { modal.classList.remove('off'); requestAnimationFrame(turnLoop); });
     // a short look to the side and back, so you see it turns
     peekT.forEach(clearTimeout);
