@@ -42,9 +42,9 @@ body[data-stop=hero] .shade.l{opacity:1}
 .tabs button:hover{background:rgba(255,255,255,.16)}
 .tabs button[aria-current=true]{background:#fff;color:rgb(12,13,17)}
 #lang span{opacity:.45;transition:opacity .2s}#lang span.on{opacity:1}#lang i{font-style:normal;opacity:.5;margin:0 .3em}
-.note{right:var(--ml);bottom:14px;max-width:min(520px,60vw);text-align:right;font-size:11px;line-height:1.35;color:rgba(var(--tx),.55);pointer-events:none}
-body:not([data-stop=hero]) .note{opacity:0}
-@media (max-height:520px){.note{display:none}}
+.note{right:var(--ml);bottom:12px;max-width:min(440px,46vw);text-align:right;font-size:10.5px;line-height:1.35;color:rgba(var(--tx),.6);pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+body:not([data-stop=hero]) .note{top:calc(max(36px,env(safe-area-inset-top,0px)) + 60px);bottom:auto}
+@media (max-height:520px){.note{bottom:6px;font-size:8.5px;max-width:42vw}body:not([data-stop=hero]) .note{top:44px;bottom:auto}}
 /* hero */
 .hero{left:var(--ml);bottom:max(64px,9vh);max-width:720px}
 .hero h1{margin:0;font-size:clamp(52px,4.8vw,92px);line-height:1.03;letter-spacing:-.01em}
