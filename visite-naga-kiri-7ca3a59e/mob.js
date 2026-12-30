@@ -17,10 +17,8 @@
       ],
       swipe: 'Swipe up', more: 'Price and contact', look: 'Look around', photo: 'See the photo', plan: 'On the plan', room: 'Room',
       sheetT: 'Villa 15', deg: 'Look around 240°', ph: 'Photo',
-      facts: [['3', 'bedrooms on one level'], ['1', 'private pool and garden'], ['1', 'rooftop sala'], ['7.5 M', 'THB, starting price of Naga Kiri villas']],
-      ask: 'Ask on WhatsApp for the price of villa 15, the completion date, the payment schedule and the ownership options for foreign buyers.',
-      wa: 'Ask about this villa on WhatsApp',
-      legal: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ. 3D tour by GILD-TECH."
+            wa: 'Ask about this villa on WhatsApp',
+      legal: '3D tour by GILD-TECH.'
     },
     fr: {
       c: [
@@ -32,10 +30,8 @@
       ],
       swipe: 'Glissez vers le haut', more: 'Prix et contact', look: 'Regarder autour', photo: 'Voir la photo', plan: 'Sur le plan', room: 'Pièce',
       sheetT: 'Villa 15', deg: 'Regarder autour à 240°', ph: 'Photo',
-      facts: [['3', 'chambres de plain-pied'], ['1', 'piscine privée et jardin'], ['1', 'sala sur le toit'], ['7,5 M', 'THB, prix de départ des villas Naga Kiri']],
-      ask: 'Demandez sur WhatsApp le prix de la villa 15, la date de livraison, l’échéancier et les options de propriété pour un acheteur étranger.',
-      wa: 'Se renseigner sur WhatsApp',
-      legal: 'Images de synthèse réalisées à partir de la maquette 3D du projet : vue d’artiste, non contractuelle. Les finitions peuvent différer. Visite 3D par GILD-TECH.'
+            wa: 'Se renseigner sur WhatsApp',
+      legal: 'Visite 3D par GILD-TECH.'
     }
   };
   const T = () => TX[N.lang] || TX.en;
@@ -98,8 +94,10 @@
     const t = T();
     $('vsht').textContent = t.sheetT;
     $('vrooms').innerHTML = Object.keys(R).filter(k => R[k].foto).map(k => { const r = R[k]; return `<button type="button" data-do="${r.turn ? 'pano' : 'photo'}:${k}"><img src="a/d/${r.foto}.webp" alt="${NM(r)}" loading="lazy"><b>${NM(r)}</b><span>${r.turn ? t.deg : t.ph}</span></button>`; }).join('');
-    $('vfacts').innerHTML = t.facts.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-    $('vask').textContent = t.ask; $('vwa').textContent = t.wa; $('vlegal').textContent = t.legal;
+    const I = N.INFO[N.lang] || N.INFO.en;
+    $('vfacts').innerHTML = I.tiles.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+    $('vrows').innerHTML = I.rows.map(f => `<div><small>${f[0]}</small><span>${f[1]}</span></div>`).join('');
+    $('vask').textContent = I.ask; $('vwa').textContent = t.wa; $('vlegal').textContent = I.src + ' ' + t.legal;
   }
   function texts() { document.querySelectorAll('.vlang button').forEach(b => b.classList.toggle('on', b.dataset.ml === N.lang)); chapter(); sheetFill(); }
 

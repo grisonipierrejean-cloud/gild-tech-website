@@ -7,15 +7,28 @@
   const PHONE = !!window.__PHONE;
   let LANG = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
   const TX = {
-    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, starting price<br>of Naga Kiri villas', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
+    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Price and contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, starting price<br>of Naga Kiri villas', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
       vl: 'Loading the villa', rt: 'Turn your phone', rs: 'This villa is best seen in landscape', allRooms: 'All rooms', theVilla: 'The villa', roof: 'Roof', roofT: 'Hip roofs and rooftop sala', roofD: 'Lift the roof to see every room', openVilla: 'Lift the roof', walk: 'Look around', details: 'Details', room: 'Room', level: 'Level', ground: 'Ground floor', inside: 'Inside', view: '° view', photo: 'Photo and plan', what: 'What you see', rooms: 'Rooms', tapOpen: 'Tap again to open', clickOpen: 'Click to open', drag: 'Drag to look around', dragF: 'Drag with your finger to look around', of: 'of', live: 'look around', tapIn: 'Tap again to go in', tapStep: 'Tap again to step inside', clickStep: 'Click to step inside', villaSub: 'One level · 3 bedrooms · pool', arrival: 'Arrival', insideT: 'Inside', stepIn: 'Step inside', backArr: '← Arrival', inT: 'Living and dining', inD: 'Through the glass doors, to the pool' },
-    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, prix de départ<br>des villas Naga Kiri', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
+    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Prix et contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, prix de départ<br>des villas Naga Kiri', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
       vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'Toutes les pièces', theVilla: 'La villa', roof: 'Toit', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'Lever le toit', walk: 'Regarder autour', details: 'Détails', room: 'Pièce', level: 'Niveau', ground: 'Rez-de-chaussée', inside: 'À l’intérieur', view: '° de vue', photo: 'Photo et plan', what: 'Ce que vous voyez', rooms: 'Pièces', tapOpen: 'Touchez encore pour ouvrir', clickOpen: 'Cliquez pour ouvrir', drag: 'Faites glisser pour regarder autour', dragF: 'Glissez le doigt pour regarder autour', of: 'sur', live: 'vue à 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'Touchez encore pour entrer', clickStep: 'Cliquez pour entrer', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'Entrer', backArr: '← Arrivée', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
   };
   // a phone held upright gets the quieter page: words in sentence case, not capitals
   const TXU = {
-    en: { book: 'Ask about this villa', dragF: 'Drag to look around', drag: 'Drag to look around', of: 'of', live: 'look around', room: 'Room', contact: 'Contact' },
-    fr: { book: 'Se renseigner sur cette villa', dragF: 'Glissez pour regarder autour', drag: 'Glissez pour regarder autour', of: 'sur', live: 'regarder autour', room: 'Pièce', contact: 'Contact' }
+    en: { book: 'Ask about this villa', dragF: 'Drag to look around', drag: 'Drag to look around', of: 'of', live: 'look around', room: 'Room', contact: 'Price and contact' },
+    fr: { book: 'Se renseigner sur cette villa', dragF: 'Glissez pour regarder autour', drag: 'Glissez pour regarder autour', of: 'sur', live: 'regarder autour', room: 'Pièce', contact: 'Prix et contact' }
+  };
+  // what a buyer asks first: figures from the project's published sales listing (Keller Henson, updated August 2026), nothing invented
+  const INFO = {
+    en: { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15',
+      tiles: [['3', 'bedrooms on one level'], ['275 m²', 'built area'], ['7.5 M', 'THB leasehold, from'], ['11.5 M', 'THB freehold, from']],
+      rows: [['Plots', '400 to 500 m²'], ['Outside', 'Private pool, garden and rooftop sala'], ['Leasehold', '30 years, renewable twice, for foreign buyers'], ['Freehold', 'For a Thai company or a Thai national'], ['Reservation', '500,000 THB, then payments in stages as the works progress'], ['Developer', 'Samui Paradise Group · 16 villas'], ['Beach', 'Lamai beach, 3 minutes away']],
+      ask: 'Ask on WhatsApp for the availability and exact price of villa 15, and the completion date.',
+      src: "Project details from its published sales listing (August 2026): indicative, to be confirmed. Images: an artist's impression from the 3D model, not contractual." },
+    fr: { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15',
+      tiles: [['3', 'chambres de plain-pied'], ['275 m²', 'construits'], ['7,5 M', 'THB en bail longue durée, dès'], ['11,5 M', 'THB en pleine propriété, dès']],
+      rows: [['Terrains', '400 à 500 m²'], ['Extérieur', 'Piscine privée, jardin et sala sur le toit'], ['Bail', '30 ans, renouvelable deux fois, pour un acheteur étranger'], ['Pleine propriété', 'Pour une société thaïe ou un ressortissant thaï'], ['Réservation', '500 000 THB, puis paiements échelonnés selon l’avancement des travaux'], ['Promoteur', 'Samui Paradise Group · 16 villas'], ['Plage', 'Plage de Lamai à 3 minutes']],
+      ask: 'Demandez sur WhatsApp la disponibilité et le prix exact de la villa 15, ainsi que la date de livraison.',
+      src: 'Informations issues de l’annonce de vente publiée du projet (août 2026) : indicatives, à confirmer. Images de synthèse réalisées à partir de la maquette 3D : vue d’artiste, non contractuelle.' }
   };
   const t_ = k => (UPRIGHT.matches && TXU[LANG][k]) || TX[LANG][k] || TX.en[k] || k;
   const L2 = (en, fr) => LANG === 'fr' ? fr : en;
@@ -334,7 +347,7 @@
     const r = ROOMS[key]; setSel(key); hoverRoom(null);
     const pw = Math.min(600, Math.max(360, innerWidth * 0.31)), [px] = toScreen(r.p);
     const side = PHONE ? (px < innerWidth * 0.55 ? 'r' : 'l') : (px < pw + 140 ? 'r' : 'l');
-    panel = { mode: 'room', key, side };
+    panel = { mode: 'room', key, side }; document.body.classList.remove('info');
     hp.className = 'ui hp glass off' + (side === 'r' ? ' r' : '');
     hp.innerHTML = `<div class="media${r.turn ? ' turn' : ''}"${r.turn ? ` data-act="walk:${key}" role="button" aria-label="${t_('walk')}"` : ''}>${r.foto ? `<img src="${DIR}${r.foto}.webp" alt="${NM(r)}">` : '<canvas></canvas>'}${r.turn ? `<span class="badge">${ICON}${r.deg}°</span>` : ''}</div>
       <button class="x" data-act="close" aria-label="Close">×</button>
@@ -348,15 +361,28 @@
   }
   function openList() {
     hoverRoom(null); const lv = stop;
-    panel = { mode: 'list', side: 'l' };
+    panel = { mode: 'list', side: 'l' }; document.body.classList.remove('info');
     hp.className = 'ui hp glass off';
     hp.innerHTML = `<button class="x" data-act="close" aria-label="Close">×</button><div class="in list"><div class="k">${KEYS[lv].length} ${t_('rooms')}</div><h3>Naga Kiri · Villa 15</h3>
       ${KEYS[lv].map(k => { const r = ROOMS[k]; return `<button class="rowh" data-row="${k}"><b>${String(r.n).padStart(2, '0')}</b><span><b>${NM(r)}</b><small>${DT(r)}</small></span>${r.turn ? `<i>${r.deg}°</i>` : '<i hidden></i>'}</button>`; }).join('')}</div>`;
     hp.scrollTop = 0; requestAnimationFrame(() => show(hp, true));
     show($('card'), false);
   }
+  function openInfo() {
+    hoverRoom(null); const I = INFO[LANG] || INFO.en;
+    panel = { mode: 'info', side: 'r' }; document.body.classList.add('info');
+    hp.className = 'ui hp glass off r info';
+    hp.innerHTML = `<button class="x" data-act="close" aria-label="Close">×</button><div class="in"><div class="k">${I.k}</div><h3>${I.t}</h3>
+      <div class="tl">${I.tiles.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+      <p class="ask">${I.ask}</p>
+      <div class="acts"><button class="pill fill" data-act="book">${t_('book')}</button></div>
+      <div class="rw">${I.rows.map(f => `<div><small>${f[0]}</small><span>${f[1]}</span></div>`).join('')}</div>
+      <p class="src">${I.src}</p></div>`;
+    hp.scrollTop = 0; requestAnimationFrame(() => show(hp, true));
+    show($('card'), false);
+  }
   function closePanel(quick) {
-    if (!panel) return; panel = null; show(hp, false);
+    if (!panel) return; panel = null; show(hp, false); document.body.classList.remove('info');
     for (const b of document.querySelectorAll('.pin.hv')) b.classList.remove('hv');
     if (isFloor(stop)) { show($('card'), true); show($('levels'), true); cardRoom(sel[stop]); }
     if (quick) hp.innerHTML = '';
@@ -500,7 +526,7 @@
   const WA_NUMBER = '61413330087';
   const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
   if (!WA_NUMBER) { const st = document.createElement('style'); st.textContent = '[data-book],[data-act=book]{display:none!important}'; document.head.appendChild(st); }
-  function setLang(l) { if (l === LANG) return; LANG = l; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel) openList(); }
+  function setLang(l) { if (l === LANG) return; LANG = l; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel && panel.mode === 'info') openInfo(); else if (panel) openList(); }
   document.addEventListener('click', e => {
     const b = e.target.closest('button,[data-book],[data-act]'); if (!b) return;
     if (b.hasAttribute('data-book') || b.dataset.act === 'book') { if (WA_NUMBER) window.open(WA(), '_blank', 'noopener'); return; }
@@ -515,6 +541,7 @@
     if (a === 'house') return go('gr');
     if (a === 'list') return openList();
     if (a === 'close') return closePanel();
+    if (a === 'info') return panel && panel.mode === 'info' ? closePanel() : openInfo();
     if (b.dataset.row) return openPanel(b.dataset.row);
     if (b.dataset.r && b.classList.contains('pin')) {
       const k = b.dataset.r;
@@ -579,5 +606,5 @@
     })();
   }, err => { console.error(err); veil.classList.add('fail'); });
   UPRIGHT.addEventListener('change', () => { try { ui(stop); } catch (e) {} });
-  window.__naga = { go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
+  window.__naga = { INFO, openInfo, go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
 })();
