@@ -15,6 +15,7 @@
         { k: 'Arrival', t: 'The teak gate', b: 'A planted courtyard, then glass doors straight through to the pool.', go: 'Step inside' },
         { k: 'Inside', t: 'Living and dining', b: 'Glass on both sides: the pool on one, the garden on the other.', go: 'Look around' }
       ],
+      nav: ['The villa', 'From above', 'Rooms', 'Arrival', 'Inside'],
       swipe: 'Swipe up', more: 'Price and contact', look: 'Look around', photo: 'See the photo', plan: 'On the plan', room: 'Room',
       sheetT: 'Villa 15', deg: 'Look around 240°', ph: 'Photo',
             wa: 'Ask about this villa on WhatsApp',
@@ -28,6 +29,7 @@
         { k: 'Arrivée', t: 'Le portail en teck', b: 'Une cour plantée, puis des baies vitrées jusqu’à la piscine.', go: 'Entrer' },
         { k: 'Intérieur', t: 'Séjour et salle à\u00a0manger', b: 'Vitré des deux côtés : la piscine d’un côté, le jardin de l’autre.', go: 'Regarder autour' }
       ],
+      nav: ['La villa', 'Vue du ciel', 'Pièces', 'Arrivée', 'Intérieur'],
       swipe: 'Glissez vers le haut', more: 'Prix et contact', look: 'Regarder autour', photo: 'Voir la photo', plan: 'Sur le plan', room: 'Pièce',
       sheetT: 'Villa 15', deg: 'Regarder autour à 240°', ph: 'Photo',
             wa: 'Se renseigner sur WhatsApp',
@@ -47,11 +49,15 @@
   // ---- loading: the shots first, then the clips in the order you meet them
   const IMG = {}, CLIP = {};
   const still = k => IMG[k] || (IMG[k] = new Promise(res => { const im = new Image(); im.decoding = 'async'; im.src = V + k + '.webp'; im.decode().then(() => res(true), () => res(false)); }));
-  const clip = k => CLIP[k] || (CLIP[k] = fetch(V + k + '.mp4').then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => URL.createObjectURL(b)).catch(() => null));
+  const clip = k => CLIP[k] || (CLIP[k] = fetch(V + k + '.mp4?v=12').then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => URL.createObjectURL(b)).catch(() => null));
   function warm() { (async () => { for (const c of CH) await still(c.img); for (const c of CH) if (c.next) await clip(c.next); })(); }
 
   // ---- what the screen says
-  function segs() { $('vsegs').querySelectorAll('i').forEach((s, i) => s.classList.toggle('on', i <= cur)); }
+  function segs() {
+    $('vsegs').querySelectorAll('i').forEach((s, i) => s.classList.toggle('on', i <= cur));
+    $('vnav').innerHTML = T().nav.map((l, i) => `<button type="button" data-go="${i}"${i === cur ? ' class="on" aria-current="step"' : ''}>${l}</button>`).join('');
+    const on = $('vnav').querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
   function chapter() {
     const c = T().c[cur], last = cur === CH.length - 1;
     $('vix').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(CH.length).padStart(2, '0')}  ·  ${c.k}`;
@@ -84,7 +90,7 @@
     const W = mob.clientWidth, H = mob.clientHeight, c = Math.max(W / IW, H / IH), cx = (W - IW * c) * FX, cy = (H - IH * c) / 2;
     if (cur !== 2) return { W, H, s: c, ox: cx, oy: cy };
     if (!rise) {
-      const top = $('vtopbar').offsetTop + $('vtopbar').offsetHeight + 14, bot = $('chap').offsetTop - 18;
+      const nav = $('vnav'), top = nav.offsetTop + nav.offsetHeight + 12, bot = $('chap').offsetTop - 18;
       const s = Math.min(W / IW, (bot - top) / (PLAN[1] - PLAN[0]));
       rise = { s, ox: (W - IW * s) / 2, oy: top - PLAN[0] * s + Math.max(0, (bot - top - (PLAN[1] - PLAN[0]) * s) / 2) };
     }
@@ -140,11 +146,22 @@
     vc.onplaying = () => { if (!fin) vc.classList.add('on'); };
     vc.onended = finish;
     // if this browser will not play the clip from memory, it plays it from the site
-    vc.onerror = () => { if (!tried) { tried = true; vc.src = V + name + '.mp4'; vc.play().catch(() => {}); } else finish(); };
+    vc.onerror = () => { if (!tried) { tried = true; vc.src = V + name + '.mp4?v=12'; vc.play().catch(() => {}); } else finish(); };
     vc.src = url; vc.currentTime = 0; vc.play().catch(() => {});
     setTimeout(() => { if (!vc.classList.contains('on')) finish(); }, 3000);
     setTimeout(finish, 12000);
     if (!fwd) clip(CH[n].next + 'r');
+  }
+  // from the menu: the next or previous shot plays its clip; anything further dissolves straight there
+  async function jump(n) {
+    if (busy || n === cur || n < 0 || n >= CH.length) return;
+    if (Math.abs(n - cur) === 1) return go(n);
+    busy = true; pick = null; mob.classList.add('playing'); $('vpins').innerHTML = '';
+    if (cur === 2 && rise) { settle(); await new Promise(r => setTimeout(r, 720)); }
+    vs.style.opacity = 0;
+    await Promise.all([still(CH[n].img), new Promise(r => setTimeout(r, 450))]);
+    vs.src = V + CH[n].img + '.webp'; cur = n; landed = n === 2;
+    requestAnimationFrame(() => { vs.style.opacity = 1; mob.classList.remove('playing'); busy = false; chapter(); });
   }
   const openSheet = () => { sheet.hidden = false; requestAnimationFrame(() => sheet.classList.remove('off')); };
   const closeSheet = () => { sheet.classList.add('off'); setTimeout(() => { sheet.hidden = true; }, 450); };
@@ -153,6 +170,7 @@
   mob.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ml) { N.setLang(b.dataset.ml); texts(); return; }
+    if (b.dataset.go) return jump(+b.dataset.go);
     if (b.dataset.pin) { pick = pick === b.dataset.pin ? null : b.dataset.pin; chapter(); return; }
     if (b.id === 'vclose') return closeSheet();
     const d = b.dataset.do; if (!d) return;
@@ -176,6 +194,18 @@
   addEventListener('resize', () => { if (cur === 2) { rise = null; } pins(); });
 
   texts();
-  if (UP.matches) warm(); else UP.addEventListener('change', () => { if (UP.matches) { warm(); pins(); } }, { once: true });
+  async function intro() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { mob.classList.add('ready'); return; }
+    mob.classList.add('intro', 'playing');
+    const ok = await Promise.race([Promise.all([clip('K1'), still('R0')]).then(([u]) => !!u), new Promise(r => setTimeout(() => r(false), 6000))]);
+    if (!ok || cur !== 0) { mob.classList.remove('intro', 'playing'); mob.classList.add('ready'); return; }
+    mob.classList.remove('playing');
+    await new Promise(r => setTimeout(r, 1300));   // the title has risen
+    await go(1);
+    await new Promise(r => { const t = setInterval(() => { if (!busy) { clearInterval(t); r(); } }, 80); });   // the title stays over the whole flight
+    mob.classList.add('ready'); setTimeout(() => mob.classList.remove('intro'), 50);
+  }
+  if (UP.matches) { warm(); intro(); } else mob.classList.add('ready');
+  if (!UP.matches) UP.addEventListener('change', () => { if (UP.matches) { warm(); pins(); } }, { once: true });
   window.__vfilm = { go, get cur() { return cur; }, get busy() { return busy; } };
 })();
