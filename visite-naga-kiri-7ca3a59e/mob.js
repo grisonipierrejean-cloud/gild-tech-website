@@ -17,7 +17,7 @@
       ],
       swipe: 'Swipe up', more: 'Price and contact', look: 'Look around', photo: 'See the photo', plan: 'On the plan', room: 'Room',
       sheetT: 'Villa 15', deg: 'Look around 240°', ph: 'Photo',
-      facts: [['3', 'bedrooms on one level'], ['1', 'private pool and garden'], ['Sala', 'on the roof terrace'], ['7.5 M', 'THB, Naga Kiri villas from']],
+      facts: [['3', 'bedrooms on one level'], ['1', 'private pool and garden'], ['1', 'rooftop sala'], ['7.5 M', 'THB, starting price of Naga Kiri villas']],
       ask: 'Ask on WhatsApp for the price of villa 15, the completion date, the payment schedule and the ownership options for foreign buyers.',
       wa: 'Ask about this villa on WhatsApp',
       legal: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ. 3D tour by GILD-TECH."
@@ -28,11 +28,11 @@
         { k: 'Vue du ciel', t: 'Autour de la piscine', b: 'Trois chambres de plain-pied, toutes ouvertes sur le jardin et la piscine.', go: 'Lever le toit' },
         { k: 'Touchez un numéro', t: 'Le toit se lève', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
         { k: 'Arrivée', t: 'Le portail en teck', b: 'Une cour plantée, puis des baies vitrées jusqu’à la piscine.', go: 'Entrer' },
-        { k: 'Intérieur', t: 'Séjour et salle à manger', b: 'Vitré des deux côtés : la piscine d’un côté, le jardin de l’autre.', go: 'Regarder autour' }
+        { k: 'Intérieur', t: 'Séjour et salle à\u00a0manger', b: 'Vitré des deux côtés : la piscine d’un côté, le jardin de l’autre.', go: 'Regarder autour' }
       ],
       swipe: 'Glissez vers le haut', more: 'Prix et contact', look: 'Regarder autour', photo: 'Voir la photo', plan: 'Sur le plan', room: 'Pièce',
       sheetT: 'Villa 15', deg: 'Regarder autour à 240°', ph: 'Photo',
-      facts: [['3', 'chambres de plain-pied'], ['1', 'piscine privée et jardin'], ['Sala', 'sur le toit-terrasse'], ['7,5 M', 'THB, villas Naga Kiri à partir de']],
+      facts: [['3', 'chambres de plain-pied'], ['1', 'piscine privée et jardin'], ['1', 'sala sur le toit'], ['7,5 M', 'THB, prix de départ des villas Naga Kiri']],
       ask: 'Demandez sur WhatsApp le prix de la villa 15, la date de livraison, l’échéancier et les options de propriété pour un acheteur étranger.',
       wa: 'Se renseigner sur WhatsApp',
       legal: 'Images de synthèse réalisées à partir de la maquette 3D du projet : vue d’artiste, non contractuelle. Les finitions peuvent différer. Visite 3D par GILD-TECH.'
@@ -62,7 +62,7 @@
     let h = '';
     if (pick && cur === 2) {
       const r = R[pick];
-      $('vix').textContent = `${T().room} ${r.n}`; $('vt').textContent = NM(r); $('vb').textContent = N.lang === 'fr' ? r.det[1] : r.det[0];
+      $('vix').textContent = `${T().room} ${String(r.n).padStart(2, '0')}`; $('vt').textContent = NM(r); $('vb').textContent = N.lang === 'fr' ? r.det[1] : r.det[0];
       if (r.turn) h += `<button type="button" class="vbtn" data-do="pano:${pick}">${T().look}</button>`;
       else if (r.foto) h += `<button type="button" class="vbtn" data-do="photo:${pick}">${T().photo}</button>`;
       h += `<button type="button" class="vlink" data-do="next">${c.go}</button>`;
@@ -90,6 +90,9 @@
       b.style.left = Math.min(W - 24, Math.max(24, ox + PIN[k][0] * s)) + 'px'; b.style.top = (oy + PIN[k][1] * s) + 'px'; b.setAttribute('aria-label', NM(r));
       box.appendChild(b);
     }
+    // a number never sits under the words at the bottom
+    const top = $('chap').getBoundingClientRect().top - 8;
+    box.querySelectorAll('button').forEach(b => { if (b.dataset.pin !== pick && parseFloat(b.style.top) + 22 > top) b.style.visibility = 'hidden'; });
   }
   function sheetFill() {
     const t = T();
@@ -137,7 +140,7 @@
     if (d === 'sheet') return openSheet();
     const [kind, k] = d.split(':');
     if (kind === 'pano') return N.openTurn(k);
-    if (kind === 'photo') { const r = R[k]; return N.openPhoto(r.foto, `Naga Kiri · ${T().room} ${r.n}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
+    if (kind === 'photo') { const r = R[k]; return N.openPhoto(r.foto, `Naga Kiri · ${T().room} ${String(r.n).padStart(2, '0')}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
   });
   // swipe up to go on, down to go back; the sheet closes with a swipe down
   let y0 = null, t0 = 0;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* trailing slash needed for relative paths */if(!/\/$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
-<script src="loadguard.js?v=7"></script>
+<script src="loadguard.js?v=8"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
@@ -203,8 +203,8 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .stage video{opacity:0;transition:opacity .12s linear}
 .stage video.on{opacity:1}
 .stage img{transition:opacity .6s ease}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,17,.55) 0%,rgba(8,12,17,0) 16%,rgba(8,12,17,0) 48%,rgba(8,12,17,.72) 76%,rgba(8,12,17,.92) 100%);transition:opacity .5s}
-.mob.playing .shade{opacity:.35}
+.vshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,17,.55) 0%,rgba(8,12,17,0) 16%,rgba(8,12,17,0) 48%,rgba(8,12,17,.72) 76%,rgba(8,12,17,.92) 100%);transition:opacity .5s}
+.mob.playing .vshade{opacity:.35}
 .segs{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:16px;display:flex;gap:5px;z-index:3}
 .segs i{flex:1;height:2px;border-radius:2px;background:rgba(243,238,230,.28);overflow:hidden;position:relative}
 .segs i::after{content:"";position:absolute;inset:0;background:#F3EEE6;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
@@ -307,6 +307,12 @@ html,body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue
 .hc em{letter-spacing:0;font-weight:500;font-size:12px}
 .strip .nm b{font-size:34px}
 .modal .box{background:rgba(11,16,22,.86)}
+.fcard .t b,.fcard .n{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.vrooms{scroll-padding-inline:22px}
+body,.mob{font-variant-numeric:lining-nums}
+.tabs{top:50%;transform:translate(-50%,-50%)}
+body:not([data-stop=hero]) .note{top:auto;bottom:10px}
+@media (max-height:520px){.tabs{display:none}.hp{top:8px;max-height:calc(100dvh - 16px);overflow-y:auto}body:not([data-stop=hero]) .note{top:auto;bottom:6px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -364,7 +370,7 @@ html,body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue
   <div class="stage" id="stage">
     <img id="vs" class="media" src="a/v/H0.webp" alt="Naga Kiri Villa 15 at dusk" fetchpriority="high">
     <video id="vc" class="media" muted playsinline preload="auto" aria-hidden="true"></video>
-    <div class="shade"></div>
+    <div class="vshade"></div>
     <div class="pins" id="vpins"></div>
   </div>
   <div class="segs" id="vsegs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -394,7 +400,7 @@ html,body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue
 <script>
 window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
-<script src="app.js?v=7"></script>
-<script src="mob.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="mob.js?v=8"></script>
 </body>
 </html>

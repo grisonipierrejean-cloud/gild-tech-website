@@ -7,9 +7,9 @@
   const PHONE = !!window.__PHONE;
   let LANG = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
   const TX = {
-    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, Naga Kiri<br>villas from', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
+    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, starting price<br>of Naga Kiri villas', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
       vl: 'Loading the villa', rt: 'Turn your phone', rs: 'This villa is best seen in landscape', allRooms: 'All rooms', theVilla: 'The villa', roof: 'Roof', roofT: 'Hip roofs and rooftop sala', roofD: 'Lift the roof to see every room', openVilla: 'Lift the roof', walk: 'Look around', details: 'Details', room: 'Room', level: 'Level', ground: 'Ground floor', inside: 'Inside', view: '° view', photo: 'Photo and plan', what: 'What you see', rooms: 'Rooms', tapOpen: 'Tap again to open', clickOpen: 'Click to open', drag: 'Drag to look around', dragF: 'Drag with your finger to look around', of: 'of', live: 'look around', tapIn: 'Tap again to go in', tapStep: 'Tap again to step inside', clickStep: 'Click to step inside', villaSub: 'One level · 3 bedrooms · pool', arrival: 'Arrival', insideT: 'Inside', stepIn: 'Step inside', backArr: '← Arrival', inT: 'Living and dining', inD: 'Through the glass doors, to the pool' },
-    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, villas Naga Kiri<br>à partir de', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
+    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, prix de départ<br>des villas Naga Kiri', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
       vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'Toutes les pièces', theVilla: 'La villa', roof: 'Toit', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'Lever le toit', walk: 'Regarder autour', details: 'Détails', room: 'Pièce', level: 'Niveau', ground: 'Rez-de-chaussée', inside: 'À l’intérieur', view: '° de vue', photo: 'Photo et plan', what: 'Ce que vous voyez', rooms: 'Pièces', tapOpen: 'Touchez encore pour ouvrir', clickOpen: 'Cliquez pour ouvrir', drag: 'Faites glisser pour regarder autour', dragF: 'Glissez le doigt pour regarder autour', of: 'sur', live: 'vue à 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'Touchez encore pour entrer', clickStep: 'Cliquez pour entrer', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'Entrer', backArr: '← Arrivée', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
   };
   // a phone held upright gets the quieter page: words in sentence case, not capitals
@@ -32,7 +32,7 @@
   const LV = { gr: 'Ground floor' };
   // pins: positions on the plan with the roof lifted (GR, 1920x1080)
   const ROOMS = {
-    living: { lv: 'gr', nome: ['Living and dining', 'Séjour et salle à manger'], det: ['Glass walls on both sides, long dining table', 'Baies vitrées des deux côtés, grande table'], p: [1005, 640], foto: 'c_salon', turn: 'pano_salon', deg: 240 },
+    living: { lv: 'gr', nome: ['Living and dining', 'Séjour et salle à\u00a0manger'], det: ['Glass walls on both sides, long dining table', 'Baies vitrées des deux côtés, grande table'], p: [1005, 640], foto: 'c_salon', turn: 'pano_salon', deg: 240 },
     master: { lv: 'gr', nome: ['Master suite', 'Suite parentale'], det: ['Opens onto the pool, en-suite bathroom', 'Ouverte sur la piscine, salle de bain attenante'], p: [1310, 225], foto: 'c_suite', turn: 'pano_suite', deg: 240 },
     pool: { lv: 'gr', nome: ['Pool terrace', 'Terrasse de la piscine'], det: ['Private pool, loungers, outdoor shower', 'Piscine privée, transats, douche extérieure'], p: [990, 410], foto: 'c_piscine', turn: 'pano_piscine', deg: 240 },
     bed1: { lv: 'gr', nome: ['Bedroom two', 'Chambre deux'], det: ['Front wing', 'Aile côté rue'], p: [1300, 750] },
@@ -119,7 +119,7 @@
   function turn(n) {
     if (PANO[n]) return PANO[n];
     const P = PANO[n] = { im: null, ok: false, p: null };
-    P.p = new Promise(res => { const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}p/${n}.webp?v=1`; im.decode().then(() => { P.im = im; P.ok = true; res(P); }, () => res(P)); });
+    P.p = new Promise(res => { const im = new Image(); im.decoding = 'async'; im.src = `${ROOT}p/${n}.webp?v=2`; im.decode().then(() => { P.im = im; P.ok = true; res(P); }, () => res(P)); });
     return P;
   }
 
@@ -438,7 +438,7 @@
     const st = $('still'); if (!M.T.ok) { st.src = DIR + r.foto + '.webp'; st.hidden = false; } else st.hidden = true;
     $('degs').textContent = `${t_('of')} 240° · ${t_('live')}`;
     $('hint').innerHTML = `‹&nbsp;&nbsp;&nbsp;${touchy() ? t_('dragF') : t_('drag')}&nbsp;&nbsp;&nbsp;›`;
-    $('mk').textContent = `Naga Kiri · ${t_('room')} ${r.n}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
+    $('mk').textContent = `Naga Kiri · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
     modal.hidden = false; requestAnimationFrame(() => { modal.classList.remove('off'); requestAnimationFrame(turnLoop); });
     // a short look to the side and back, so you see it turns
     peekT.forEach(clearTimeout);
