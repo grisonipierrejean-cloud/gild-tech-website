@@ -111,13 +111,16 @@
     const done = () => { cur = n; mob.classList.remove('playing'); busy = false; chapter(); };
     const land = () => { vs.src = V + CH[n].img + '.webp'; requestAnimationFrame(() => { vc.classList.remove('on'); done(); }); };
     if (!url) { vs.style.opacity = 0; setTimeout(() => { vs.src = V + CH[n].img + '.webp'; vs.style.opacity = 1; done(); }, 600); return; }
-    vc.src = url; vc.currentTime = 0;
-    vc.onplaying = () => vc.classList.add('on');
-    vc.onended = land;
-    // if this browser will not play the clip from memory, it plays it from the site; failing that, the next shot simply appears
-    let tried = false;
-    vc.onerror = () => { if (!tried) { tried = true; vc.src = V + name + '.mp4'; vc.play().catch(() => { vc.onended = null; land(); }); } else { vc.onended = null; land(); } };
-    vc.play().catch(() => { if (!tried) return; vc.onended = null; land(); });
+    // the clip plays once; whatever happens (ended, refused, never started) the next shot lands exactly once
+    let fin = false, tried = false;
+    const finish = () => { if (fin) return; fin = true; vc.onended = vc.onplaying = vc.onerror = null; vc.pause(); land(); };
+    vc.onplaying = () => { if (!fin) vc.classList.add('on'); };
+    vc.onended = finish;
+    // if this browser will not play the clip from memory, it plays it from the site
+    vc.onerror = () => { if (!tried) { tried = true; vc.src = V + name + '.mp4'; vc.play().catch(() => {}); } else finish(); };
+    vc.src = url; vc.currentTime = 0; vc.play().catch(() => {});
+    setTimeout(() => { if (!vc.classList.contains('on')) finish(); }, 3000);
+    setTimeout(finish, 12000);
     if (!fwd) clip(CH[n].next + 'r');
   }
   const openSheet = () => { sheet.hidden = false; requestAnimationFrame(() => sheet.classList.remove('off')); };
