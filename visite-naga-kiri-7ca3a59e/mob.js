@@ -114,7 +114,10 @@
     vc.src = url; vc.currentTime = 0;
     vc.onplaying = () => vc.classList.add('on');
     vc.onended = land;
-    vc.play().catch(() => { vc.onended = null; land(); });
+    // if this browser will not play the clip from memory, it plays it from the site; failing that, the next shot simply appears
+    let tried = false;
+    vc.onerror = () => { if (!tried) { tried = true; vc.src = V + name + '.mp4'; vc.play().catch(() => { vc.onended = null; land(); }); } else { vc.onended = null; land(); } };
+    vc.play().catch(() => { if (!tried) return; vc.onended = null; land(); });
     if (!fwd) clip(CH[n].next + 'r');
   }
   const openSheet = () => { sheet.hidden = false; requestAnimationFrame(() => sheet.classList.remove('off')); };
