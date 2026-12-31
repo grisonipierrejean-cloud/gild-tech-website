@@ -1,5 +1,5 @@
 {
-  "_doc": "film: address of the 15 s film (mp4 or webm opens in a full-screen player; any other link opens in a new tab). Empty = the Film button stays hidden. developer_logo: path or address of the developer's logo (svg, webp or png). Empty = no logo. whatsapp: sales team number, international format, digits only. day_images: the daylight version of each room photo, same size and aligned to the pixel on the blue-hour photo (pool = img/pool.webp, living = img/living.webp, suite = img/suite.webp). A room left empty keeps its day / blue hour slider hidden.",
+  "_doc": "film: address of the 15 s film (mp4 or webm opens in a full-screen player; any other link opens in a new tab). Empty = the Film button stays hidden. developer_logo: path or address of the developer's logo (svg, webp or png). Empty = no logo. whatsapp: sales team number, international format, digits only. day_images: the daylight version of each room photo, same size and aligned to the pixel on the blue-hour photo (pool = img/pool.webp, living = img/living-v2.webp, suite = img/suite.webp). A room left empty keeps its day / blue hour slider hidden.",
   "film": "",
   "developer_logo": "",
   "whatsapp": "61413330087",
