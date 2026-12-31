@@ -16,11 +16,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="data:,">
-<link rel="preload" as="image" href="img/k1-v.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/drone-v-0.webp" media="(max-aspect-ratio: 999/1000) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="preload" as="image" href="img/drone-v-end.webp" media="(max-aspect-ratio: 999/1000) and (prefers-reduced-motion: reduce)" fetchpriority="high">
 <link rel="preload" as="image" href="img/k1-h.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/noto-serif-display-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/noto-serif-display-latin-wght-italic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/albert-sans-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 
@@ -38,18 +40,14 @@
   <div class="hero-media">
     <picture>
       <source media="(min-aspect-ratio: 1/1)" srcset="img/k1-h.webp" width="1920" height="1080">
-      <img class="hero-still" src="img/k1-v.webp" width="1080" height="1920" alt="Villa 15 at Naga Kiri from the street at blue hour" data-ta="hero_alt" fetchpriority="high" decoding="async">
+      <source media="(prefers-reduced-motion: reduce)" srcset="img/drone-v-end.webp" width="1080" height="1920">
+      <img class="hero-still" src="img/drone-v-0.webp" width="1080" height="1920" alt="Villa 15 at Naga Kiri, arriving over the palm trees of Lamai at blue hour" data-ta="hero_alt" fetchpriority="high" decoding="async">
     </picture>
     <video class="hero-vid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
   </div>
   <div class="hero-body">
-    <div class="hero-row">
-      <p class="hero-cap" data-t="hero_cap">Villa 15 · street side</p>
-      <div class="hero-ctrl">
-        <button type="button" class="vid-toggle" aria-label="Pause the video" data-tl="vid_pause" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path class="ic-pause" d="M3 2 H5.6 V12 H3 Z M8.4 2 H11 V12 H8.4 Z" fill="currentColor"/><path class="ic-play" d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg></button>
-      </div>
-    </div>
-    <h1 class="h1" data-t="h1" data-rise>Sixteen pool villas in Lamai</h1>
+    <p class="hero-kicker"><span class="hk-name" data-t="hero_name">Naga Kiri</span><span class="hk-place" data-t="hero_place">Lamai, Koh Samui</span></p>
+    <h1 class="h1" data-t="h1" data-em="h1_em" data-rise data-step="130">Sixteen pool villas in <em>Lamai</em></h1>
     <div class="hero-side">
       <dl class="stats">
         <div class="stat"><dt data-t="st_bed">Bedrooms</dt><dd>3</dd></div>
@@ -58,7 +56,11 @@
       </dl>
       <div class="ctas">
         <a class="btn btn-line btn-film" id="filmBtn" href="#" hidden><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor"/></svg><span data-t="film">Film · 15 s</span></a>
-        <a class="btn btn-light btn-explore" href="/visite-naga-kiri-7ca3a59e/" data-tour data-t="explore">Explore</a>
+        <a class="btn btn-line btn-explore" href="/visite-naga-kiri-7ca3a59e/" data-tour><span data-t="explore">Explore</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 9 L15 9 M11 5 L15 9 L11 13" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a>
+      </div>
+      <div class="hero-ctrl">
+        <p class="hero-cap" data-t="hero_cap">Villa 15 · street side</p>
+        <button type="button" class="vid-toggle" aria-label="Pause the video" data-tl="vid_pause" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path class="ic-pause" d="M3 2 H5.6 V12 H3 Z M8.4 2 H11 V12 H8.4 Z" fill="currentColor"/><path class="ic-play" d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg></button>
       </div>
     </div>
   </div>
@@ -264,6 +266,6 @@
   <button type="button" class="x-btn lb-close" aria-label="Close the photos" data-tl="lb_close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 4 L14 14 M14 4 L4 14" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </dialog>
 
-<script src="site.js?v=4"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

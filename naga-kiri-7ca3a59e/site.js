@@ -20,11 +20,12 @@
       title: 'Naga Kiri · Sixteen pool villas in Lamai, Koh Samui',
       desc: 'Naga Kiri, sixteen pool villas in Lamai, Koh Samui: 3 bedrooms, 275 m² built, from 7.5 M THB. Villa 15 in 3D, price and ownership, and the sales team on WhatsApp.',
       lang_nav: 'Language',
-      hero_alt: 'Villa 15 at Naga Kiri from the street at blue hour',
+      hero_alt: 'Villa 15 at Naga Kiri, arriving over the palm trees of Lamai at blue hour',
       hero_cap: 'Villa 15 · street side', hero_cap_top: 'Villa 15 · from above',
-      vid_pause: 'Pause the video', vid_play: 'Play the video',
+      vid_pause: 'Pause the video', vid_play: 'Play the video', vid_replay: 'Replay the flight',
       dn_label: 'Blue hour or day', dn_blue: 'Blue hour', dn_day: 'Day',
-      h1: 'Sixteen pool villas in Lamai',
+      h1: 'Sixteen pool villas in Lamai', h1_em: 'Lamai',
+      hero_name: 'Naga Kiri', hero_place: 'Lamai, Koh Samui',
       st_bed: 'Bedrooms', st_built: 'Built', st_from: 'THB from', v_from: '7.5' + NB + 'M',
       film: 'Film · 15 s', explore: 'Explore',
       e01: '01 · Pick your villa', h01: 'Sixteen villas to choose from',
@@ -75,11 +76,12 @@
       title: 'Naga Kiri · Seize villas avec piscine à Lamai, Koh Samui',
       desc: 'Naga Kiri, seize villas avec piscine à Lamai, Koh Samui' + NB + ': 3 chambres, 275 m² construits, à partir de 7,5 M THB. La villa 15 en 3D, les prix, la propriété, et l\'équipe commerciale sur WhatsApp.',
       lang_nav: 'Langue',
-      hero_alt: 'La villa 15 de Naga Kiri vue de la rue, à l\'heure bleue',
+      hero_alt: 'La villa 15 de Naga Kiri, en arrivant au-dessus des cocotiers de Lamai, à l\'heure bleue',
       hero_cap: 'Villa 15 · côté rue', hero_cap_top: 'Villa 15 · vue du ciel',
-      vid_pause: 'Mettre la vidéo en pause', vid_play: 'Lire la vidéo',
+      vid_pause: 'Mettre la vidéo en pause', vid_play: 'Lire la vidéo', vid_replay: 'Revoir le vol',
       dn_label: 'Heure bleue ou jour', dn_blue: 'Heure bleue', dn_day: 'Jour',
-      h1: 'Seize villas avec piscine à Lamai',
+      h1: 'Seize villas avec piscine à Lamai', h1_em: 'Lamai',
+      hero_name: 'Naga Kiri', hero_place: 'Lamai, Koh Samui',
       st_bed: 'Chambres', st_built: 'Construits', st_from: 'THB, à partir de', v_from: '7,5' + NB + 'M',
       film: 'Film · 15 s', explore: 'Explorer',
       e01: '01 · Choisissez votre villa', h01: 'Seize villas au choix',
@@ -168,6 +170,7 @@
     D.title = T('title');
     var md = qs('meta[name="description"]'); if (md) md.setAttribute('content', T('desc'));
     qsa('[data-t]').forEach(function (el) { el.textContent = T(el.getAttribute('data-t')); });
+    qsa('[data-em]').forEach(fillTitle);
     qsa('[data-th]').forEach(function (el) { el.innerHTML = T(el.getAttribute('data-th')); });
     qsa('[data-ta]').forEach(function (el) { el.alt = T(el.getAttribute('data-ta')); });
     qsa('[data-tl]').forEach(function (el) { el.setAttribute('aria-label', T(el.getAttribute('data-tl'))); });
@@ -246,9 +249,19 @@
   /* ---------- titles: a curtain that lifts once, line by line ---------- */
   var RISE = R.classList.contains('rise') ? qsa('[data-rise]') : [];
   var fontsOk = false, riseQueue = [];
+  // a title may carry one word in italic: data-em names the dictionary key of that word (the last occurrence is set)
+  function emWord(el) { var k = el.getAttribute('data-em'); return k ? T(k) : ''; }
+  function fillTitle(el) {
+    var t = T(el.getAttribute('data-t')), w = emWord(el), i = w ? t.lastIndexOf(w) : -1;
+    if (i < 0) { el.textContent = t; return; }
+    el.innerHTML = esc(t.slice(0, i)) + '<em>' + esc(w) + '</em>' + esc(t.slice(i + w.length));
+  }
   function splitRise(el) {
     var words = el.textContent.trim().split(/[ \t\r\n]+/);   // no-break spaces stay inside a word (French « ? »)
-    el.innerHTML = words.map(function (w) { return '<span class="rw"><span>' + esc(w) + '</span></span>'; }).join(' ');
+    var w = emWord(el), at = w ? words.lastIndexOf(w) : -1;
+    el.innerHTML = words.map(function (x, i) {
+      return i === at ? '<span class="rw rw-em"><span><em>' + esc(x) + '</em></span></span>' : '<span class="rw"><span>' + esc(x) + '</span></span>';
+    }).join(' ');
     el.classList.add('rs');
     el.classList.remove('up');
   }
@@ -257,19 +270,24 @@
     if (!fontsOk) { if (riseQueue.indexOf(el) < 0) riseQueue.push(el); return; }
     if (!qs('.rw', el)) splitRise(el);
     el.__rising = true;
-    var line = -1, last = null;
-    qsa('.rw', el).forEach(function (w) {
+    var step = parseInt(el.getAttribute('data-step'), 10) || 90;   // delay between two lines, ms
+    var line = -1, last = null, ws = qsa('.rw', el);
+    ws.forEach(function (w) {
       var top = w.offsetTop;
       if (last === null || Math.abs(top - last) > 4) { line++; last = top; }
-      w.firstChild.style.transitionDelay = (line * 90) + 'ms';
+      w.firstChild.style.transitionDelay = (line * step) + 'ms';
     });
+    var dur = ws.length ? parseFloat(getComputedStyle(ws[0].firstChild).transitionDuration) * 1000 || 740 : 740;
     el.getBoundingClientRect();
-    requestAnimationFrame(function () { el.classList.add('up'); });
+    requestAnimationFrame(function () {
+      el.classList.add('up');
+      var host = el.closest('.hero-body'); if (host) host.classList.add('on');   // the home cover: the rest of the block follows the title
+    });
     setTimeout(function () {   // done: back to plain text, exactly what applyLang writes
       el.__risen = true; el.__rising = false;
-      el.textContent = T(el.getAttribute('data-t'));
+      fillTitle(el);
       el.classList.remove('up');
-    }, 760 + line * 90 + 160);
+    }, dur + 20 + line * step + 160);
   }
   function riseRefresh() { RISE.forEach(function (el) { if (!el.__risen && !el.__rising) splitRise(el); }); }
   if (RISE.length) {
@@ -302,8 +320,8 @@
   // media/hero-*.mp4 is K1 then K1 played backwards, with a short hold at each end, so the loop point falls on a
   // held frame: no jump, nothing to swap. The still underneath is its exact first frame.
   var hero = qs('#top'), heroVid = qs('.hero-vid'), heroImg = qs('.hero-still'), heroCap = qs('.hero-cap'), heroBtn = qs('.vid-toggle');
-  var HERO = { v: { src: 'media/hero-v.mp4', poster: 'img/k1-v.webp', n: 46 }, h: { src: 'media/hero-h.mp4', poster: 'img/k1-h.webp', n: 50 }, h0: 12, h1: 18, fps: 24 };
-  var H = { on: false, user: false, seen: true, hold: false, cap: 'street' };
+  var HERO = { v: { src: 'media/hero-v.mp4', poster: 'img/drone-v-0.webp', end: 'img/drone-v-end.webp', once: true }, h: { src: 'media/hero-h.mp4', poster: 'img/k1-h.webp', once: false } };
+  var H = { on: false, user: false, seen: true, hold: false, cap: 'street', done: false };
   function heroKind() { return LAND.matches ? 'h' : 'v'; }
   function heroCaption(state) {
     if (state === H.cap) return;
@@ -315,7 +333,9 @@
   }
   function heroTick() {
     if (!H.on) return;
-    heroCaption('street');   // the loop stays on the street side: the view from above is the next section
+    // during the flight over the palms the picture speaks alone; the caption comes back as the drone lands
+    var c = HERO[heroVid.__k];
+    heroCaption(!c || !c.once || H.done || heroVid.currentTime > (heroVid.duration || 8) - 1.2 ? 'street' : 'none');
   }
   function heroLoop() {
     heroTick();
@@ -335,7 +355,7 @@
     if (heroVid.__k === k) return;
     heroVid.__k = k;
     H.on = false; heroVid.classList.remove('on');
-    heroVid.muted = true; heroVid.defaultMuted = true; heroVid.playsInline = true; heroVid.loop = true;
+    heroVid.muted = true; heroVid.defaultMuted = true; heroVid.playsInline = true; heroVid.loop = !c.once; H.done = false;
     heroVid.poster = c.poster;
     heroVid.preload = 'auto';
     heroVid.autoplay = !H.user && H.seen && !H.hold;   // the browser starts it as soon as it can play it through
@@ -343,14 +363,14 @@
     heroVid.load();
   }
   function heroPlay() {
-    if (!heroVid.__k || H.user || !H.seen || H.hold) return;
+    if (!heroVid.__k || H.user || !H.seen || H.hold || H.done) return;
     playSafe(heroVid);
   }
   function heroPause() { if (heroVid.__k) { heroVid.autoplay = false; heroVid.pause(); } }
   function heroToggleLabel() {
     if (!heroBtn) return;
-    heroBtn.classList.toggle('paused', H.user);
-    heroBtn.setAttribute('aria-label', T(H.user ? 'vid_play' : 'vid_pause'));
+    heroBtn.classList.toggle('paused', H.user || H.done);
+    heroBtn.setAttribute('aria-label', T(H.done ? 'vid_replay' : H.user ? 'vid_play' : 'vid_pause'));
   }
   heroVid.addEventListener('playing', function () {
     if (heroVid.requestVideoFrameCallback) heroVid.requestVideoFrameCallback(heroShow);
@@ -359,7 +379,24 @@
   heroVid.addEventListener('timeupdate', function () { if (!H.on && heroVid.currentTime > 0 && !heroVid.paused) heroShow(); heroTick(); });
   heroVid.addEventListener('seeked', heroTick);
   heroVid.addEventListener('error', function () { H.on = false; heroVid.classList.remove('on'); heroBtn.hidden = true; heroCaption('street'); });
+  // the flight plays once and lands on the gate; the button then offers to fly in again
+  heroVid.addEventListener('ended', function () {
+    var c = HERO[heroVid.__k];
+    if (!c || !c.once) return;
+    H.done = true;
+    if (c.end) heroImg.src = c.end;   // the still under the video is now the landing, same picture
+    heroCaption('street');
+    heroToggleLabel();
+  });
   heroBtn.addEventListener('click', function () {
+    if (H.done) {
+      H.done = false; H.user = false;
+      try { heroVid.currentTime = 0; } catch (e) {}
+      heroVid.autoplay = true;
+      playSafe(heroVid);
+      heroToggleLabel();
+      return;
+    }
     H.user = !H.user;
     if (H.user) heroPause(); else heroPlay();
     heroToggleLabel();
@@ -373,6 +410,7 @@
   D.addEventListener('visibilitychange', function () { if (D.hidden) heroPause(); else heroPlay(); });
   // the film starts once the first screen is drawn (its still is in), never before
   function heroStart() {
+    if ((reduce || lowData) && !LAND.matches) heroImg.src = HERO.v.end;   // no flight: show where it lands
     var go = function () { setTimeout(heroLoad, 60); };
     if (heroImg.complete) go(); else { heroImg.addEventListener('load', go, { once: true }); heroImg.addEventListener('error', go, { once: true }); }
   }
