@@ -1,13 +1,19 @@
-/* Naga Kiri · programme site. Language, villa picker, WhatsApp links, film, scroll reveal. No trackers. */
+/* Naga Kiri · programme site. Language, villa picker, WhatsApp links, the films (home flight, roof lifted by the
+   scroll), the rooms full screen, the 3D tour over the page, titles that rise. No trackers. */
 (function () {
   'use strict';
+  window.__nk = true;   // site.js is running: the <head> fail-safe keeps the motion classes
 
   var D = document, R = D.documentElement;
   var NB = '\u00A0';            // no-break space
   var NN = '\u202F';            // narrow no-break space (French ? ! ;)
   var STORE = 'nk-lang';
   var SVGNS = 'http://www.w3.org/2000/svg';
+  var TOUR = '/visite-naga-kiri-7ca3a59e/';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LAND = window.matchMedia ? matchMedia('(min-aspect-ratio: 1/1)') : { matches: false };
+  var conn = navigator.connection || {};
+  var lowData = !!(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
 
   var STR = {
     en: {
@@ -15,7 +21,9 @@
       desc: 'Naga Kiri, sixteen pool villas in Lamai, Koh Samui: 3 bedrooms, 275 m² built, from 7.5 M THB. Villa 15 in 3D, price and ownership, and the sales team on WhatsApp.',
       lang_nav: 'Language',
       hero_alt: 'Villa 15 at Naga Kiri from the street at blue hour',
-      hero_cap: 'Villa 15 · street side',
+      hero_cap: 'Villa 15 · street side', hero_cap_top: 'Villa 15 · from above',
+      vid_pause: 'Pause the video', vid_play: 'Play the video',
+      dn_label: 'Blue hour or day', dn_blue: 'Blue hour', dn_day: 'Day',
       h1: 'Sixteen pool villas in Lamai',
       st_bed: 'Bedrooms', st_built: 'Built', st_from: 'THB from', v_from: '7.5' + NB + 'M',
       film: 'Film · 15 s', explore: 'Explore',
@@ -31,15 +39,18 @@
       plot_aria: 'Villa {n}, {s}, plot {m}, {p}',
       e02: '02 · Villa 15 in 3D', h02: 'Step inside',
       lede02: 'Fly over the roof, lift it, pick a room and look around inside.',
+      roof_1: '3 bedrooms', roof_2: '275' + NB + 'm² built', roof_3: 'Private pool, rooftop sala',
       tour_alt: 'Villa 15 seen from above with the roof lifted, the rooms and the pool lit at night',
-      tour_cta: 'Open the 3D tour',
+      tour_cta: 'Open the 3D tour', tour_direct: 'Open the tour on its own page',
+      t3d_label: '3D tour of villa 15', t3d_close: 'Close the 3D tour', t3d_loading: 'Loading the 3D tour',
       e03: '03 · The villa',
-      living_alt: 'Living room of villa 15',
+      living_alt: 'Living room of villa 15', living_cap: 'Living room',
       sp_bed: 'Bedrooms', sp_built: 'Built area', sp_plots: 'Plots', sp_out: 'Outside', sp_beach: 'Lamai beach',
       v_plots: '400 to 500' + NB + 'm²', v_out: 'Private pool, rooftop sala', v_beach: '3 minutes',
       gal_label: 'Photos of villa 15',
       pool_alt: 'Pool terrace of villa 15', pool_cap: 'Pool terrace',
       suite_alt: 'Master suite of villa 15', suite_cap: 'Master suite',
+      photo_open: 'View the whole photo', lb_close: 'Close the photos', lb_prev: 'Previous photo', lb_next: 'Next photo',
       e04: '04 · Price and ownership',
       p_lease_v: '7.5' + NB + 'M', p_lease: 'THB · leasehold, from',
       p_free_v: '11.5' + NB + 'M', p_free: 'THB · freehold, from',
@@ -65,7 +76,9 @@
       desc: 'Naga Kiri, seize villas avec piscine à Lamai, Koh Samui' + NB + ': 3 chambres, 275 m² construits, à partir de 7,5 M THB. La villa 15 en 3D, les prix, la propriété, et l\'équipe commerciale sur WhatsApp.',
       lang_nav: 'Langue',
       hero_alt: 'La villa 15 de Naga Kiri vue de la rue, à l\'heure bleue',
-      hero_cap: 'Villa 15 · côté rue',
+      hero_cap: 'Villa 15 · côté rue', hero_cap_top: 'Villa 15 · vue du ciel',
+      vid_pause: 'Mettre la vidéo en pause', vid_play: 'Lire la vidéo',
+      dn_label: 'Heure bleue ou jour', dn_blue: 'Heure bleue', dn_day: 'Jour',
       h1: 'Seize villas avec piscine à Lamai',
       st_bed: 'Chambres', st_built: 'Construits', st_from: 'THB, à partir de', v_from: '7,5' + NB + 'M',
       film: 'Film · 15 s', explore: 'Explorer',
@@ -81,15 +94,18 @@
       plot_aria: 'Villa {n}, {s}, parcelle de {m}, {p}',
       e02: '02 · La villa 15 en 3D', h02: 'Poussez la porte',
       lede02: 'Survolez le toit, levez-le, choisissez une pièce et regardez tout autour.',
+      roof_1: '3 chambres', roof_2: '275' + NB + 'm² construits', roof_3: 'Piscine privée, sala sur le toit',
       tour_alt: 'La villa 15 vue du dessus, toit levé, avec les pièces et la piscine éclairées de nuit',
-      tour_cta: 'Ouvrir la visite 3D',
+      tour_cta: 'Ouvrir la visite 3D', tour_direct: 'Ouvrir la visite dans sa propre page',
+      t3d_label: 'Visite 3D de la villa 15', t3d_close: 'Fermer la visite 3D', t3d_loading: 'Chargement de la visite 3D',
       e03: '03 · La villa',
-      living_alt: 'Le séjour de la villa 15',
+      living_alt: 'Le séjour de la villa 15', living_cap: 'Séjour',
       sp_bed: 'Chambres', sp_built: 'Surface construite', sp_plots: 'Parcelles', sp_out: 'Extérieur', sp_beach: 'Plage de Lamai',
       v_plots: '400 à 500' + NB + 'm²', v_out: 'Piscine privée, sala sur le toit', v_beach: '3 minutes',
       gal_label: 'Photos de la villa 15',
       pool_alt: 'La terrasse de la piscine de la villa 15', pool_cap: 'Terrasse de la piscine',
       suite_alt: 'La suite parentale de la villa 15', suite_cap: 'Suite parentale',
+      photo_open: 'Voir la photo entière', lb_close: 'Fermer les photos', lb_prev: 'Photo précédente', lb_next: 'Photo suivante',
       e04: '04 · Prix et propriété',
       p_lease_v: '7,5' + NB + 'M', p_lease: 'THB · bail, à partir de',
       p_free_v: '11,5' + NB + 'M', p_free: 'THB · pleine propriété, à partir de',
@@ -116,6 +132,7 @@
 
   function qs(s, r) { return (r || D).querySelector(s); }
   function qsa(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function T(key, vars) {
     var s = STR[S.lang][key];
     if (s == null) s = STR.en[key];
@@ -131,6 +148,9 @@
     return nf(0).format(n) + NB + 'THB';
   }
   function m2(n) { return (typeof n === 'number' && isFinite(n)) ? nf(0).format(n) + NB + 'm²' : '–'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function onMQ(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+  function playSafe(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); return p; } catch (e) { return null; } }
 
   /* ---------- language ---------- */
   function pickLang() {
@@ -153,9 +173,18 @@
     qsa('[data-tl]').forEach(function (el) { el.setAttribute('aria-label', T(el.getAttribute('data-tl'))); });
     qsa('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
     var logo = qs('.dev-logo img'); if (logo) logo.alt = T('logo_alt');
+    qsa('.room-open').forEach(function (b) {
+      var name = qs('.room-name', b.closest('.room'));
+      b.setAttribute('aria-label', T('photo_open') + ' · ' + (name ? T(name.getAttribute('data-t')) : ''));
+    });
+    var fr = qs('#t3d iframe'); if (fr) fr.title = T('t3d_label');
     labelPlots();
     renderInfo();
     updateWA();
+    heroToggleLabel();
+    qsa('.room').forEach(function (r) { var i = qs('.daynight input', r); if (i) setDay(r, +i.value); });
+    riseRefresh();
+    tourLang();
   }
 
   qsa('.lang button').forEach(function (b) {
@@ -190,7 +219,7 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     qsa('[data-sec]').forEach(function (el) { secIO.observe(el); });
 
-    /* phone: sticky WhatsApp bar after the hero, hidden again at the contact block */
+    /* phone: sticky WhatsApp bar after the home film, hidden again at the contact block */
     var bar = qs('#waBar'), heroOn = true, endOn = false;
     var barIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -214,19 +243,395 @@
     qsa('.reveal').forEach(function (el) { rvIO.observe(el); });
   }
 
-  /* ---------- photos not delivered yet: hide the frame instead of a broken image ---------- */
-  function dropFigure(img) {
-    var fig = img.closest('figure');
-    if (!fig) return;
-    fig.hidden = true;
-    var gal = fig.closest('.gallery');
-    if (gal && !qsa('figure:not([hidden])', gal).length) gal.hidden = true;
+  /* ---------- titles: a curtain that lifts once, line by line ---------- */
+  var RISE = R.classList.contains('rise') ? qsa('[data-rise]') : [];
+  var fontsOk = false, riseQueue = [];
+  function splitRise(el) {
+    var words = el.textContent.trim().split(/[ \t\r\n]+/);   // no-break spaces stay inside a word (French « ? »)
+    el.innerHTML = words.map(function (w) { return '<span class="rw"><span>' + esc(w) + '</span></span>'; }).join(' ');
+    el.classList.add('rs');
+    el.classList.remove('up');
   }
+  function doRise(el) {
+    if (el.__risen || el.__rising) return;
+    if (!fontsOk) { if (riseQueue.indexOf(el) < 0) riseQueue.push(el); return; }
+    if (!qs('.rw', el)) splitRise(el);
+    el.__rising = true;
+    var line = -1, last = null;
+    qsa('.rw', el).forEach(function (w) {
+      var top = w.offsetTop;
+      if (last === null || Math.abs(top - last) > 4) { line++; last = top; }
+      w.firstChild.style.transitionDelay = (line * 90) + 'ms';
+    });
+    el.getBoundingClientRect();
+    requestAnimationFrame(function () { el.classList.add('up'); });
+    setTimeout(function () {   // done: back to plain text, exactly what applyLang writes
+      el.__risen = true; el.__rising = false;
+      el.textContent = T(el.getAttribute('data-t'));
+      el.classList.remove('up');
+    }, 760 + line * 90 + 160);
+  }
+  function riseRefresh() { RISE.forEach(function (el) { if (!el.__risen && !el.__rising) splitRise(el); }); }
+  if (RISE.length) {
+    var fontsGo = function () { if (fontsOk) return; fontsOk = true; riseQueue.splice(0).forEach(doRise); };
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(fontsGo, fontsGo);
+    setTimeout(fontsGo, 900);
+    var riseIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { riseIO.unobserve(en.target); doRise(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
+    RISE.forEach(function (el) {
+      if (el.classList.contains('room-name')) return;   // the rooms lift their name when the room fills the screen
+      riseIO.observe(el);
+    });
+  }
+
+  /* ---------- photos not delivered yet: hide the frame instead of a broken image ---------- */
   D.addEventListener('error', function (e) {
-    if (e.target && e.target.tagName === 'IMG') dropFigure(e.target);
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var room = img.closest('.room');
+    if (room && img.classList.contains('room-img')) room.hidden = true;
   }, true);
-  qsa('figure img').forEach(function (img) {
-    if (img.complete && img.currentSrc && !img.naturalWidth) dropFigure(img);
+  qsa('.room-img').forEach(function (img) {
+    if (img.complete && img.currentSrc && !img.naturalWidth) img.closest('.room').hidden = true;
+  });
+
+  /* ---------- home: the first seconds of the flight, street side, out and back ---------- */
+  // media/hero-*.mp4 is K1 then K1 played backwards, with a short hold at each end, so the loop point falls on a
+  // held frame: no jump, nothing to swap. The still underneath is its exact first frame.
+  var hero = qs('#top'), heroVid = qs('.hero-vid'), heroImg = qs('.hero-still'), heroCap = qs('.hero-cap'), heroBtn = qs('.vid-toggle');
+  var HERO = { v: { src: 'media/hero-v.mp4', poster: 'img/k1-v.webp', n: 46 }, h: { src: 'media/hero-h.mp4', poster: 'img/k1-h.webp', n: 50 }, h0: 12, h1: 18, fps: 24 };
+  var H = { on: false, user: false, seen: true, hold: false, cap: 'street' };
+  function heroKind() { return LAND.matches ? 'h' : 'v'; }
+  function heroCaption(state) {
+    if (state === H.cap) return;
+    H.cap = state;
+    if (state === 'none') { heroCap.classList.add('off'); return; }
+    heroCap.setAttribute('data-t', state === 'top' ? 'hero_cap_top' : 'hero_cap');
+    heroCap.textContent = T(heroCap.getAttribute('data-t'));
+    heroCap.classList.remove('off');
+  }
+  function heroTick() {
+    if (!H.on) return;
+    heroCaption('street');   // the loop stays on the street side: the view from above is the next section
+  }
+  function heroLoop() {
+    heroTick();
+    if (heroVid.requestVideoFrameCallback) heroVid.requestVideoFrameCallback(heroLoop);
+  }
+  function heroShow() {
+    if (H.on) return;
+    H.on = true;
+    heroVid.classList.add('on');
+    heroBtn.hidden = false;
+    heroToggleLabel();
+    if (heroVid.requestVideoFrameCallback) heroVid.requestVideoFrameCallback(heroLoop);
+  }
+  function heroLoad() {
+    if (reduce || lowData) return;
+    var k = heroKind(), c = HERO[k];
+    if (heroVid.__k === k) return;
+    heroVid.__k = k;
+    H.on = false; heroVid.classList.remove('on');
+    heroVid.muted = true; heroVid.defaultMuted = true; heroVid.playsInline = true; heroVid.loop = true;
+    heroVid.poster = c.poster;
+    heroVid.preload = 'auto';
+    heroVid.autoplay = !H.user && H.seen && !H.hold;   // the browser starts it as soon as it can play it through
+    heroVid.src = c.src;
+    heroVid.load();
+  }
+  function heroPlay() {
+    if (!heroVid.__k || H.user || !H.seen || H.hold) return;
+    playSafe(heroVid);
+  }
+  function heroPause() { if (heroVid.__k) { heroVid.autoplay = false; heroVid.pause(); } }
+  function heroToggleLabel() {
+    if (!heroBtn) return;
+    heroBtn.classList.toggle('paused', H.user);
+    heroBtn.setAttribute('aria-label', T(H.user ? 'vid_play' : 'vid_pause'));
+  }
+  heroVid.addEventListener('playing', function () {
+    if (heroVid.requestVideoFrameCallback) heroVid.requestVideoFrameCallback(heroShow);
+    else heroShow();
+  });
+  heroVid.addEventListener('timeupdate', function () { if (!H.on && heroVid.currentTime > 0 && !heroVid.paused) heroShow(); heroTick(); });
+  heroVid.addEventListener('seeked', heroTick);
+  heroVid.addEventListener('error', function () { H.on = false; heroVid.classList.remove('on'); heroBtn.hidden = true; heroCaption('street'); });
+  heroBtn.addEventListener('click', function () {
+    H.user = !H.user;
+    if (H.user) heroPause(); else heroPlay();
+    heroToggleLabel();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      H.seen = entries[entries.length - 1].isIntersecting;
+      if (H.seen) heroPlay(); else heroPause();
+    }).observe(hero);
+  }
+  D.addEventListener('visibilitychange', function () { if (D.hidden) heroPause(); else heroPlay(); });
+  // the film starts once the first screen is drawn (its still is in), never before
+  function heroStart() {
+    var go = function () { setTimeout(heroLoad, 60); };
+    if (heroImg.complete) go(); else { heroImg.addEventListener('load', go, { once: true }); heroImg.addEventListener('error', go, { once: true }); }
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', heroStart); else heroStart();
+  onMQ(LAND, function () { if (heroVid.__k) heroLoad(); roofKindChange(); });
+
+  /* ---------- pictures below: nothing heavy before the first screen is in ---------- */
+  function nearAll() {
+    var els = qsa('[data-defer]');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('near'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('near'); io.unobserve(en.target); } });
+    }, { rootMargin: '120% 0px 120% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (D.readyState === 'complete') nearAll(); else addEventListener('load', nearAll, { once: true });
+
+  /* ---------- day / blue hour on the rooms: a wipe between two pictures aligned to the pixel ----------
+     data/site.json "day_images" lists them per room; a room without one keeps the control hidden. The day picture
+     loads only when its room comes near the screen. */
+  var DAY = {};
+  function setDay(room, x) {
+    var media = qs('.room-media', room), img = qs('.day', room), line = qs('.day-line', room), input = qs('.daynight input', room);
+    media.style.setProperty('--x', x + '%');
+    line.hidden = img.hidden || x <= 0 || x >= 100;
+    input.setAttribute('aria-valuetext', x <= 0 ? T('dn_blue') : x >= 100 ? T('dn_day') : T('dn_day') + ' ' + x + ' %, ' + T('dn_blue') + ' ' + (100 - x) + ' %');
+  }
+  function dayLoad(room) {
+    var key = room.getAttribute('data-room'), url = DAY[key], img = qs('.day', room), ctl = qs('.daynight', room);
+    if (!url || room.__day) return;
+    room.__day = true;
+    var pre = new Image();
+    pre.decoding = 'async';
+    pre.onload = function () { img.src = url; img.hidden = false; ctl.hidden = false; setDay(room, +qs('input', ctl).value); };
+    pre.onerror = function () { ctl.hidden = true; img.hidden = true; };
+    pre.src = url;
+  }
+  qsa('.room').forEach(function (room) {
+    var input = qs('.daynight input', room);
+    input.addEventListener('input', function () { setDay(room, +input.value); });
+  });
+  function setupDay(d) {
+    if (!d || typeof d !== 'object') return;
+    Object.keys(d).forEach(function (k) { if (typeof d[k] === 'string' && d[k].trim()) DAY[k] = d[k].trim(); });
+    var near = qsa('.room').filter(function (r) { return DAY[r.getAttribute('data-room')]; });
+    if (!near.length) return;
+    if (!('IntersectionObserver' in window)) { near.forEach(dayLoad); return; }
+    var dayIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { dayIO.unobserve(en.target); dayLoad(en.target); } });
+    }, { rootMargin: '100% 0px 100% 0px' });
+    near.forEach(function (r) { dayIO.observe(r); });
+  }
+
+  /* ---------- 02 · the roof lifts as the visitor scrolls ---------- */
+  // The roof is cut out of the evening photo in three pieces (img/roof-*-p*.webp). With the finger they rise toward the
+  // camera one after the other, drift apart and fade, their shadow on the house below, while the photo of the roof
+  // gives way to the photo of the rooms. Only transform and opacity change: the phone composes it, nothing is redrawn.
+  var roof = qs('#tour'), roofStage = qs('.roof-stage', roof), roofLines = qsa('.roof-lines li'), roofCta = qs('.roof-cta');
+  var roofArts = qsa('.roof-art', roof).map(function (art) {
+    var shs = qsa('.ra-ps', art);
+    return { art: art, full: qs('.ra-full', art),
+      ps: qsa('.ra-p', art).map(function (el, i) {
+        var n = function (a) { return parseFloat(el.getAttribute(a)) || 0; };
+        return { el: el, sh: shs[i], dx: n('data-dx'), dy: n('data-dy'), r: n('data-r'), o: n('data-o') };
+      }) };
+  });
+  var RF = { on: R.classList.contains('scrub'), p: -1 };
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function liftOff(t) { return t * t * (2.2 - 1.2 * t); }   // slow to leave the walls, then away
+  function roofProgress() {
+    var r = roof.getBoundingClientRect(), span = r.height - innerHeight;
+    return span > 0 ? clamp(-r.top / span) : 0;
+  }
+  function roofPaint(A, p) {
+    // the whole view comes down a little toward the house, all layers together, so nothing slips against the rest
+    A.art.style.transform = 'translate(-50%,-50%) scale(' + (1 + 0.06 * ease(clamp((p - 0.04) / 0.7))).toFixed(4) + ')';
+    // the photo of the roof gives way to the photo of the rooms while the pieces still sit in place over it
+    A.full.style.opacity = (1 - clamp((p - 0.03) / 0.07)).toFixed(3);
+    A.ps.forEach(function (P) {
+      var t = clamp((p - 0.09 - P.o * 0.08) / 0.34), m = liftOff(t);
+      P.el.style.transform = 'translate3d(' + (P.dx * m).toFixed(2) + '%,' + (P.dy * m).toFixed(2) + '%,0) rotate(' + (P.r * m).toFixed(2) + 'deg) scale(' + (1 + 0.22 * m).toFixed(4) + ')';
+      P.el.style.opacity = (1 - clamp((t - 0.7) / 0.3)).toFixed(3);
+      // its shadow stays on the house, drifts away from the light and thins out as the piece goes up
+      var s = clamp(t / 0.12) * (1 - clamp((t - 0.15) / 0.6));
+      P.sh.style.opacity = (0.8 * s).toFixed(3);
+      P.sh.style.transform = 'translate3d(' + (3 * clamp(t / 0.5)).toFixed(2) + '%,' + (5 * clamp(t / 0.5)).toFixed(2) + '%,0)';
+    });
+  }
+  function roofUpdate() {
+    var p = roofProgress();
+    if (p === RF.p) return;
+    RF.p = p;
+    roofPaint(roofArts[LAND.matches ? 1 : 0], p);
+    roofLines.forEach(function (li) { li.classList.toggle('on', p >= parseFloat(li.getAttribute('data-at'))); });
+    var end = p >= parseFloat(roofCta.getAttribute('data-at'));
+    roofCta.classList.toggle('on', end);
+    roofStage.classList.toggle('cta-on', end);
+  }
+  function roofKindChange() { RF.p = -1; if (RF.on) roofUpdate(); }
+  if (RF.on) {
+    var roofTick = false;
+    var onRoofScroll = function () {
+      if (roofTick) return; roofTick = true;
+      requestAnimationFrame(function () { roofTick = false; roofUpdate(); });
+    };
+    addEventListener('scroll', onRoofScroll, { passive: true });
+    addEventListener('resize', function () { RF.p = -1; onRoofScroll(); });
+    roofUpdate();
+  }
+
+  /* ---------- 03 · the rooms: full screen, held while the next one slides over, a slow push-in ---------- */
+  var rooms = qs('.rooms'), roomEls = qsa('.room');
+  if (!reduce) {
+    var zoomTick = false;
+    var zoom = function () {
+      zoomTick = false;
+      var c = rooms.getBoundingClientRect(), vh = innerHeight;
+      if (c.bottom < 0 || c.top > vh) return;
+      roomEls.forEach(function (room, i) {
+        var h = room.offsetHeight || vh, top = c.top + i * h, p = clamp((h - top) / (2 * h));
+        room.style.setProperty('--z', (1 + 0.07 * p).toFixed(4));
+      });
+    };
+    addEventListener('scroll', function () { if (!zoomTick) { zoomTick = true; requestAnimationFrame(zoom); } }, { passive: true });
+    zoom();
+  }
+  if ('IntersectionObserver' in window && RISE.length) {
+    var roomIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { roomIO.unobserve(en.target); var n = qs('.room-name', en.target); if (n) doRise(n); }
+      });
+    }, { threshold: 0.55 });
+    roomEls.forEach(function (r) { roomIO.observe(r); });
+  }
+
+  /* ---------- a photo full screen (swipe between the three) ---------- */
+  var lb = qs('#lb'), lbTrack = qs('.lb-track', lb), lbCap = qs('.lb-cap', lb), lbBack = null, lbY = 0, lbIdx = 0;
+  function lbItems() { return roomEls.filter(function (r) { return !r.hidden; }); }
+  function lbCaption() {
+    var items = lbItems(), r = items[lbIdx];
+    if (!r) return;
+    lbCap.textContent = T(qs('.room-name', r).getAttribute('data-t')) + ' · ' + (lbIdx + 1) + ' / ' + items.length;
+    qs('.lb-prev', lb).disabled = lbIdx === 0;
+    qs('.lb-next', lb).disabled = lbIdx === items.length - 1;
+  }
+  function lbGo(i, smooth) {
+    var n = lbItems().length;
+    lbIdx = Math.max(0, Math.min(n - 1, i));
+    lbTrack.scrollTo({ left: lbIdx * lbTrack.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    lbCaption();
+  }
+  function lbOpen(i) {
+    if (typeof lb.showModal !== 'function') return;
+    lbBack = D.activeElement; lbY = scrollY;
+    lbTrack.innerHTML = lbItems().map(function (r) {
+      var img = qs('.room-img', r);
+      return '<figure><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.alt) + '" decoding="async"></figure>';
+    }).join('');
+    lb.showModal();
+    R.classList.add('lock');
+    lbGo(i, false);
+    qs('.lb-close', lb).focus();
+  }
+  lbTrack.addEventListener('scroll', function () {
+    var i = Math.round(lbTrack.scrollLeft / Math.max(1, lbTrack.clientWidth));
+    if (i !== lbIdx) { lbIdx = i; lbCaption(); }
+  }, { passive: true });
+  qs('.lb-prev', lb).addEventListener('click', function () { lbGo(lbIdx - 1, true); });
+  qs('.lb-next', lb).addEventListener('click', function () { lbGo(lbIdx + 1, true); });
+  qs('.lb-close', lb).addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); lbGo(lbIdx - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); lbGo(lbIdx + 1, true); }
+  });
+  lb.addEventListener('close', function () {
+    R.classList.remove('lock');
+    window.scrollTo({ top: lbY, behavior: 'instant' });
+    if (lbBack && lbBack.focus) lbBack.focus({ preventScroll: true });
+  });
+  addEventListener('resize', function () { if (lb.open) lbGo(lbIdx, false); });
+  qsa('.room-open').forEach(function (b) {
+    b.addEventListener('click', function () { lbOpen(lbItems().indexOf(b.closest('.room'))); });
+  });
+
+  /* ---------- the 3D tour, full screen over the page ---------- */
+  var t3d = qs('#t3d'), t3dStage = qs('.t3d-stage', t3d), t3dWait = qs('.t3d-wait', t3d), frame = null, t3dBack = null, t3dY = 0, t3dPop = false;
+  function tourWin() { try { return frame && frame.contentWindow; } catch (e) { return null; } }
+  function tourLang() {   // the tour speaks the page's language
+    var w = tourWin();
+    try {
+      if (!w || !w.__naga || w.document.readyState === 'loading' || w.__naga.lang === S.lang) return;
+      var b = w.matchMedia('(orientation:portrait) and (pointer:coarse)').matches && w.document.querySelector('.vlang button[data-ml="' + S.lang + '"]');
+      if (b) b.click(); else w.__naga.setLang(S.lang);
+    } catch (e) {}
+  }
+  function tourHook() {
+    var w = tourWin(), tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (!frame || tries > 300) return clearInterval(iv);
+      try {
+        if (w !== frame.contentWindow) w = frame.contentWindow;
+        if (!w.__naga || w.document.readyState === 'loading') return;
+        clearInterval(iv);
+        tourLang();
+        // Escape: what is open inside the tour closes first (a photo, a card, the sheet), then the tour itself
+        w.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          var N = w.__naga, sh = w.document.getElementById('vsheet');
+          if ((N && N.M && N.M.open) || (N && N.panel) || (sh && !sh.hidden && !sh.classList.contains('off'))) return;
+          e.preventDefault(); e.stopImmediatePropagation();
+          tourClose();
+        }, true);
+      } catch (e) { clearInterval(iv); }
+    }, 50);
+  }
+  function tourOpen() {
+    if (t3d.open) return;
+    t3dBack = D.activeElement; t3dY = scrollY;
+    var poster = qs('.t3d-poster', t3d);
+    poster.src = heroImg.currentSrc || heroImg.src;
+    t3dWait.hidden = false;
+    t3d.showModal();
+    R.classList.add('lock');
+    H.hold = true; heroPause();
+    frame = D.createElement('iframe');
+    frame.title = T('t3d_label');
+    frame.setAttribute('allow', 'fullscreen; autoplay');
+    frame.addEventListener('load', function () {
+      if (!frame) return;
+      frame.classList.add('on'); t3dWait.hidden = true;
+      tourHook();
+    });
+    frame.src = TOUR;
+    t3dStage.appendChild(frame);
+    tourHook();
+    try { if (!(history.state && history.state.nk3d)) history.pushState({ nk3d: 1 }, ''); } catch (e) {}
+    qs('.t3d-close', t3d).focus();
+  }
+  function tourClose() { if (t3d.open) t3d.close(); }
+  t3d.addEventListener('cancel', function (e) { e.preventDefault(); tourClose(); });
+  qs('.t3d-close', t3d).addEventListener('click', tourClose);
+  t3d.addEventListener('close', function () {
+    if (frame) { try { frame.src = 'about:blank'; } catch (e) {} frame.remove(); frame = null; }
+    R.classList.remove('lock');
+    window.scrollTo({ top: t3dY, behavior: 'instant' });
+    if (t3dBack && t3dBack.focus) t3dBack.focus({ preventScroll: true });
+    H.hold = false; heroPlay();
+    // the phone's back gesture closed it, or we take back the step we added
+    if (!t3dPop) { try { if (history.state && history.state.nk3d) history.back(); } catch (e) {} }
+    t3dPop = false;
+  });
+  addEventListener('popstate', function () { if (t3d.open) { t3dPop = true; tourClose(); } });
+  D.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-tour]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof t3d.showModal !== 'function') return;   // old browser: the link opens the tour page
+    e.preventDefault();
+    tourOpen();
   });
 
   /* ---------- data ---------- */
@@ -248,6 +653,7 @@
       img.src = site.developer_logo.trim();
       box.appendChild(img);
     }
+    setupDay(site.day_images);
   });
 
   /* ---------- film ---------- */
@@ -262,12 +668,14 @@
       back = D.activeElement;
       vid.src = url;
       dlg.showModal();
-      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+      H.hold = true; heroPause();
+      playSafe(vid);
     });
     qs('.film-close', dlg).addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () {
       vid.pause(); vid.removeAttribute('src'); vid.load();
+      H.hold = false; heroPlay();
       if (back && back.focus) back.focus();
     });
   }
@@ -294,7 +702,8 @@
       qs('.pi-price', box).textContent = thb(sel.price_thb);
       qs('.pi-ask', box).textContent = T('pi_ask', { n: sel.number });
     }
-    var ch = qs('#h-contact'); if (ch) ch.textContent = T('contact_h');
+    var ch = qs('#h-contact');
+    if (ch) { ch.textContent = T('contact_h'); if (!ch.__risen && !ch.__rising && RISE.indexOf(ch) >= 0) splitRise(ch); }
   }
 
   function select(p) {
