@@ -200,8 +200,10 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .mob .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
 .stage{position:absolute;inset:0;overflow:hidden;background:#0B1016;touch-action:none}
 .stage .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
-.stage video{opacity:0;transition:opacity .12s linear}
+.stage video{opacity:0}
 .stage video.on{opacity:1}
+.stage video.up{z-index:1}
+.stage .vshade,.stage .pins{z-index:2}
 .stage img{transition:opacity .6s ease}
 .vshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,17,.55) 0%,rgba(8,12,17,0) 16%,rgba(8,12,17,0) 48%,rgba(8,12,17,.72) 76%,rgba(8,12,17,.92) 100%);transition:opacity .5s}
 .mob.playing .vshade{opacity:.35}
@@ -361,9 +363,12 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
 .segs{display:none}
 .vnav{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(11,16,22,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(243,238,230,.14);overflow-x:auto;scrollbar-width:none;z-index:4;transition:opacity .6s ease}
 .vnav::-webkit-scrollbar{display:none}
-.vnav button{flex:none;padding:7px 11px;border-radius:999px;font-size:12.5px;line-height:1;color:rgba(243,238,230,.72);white-space:nowrap;transition:background .3s,color .3s}
-.vnav button.on{background:#F3EEE6;color:#0B1016}
-@media (max-width:380px){.vnav button{padding:7px 9px;font-size:12px}}
+.vnav button{flex:none;position:relative;isolation:isolate;display:flex;align-items:center;min-height:44px;margin-bottom:-17px;padding:0 11px 17px;border-radius:999px;font-size:12.5px;line-height:1;color:rgba(243,238,230,.72);white-space:nowrap;transition:color .3s}
+.vnav button::before{content:"";position:absolute;left:0;right:0;top:0;height:27px;border-radius:999px;background:transparent;z-index:-1;transition:background .3s}
+.vnav button.on{color:#0B1016}.vnav button.on::before{background:#F3EEE6}
+.vnav{overflow-y:hidden}
+@media (min-width:350px){.vnav{overflow:visible}}
+@media (max-width:380px){.vnav button{padding:0 9px 17px;font-size:12px}}
 .mob:not(.ready) .vnav,.mob.playing .vnav{opacity:0;pointer-events:none}
 /* the opening: the title writes itself over the flight */
 .vintro{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 120px);z-index:3;pointer-events:none;opacity:0;transition:opacity .6s ease}
@@ -372,7 +377,11 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
 .mob.intro .vintro{opacity:1}
 .mob.intro .vintro .rw>i{animation:rwUp .9s cubic-bezier(.2,.85,.25,1) both;animation-delay:var(--d,0s)}
 .mob.intro.ready .vintro{opacity:0}
-.mob.intro:not(.ready) .chap{opacity:0;pointer-events:none}
+.mob.intro:not(.ready) .chap .ix,.mob.intro:not(.ready) .chap .vt,.mob.intro:not(.ready) .chap .vb{visibility:hidden}
+.mob.intro:not(.ready) .chap .vact{animation:none!important}
+.vwait{position:absolute;left:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:min(160px,calc(100% - 48px));height:2px;border-radius:2px;background:rgba(243,238,230,.28);overflow:hidden;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.vwait::after{content:"";position:absolute;inset:0;background:#F3EEE6;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .25s linear}
+.mob.waiting .vwait{opacity:1}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -430,6 +439,7 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
   <div class="stage" id="stage">
     <img id="vs" class="media" src="a/v/H0.webp" alt="Naga Kiri Villa 15 at dusk" fetchpriority="high">
     <video id="vc" class="media" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="vc2" class="media" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="vshade"></div>
     <div class="pins" id="vpins"></div>
   </div>
@@ -437,6 +447,7 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
   <div class="vtop" id="vtopbar"><b>Naga Kiri</b><div class="vlang"><button type="button" data-ml="en">EN</button><button type="button" data-ml="fr">FR</button></div></div>
   <nav class="vnav" id="vnav" aria-label="Tour"></nav>
   <div class="vintro" id="vintro" aria-hidden="true"><small><i class="rw"><i style="--d:.2s">Naga</i></i> <i class="rw"><i style="--d:.3s">Kiri</i></i></small><b><i class="rw"><i style="--d:.45s">Villa</i></i> <i class="rw"><i style="--d:.6s">15</i></i></b></div>
+  <div class="vwait" id="vwait" aria-hidden="true"></div>
   <div class="chap" id="chap">
     <p class="ix" id="vix"></p>
     <h1 class="vt" id="vt"></h1>
@@ -456,14 +467,14 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
     <p class="vlegal" id="vlegal"></p>
   </div>
 </div>
-<div class="veil" id="veil"><img src="a/d/H0.webp" alt="" aria-hidden="true">
+<div class="veil" id="veil"><picture><source media="(orientation:portrait) and (pointer:coarse)" srcset="a/v/H0.webp"><img src="a/d/H0.webp" alt="" aria-hidden="true"></picture>
   <div><b>Naga Kiri</b><small><span id="vl">Loading the villa</span> <span id="pct">0</span>%</small>
     <div class="err"><button type="button" onclick="location.reload()" id="vr">Reload the page</button></div></div></div>
 <div class="ui note" id="note" data-t="note">Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.</div>
 <script>
 window.__PHONE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
 </script>
-<script src="app.js?v=12"></script>
-<script src="mob.js?v=12"></script>
+<script src="app.js?v=13"></script>
+<script src="mob.js?v=13"></script>
 </body>
 </html>

@@ -85,11 +85,10 @@
   const END = { K1: 'R0', K1r: 'H0', L: 'GR', Lr: 'R0', V: 'AR', Vr: 'GR', E: 'IN', Er: 'AR' };
   const PUSH = { hero: [960, 640], roof: [960, 520], gr: [960, 540], arr: [960, 600], in: [960, 560] };
   const BACK = { roof: 'hero', gr: 'roof', arr: 'gr', in: 'arr' };
-  // a move is a list of clips (each starts where the last one ends), or null for the soft dissolve
+  // a move is a list of clips (each starts where the last one ends), however far: three clips or more play twice as fast
   const CH = ['hero', 'roof', 'gr', 'arr', 'in'], FW = ['K1', 'L', 'V', 'E'], BW = ['K1r', 'Lr', 'Vr', 'Er'], AT = ['H0', 'R0', 'GR', 'AR', 'IN'];
   function route(a, b) {
     const i = CH.indexOf(a), j = CH.indexOf(b); if (i < 0 || j < 0 || i === j) return null;
-    if (Math.abs(i - j) > 2) return null;
     const out = [];
     if (j > i) for (let k = i; k < j; k++) out.push({ c: FW[k], at: AT[k] });
     else for (let k = i; k > j; k--) out.push({ c: BW[k - 1], at: AT[k] });
@@ -104,40 +103,58 @@
     $('vl').textContent = t_('vl'); $('rt').textContent = t_('rt'); $('rs').textContent = t_('rs');
   }
 
-  // ------------------------------------------------------------------ loading (the veil counts the bytes)
-  // What you are waiting for always comes first: while something is wanted now (urgent > 0) the clips loading for later
-  // stop reading, and at most two of them load at once, so a connection is always free for what you asked for.
+  // ------------------------------------------------------------------ loading (the veil counts the bytes of everything the tour plays)
+  // The veil stays until every clip and every shot of the tour is in memory: 100 % means all of it. Its number is the
+  // real share of those bytes (each file's expected size below is replaced by the real one as soon as the file answers).
+  // A phone held upright never loads any of this: it has its own film (mob.js).
+  const VEIL = { H0: 229144, R0: 208604, GR: 194966, AR: 180816, IN: 151186, K1: 2666446, L: 1507061, V: 2488034, E: 3865487, K1r: 2629980, Lr: 1462375, Vr: 2451757, Er: 3903104 };
   const IMG = {}, VID = {}, prog = new Map();
-  const showPct = () => { let a = 0, b = 0; for (const [, v] of prog) { a += v[0]; b += v[1]; } $('pct').textContent = b ? Math.min(99, Math.floor(a / b * 100)) : 0; };
+  let lastByte = Date.now(), pctShown = -1;
+  const showPct = () => {
+    let a = 0, b = 0;
+    for (const k in VEIL) { const v = prog.get(k), tot = (v && v[1]) || VEIL[k]; a += v ? Math.min(v[0], tot) : 0; b += tot; }
+    const p = Math.min(99, Math.floor(a / b * 100)); if (p !== pctShown) { pctShown = p; $('pct').textContent = p; }
+  };
+  // What you are waiting for always comes first: while something is wanted now (urgent > 0) the files loading for later
+  // stop reading, and at most two of them load at once, so a connection is always free for what you asked for.
   let urgent = 0, bgOn = 0;
   const nap = ms => new Promise(r => setTimeout(r, ms));
   function needNow(pr) { urgent++; const done = () => { urgent--; }; pr.then(done, done); return pr; }
-  async function grab(url, type, need, ref) {
+  async function grab(key, url, type, ref) {
     let slot = false;
     while (ref && ref.bg && bgOn >= 2) await nap(150);
     if (ref && ref.bg) { bgOn++; slot = true; }
     try {
-      const r = await fetch(url, { priority: need || !ref || !ref.bg ? 'high' : 'low' }); if (!r.ok || !r.body) throw new Error(url);
-      const tot = +r.headers.get('content-length') || 2e6, rd = r.body.getReader(), parts = [];
-      if (need) prog.set(url, [0, tot]);
+      const r = await fetch(url, { priority: !ref || !ref.bg ? 'high' : 'low' }); if (!r.ok || !r.body) throw new Error(url);
+      const tot = +r.headers.get('content-length') || VEIL[key] || 2e6, rd = r.body.getReader(), parts = [];
+      prog.set(key, [0, tot]);
       for (;;) {
         while (ref && ref.bg && urgent > 0) await nap(120);
-        const { done, value } = await rd.read(); if (done) break; parts.push(value); if (need) { prog.get(url)[0] += value.length; showPct(); }
+        const { done, value } = await rd.read(); if (done) break; parts.push(value); prog.get(key)[0] += value.length; lastByte = Date.now(); showPct();
       }
+      prog.get(key)[1] = prog.get(key)[0]; showPct();
       return URL.createObjectURL(new Blob(parts, { type }));
     } finally { if (slot) bgOn--; }
   }
   function still(k) {
     if (IMG[k]) return IMG[k].p;
     const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; im.src = DIR + k + '.webp';
-    IMG[k] = { im, p: needNow(im.decode().then(() => im, () => im)) };
+    IMG[k] = { im, p: needNow(im.decode().then(() => im, () => im).then(im => { lastByte = Date.now(); if (VEIL[k]) { prog.set(k, [VEIL[k], VEIL[k]]); showPct(); } dirty = true; return im; })) };
     return IMG[k].p;
   }
+  // a clip is ready once its bytes are in memory and the browser has read it (its first frame, or at least its header:
+  // an iPhone decodes a frame only once the clip plays; until a frame shows, the shot it starts from stays drawn)
   function clip(k, need, now_) {
     if (VID[k]) { if (now_ || need) VID[k].bg = false; return VID[k].p; }
     const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     VID[k] = { v, ok: false, p: null, bg: !(now_ || need) };
-    VID[k].p = grab(DIR + k + '.mp4', 'video/mp4', need, VID[k]).then(u => new Promise(res => { v.src = u; v.addEventListener('loadeddata', () => { VID[k].ok = true; res(v); }, { once: true }); v.load(); }));
+    VID[k].p = grab(k, DIR + k + '.mp4', 'video/mp4', VID[k]).then(u => new Promise(res => {
+      let t = 0; const ok = () => { if (VID[k].ok) return; VID[k].ok = true; clearTimeout(t); res(v); };
+      v.addEventListener('loadeddata', ok, { once: true });
+      v.addEventListener('loadedmetadata', () => { t = setTimeout(ok, 1500); }, { once: true });
+      setTimeout(ok, 6000);
+      v.src = u; v.load();
+    }));
     return VID[k].p;
   }
   // the panoramas: one 240° cylinder per room, cut from the 3D model then dressed with light and materials
@@ -166,7 +183,7 @@
   function dentroPoly(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
 
   // ------------------------------------------------------------------ state
-  let stop = 'hero', moving = null, dirty = true, stopT = now(), shown = 'H0';
+  let stop = 'hero', moving = null, dirty = true, stopT = now(), shown = 'H0';   // (dirty is also set by still() when a picture is ready)
   const sel = { gr: FIRST.gr };
   let lastTap = null, lastPT = 'mouse';
   document.addEventListener('pointerdown', e => { lastPT = e.pointerType; }, true);
@@ -193,7 +210,7 @@
     }
     if (film) {
       await Promise.all(stills.map(still));
-      moving = { kind: 'steps', list: steps.slice(), from, to, z0: cam.z };
+      moving = { kind: 'steps', list: steps.slice(), from, to, z0: cam.z, rate: clips.length > 2 ? 2 : 1 };
       nextStep();
     } else {
       await still(STILL[to]);
@@ -208,11 +225,12 @@
     if (s.f) { moving.kind = 'fade'; moving.a = shown; moving.b = s.f; moving.blur = false; moving.d = s.d; return; }
     const v = VID[s.c].v; moving.kind = 'clip'; moving.v = v; moving.k = s.c; moving.at = s.at;
     try { v.currentTime = 0; } catch (e) {}
+    v.playbackRate = moving.rate || 1;
     const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
     v.onended = () => { if (moving && moving.v === v) endClip(); };
   }
   function endClip() {
-    const v = moving.v; v.onended = null; moving.v = null;
+    const v = moving.v; v.onended = null; moving.v = null; moving.pv = v;   // its last frame stays drawn until the next clip moves
     shown = END[moving.k];   // the clip's last frame, as a still (the next dissolve starts from it)
     nextStep();
   }
@@ -234,7 +252,7 @@
     const t = now();
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
     g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height);
-    if (moving && moving.kind === 'clip' && moving.v && (moving.v.ended || t - moving.t0 > (DUR[moving.k] || 3) + 2.5)) endClip();
+    if (moving && moving.kind === 'clip' && moving.v && (moving.v.ended || t - moving.t0 > (DUR[moving.k] || 3) / (moving.rate || 1) + 2.5)) endClip();
     if (!moving || moving.kind === 'wait') {
       if (moving) { const im = imOf(shown); if (im) cover(im, 1); placePins(); return; }
       const z = 1 + 0.028 * s5((t - stopT) / 14);
@@ -243,7 +261,9 @@
     } else if (moving.kind === 'clip') {
       cam.z = lerp(moving.z0, 1, ss((t - moving.t0) / 0.6));
       const v = moving.v;
-      if (v && v.readyState >= 2 && !v.seeking && v.currentTime > 0.001) cover(v, 1); else cover(imOf(moving.at), 1);
+      if (v && v.readyState >= 2 && !v.seeking && v.currentTime > 0.001) cover(v, 1);
+      else if (moving.pv && moving.pv.readyState >= 2) cover(moving.pv, 1);   // between two clips: the last frame of the one before, never a still
+      else cover(imOf(moving.at), 1);
       dirty = true;
     } else if (moving.kind === 'fade') {
       const u = s5((t - moving.t0) / moving.d);
@@ -598,26 +618,30 @@
   // ------------------------------------------------------------------ start
   resize(); stats();
   const veil = $('veil');
-  const fail = setTimeout(() => veil.classList.add('fail'), 60000);
-  Promise.all([
-    still('H0'), Promise.race([UPRIGHT.matches ? Promise.resolve() : clip('K1', true), nap(2500)]),   /* on a slow line the house opens anyway after 2.5 s; the flight keeps loading */
-    document.fonts && document.fonts.load('500 13px SFP').catch(() => {}),
-  ]).then(() => {
-    clearTimeout(fail); $('pct').textContent = '100';
-    setTimeout(() => veil.classList.add('gone'), 250);
-    body.dataset.stop = 'hero'; ui('hero'); dirty = true;
-    requestAnimationFrame(loop);
-    // then the rest, in the order you meet it
-    (async () => {
-      for (const s of ['R0', 'GR', 'AR', 'IN']) still(s);
-      if (UPRIGHT.matches) { await turn('pano_salon').p; await turn('pano_suite').p; await turn('pano_piscine').p; return; }
-      await clip('L').catch(() => {});
-      await turn('pano_salon').p;
-      for (const s of ['c_salon', 'c_suite', 'c_piscine', 'c_entree']) still(s);
-      await turn('pano_suite').p; await turn('pano_piscine').p;
-      for (const k of ['V', 'E', 'K1r', 'Lr', 'Vr', 'Er']) await clip(k).catch(() => {});
-    })();
-  }, err => { console.error(err); veil.classList.add('fail'); });
-  UPRIGHT.addEventListener('change', () => { try { ui(stop); } catch (e) {} });
+  let deskOn = false;
+  // the computer's version (and a phone on its side): every shot and every clip, then the veil opens on the house
+  function desk() {
+    if (deskOn) return; deskOn = true;
+    lastByte = Date.now(); showPct();
+    const stall = setInterval(() => { if (Date.now() - lastByte > 20000) veil.classList.add('fail'); }, 1000);   // the reload button, only if nothing comes
+    Promise.all([
+      still('H0'), ...['R0', 'GR', 'AR', 'IN'].map(still), ...FW.concat(BW).map(k => clip(k, true)),
+      document.fonts && document.fonts.load('500 13px SFP').catch(() => {}),
+    ]).then(() => {
+      clearInterval(stall); veil.classList.remove('fail'); $('pct').textContent = '100';
+      setTimeout(() => veil.classList.add('gone'), 250);
+      body.dataset.stop = 'hero'; ui('hero'); dirty = true;
+      requestAnimationFrame(loop);
+      // then what opens on demand: the room photos and the look-arounds
+      (async () => {
+        await turn('pano_salon').p;
+        for (const s of ['c_salon', 'c_suite', 'c_piscine', 'c_entree']) still(s);
+        await turn('pano_suite').p; await turn('pano_piscine').p;
+      })();
+    }, err => { clearInterval(stall); console.error(err); veil.classList.add('fail'); });
+  }
+  if (!UPRIGHT.matches) desk();
+  // a phone held upright loads nothing of the computer's version; turned on its side, it gets it (with the veil)
+  UPRIGHT.addEventListener('change', () => { if (!UPRIGHT.matches) desk(); try { ui(stop); } catch (e) {} });
   window.__naga = { HOME, riseHTML, INFO, openInfo, go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
 })();
