@@ -1,0 +1,5 @@
+{
+  "_doc": "Empty until the developer sends the masterplan. Fill 'plan' with the masterplan image and its size in pixels, e.g. {\"src\": \"img/masterplan.webp\", \"width\": 2000, \"height\": 2000}. Each plot: {\"id\": \"p01\", \"number\": 1, \"status\": \"available\" | \"reserved\" | \"sold\", \"plot_m2\": 450, \"price_thb\": 7500000, \"path\": \"SVG path drawn in the pixel coordinates of the plan image, e.g. M120 80 L340 80 L340 300 L120 300 Z\"}. Only available plots can be clicked.",
+  "plan": null,
+  "plots": []
+}

@@ -1,0 +1,6 @@
+{
+  "_doc": "film: address of the 15 s film (mp4 or webm opens in a full-screen player; any other link opens in a new tab). Empty = the Film button stays hidden. developer_logo: path or address of the developer's logo (svg, webp or png). Empty = no logo. whatsapp: sales team number, international format, digits only.",
+  "film": "",
+  "developer_logo": "",
+  "whatsapp": "61413330087"
+}
