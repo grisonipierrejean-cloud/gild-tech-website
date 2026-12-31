@@ -17,14 +17,14 @@
 
   var STR = {
     en: {
-      title: 'Naga Kiri · Sixteen pool villas in Lamai, Koh Samui',
-      desc: 'Naga Kiri, sixteen pool villas in Lamai, Koh Samui: 3 bedrooms, 275 m² built, from 7.5 M THB. Villa 15 in 3D, price and ownership, and the sales team on WhatsApp.',
+      title: 'Naga Kiri · Villa 15, a pool villa in Lamai, Koh Samui',
+      desc: 'Villa 15 at Naga Kiri, Lamai, Koh Samui: a private pool, 3 bedrooms, 275 m² built, from 7.5 M THB. Villa 15 in 3D, price and ownership, and the sales team on WhatsApp.',
       lang_nav: 'Language',
       hero_alt: 'Villa 15 at Naga Kiri, arriving over the palm trees of Lamai at blue hour',
-      hero_cap: 'Villa 15 · street side', hero_cap_top: 'Villa 15 · from above',
+      hero_cap: 'Villa 15 · the gate', hero_cap_top: 'Villa 15 · from above',
       vid_pause: 'Pause the video', vid_play: 'Play the video', vid_replay: 'Replay the flight',
       dn_label: 'Blue hour or day', dn_blue: 'Blue hour', dn_day: 'Day',
-      h1: 'Sixteen pool villas in Lamai', h1_em: 'Lamai',
+      h1: 'Behind the gate, your own pool', h1_em: 'pool',
       hero_name: 'Villa 15', hero_place: 'Lamai, Koh Samui',
       st_bed: 'Bedrooms', st_built: 'Built', st_from: 'THB from', v_from: '7.5' + NB + 'M',
       film: 'Film · 15 s', explore: 'Explore',
@@ -73,14 +73,14 @@
       msg_avail: 'Hello, which Naga Kiri villas are still available? (section: villa selection)'
     },
     fr: {
-      title: 'Naga Kiri · Seize villas avec piscine à Lamai, Koh Samui',
-      desc: 'Naga Kiri, seize villas avec piscine à Lamai, Koh Samui' + NB + ': 3 chambres, 275 m² construits, à partir de 7,5 M THB. La villa 15 en 3D, les prix, la propriété, et l\'équipe commerciale sur WhatsApp.',
+      title: 'Naga Kiri · Villa 15, villa avec piscine à Lamai, Koh Samui',
+      desc: 'La villa 15 de Naga Kiri, à Lamai, Koh Samui' + NB + ': piscine privée, 3 chambres, 275 m² construits, à partir de 7,5 M THB. La villa 15 en 3D, les prix, la propriété, et l\'équipe commerciale sur WhatsApp.',
       lang_nav: 'Langue',
       hero_alt: 'La villa 15 de Naga Kiri, en arrivant au-dessus des cocotiers de Lamai, à l\'heure bleue',
-      hero_cap: 'Villa 15 · côté rue', hero_cap_top: 'Villa 15 · vue du ciel',
+      hero_cap: 'Villa 15 · le portail', hero_cap_top: 'Villa 15 · vue du ciel',
       vid_pause: 'Mettre la vidéo en pause', vid_play: 'Lire la vidéo', vid_replay: 'Revoir le vol',
       dn_label: 'Heure bleue ou jour', dn_blue: 'Heure bleue', dn_day: 'Jour',
-      h1: 'Seize villas avec piscine à Lamai', h1_em: 'Lamai',
+      h1: 'Passé la porte, votre piscine', h1_em: 'piscine',
       hero_name: 'Villa 15', hero_place: 'Lamai, Koh Samui',
       st_bed: 'Chambres', st_built: 'Construits', st_from: 'THB, à partir de', v_from: '7,5' + NB + 'M',
       film: 'Film · 15 s', explore: 'Explorer',
