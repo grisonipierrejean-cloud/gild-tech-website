@@ -316,11 +316,11 @@
     if (img.complete && img.currentSrc && !img.naturalWidth) img.closest('.room').hidden = true;
   });
 
-  /* ---------- home: the first seconds of the flight, street side, out and back ---------- */
-  // media/hero-*.mp4 is K1 then K1 played backwards, with a short hold at each end, so the loop point falls on a
-  // held frame: no jump, nothing to swap. The still underneath is its exact first frame.
+  /* ---------- home: a drone flight over Lamai that lands in front of the gate ---------- */
+  // media/hero-v.mp4 (phone) and media/hero-h2.mp4 (wide screens) play once, 8 s, and stop on the gate.
+  // The still underneath is the film's first frame; once it has played (or with reduced motion) it is the landing.
   var hero = qs('#top'), heroVid = qs('.hero-vid'), heroImg = qs('.hero-still'), heroCap = qs('.hero-cap'), heroBtn = qs('.vid-toggle');
-  var HERO = { v: { src: 'media/hero-v.mp4', poster: 'img/drone-v-0.webp', end: 'img/drone-v-end.webp', once: true }, h: { src: 'media/hero-h.mp4', poster: 'img/k1-h.webp', once: false } };
+  var HERO = { v: { src: 'media/hero-v.mp4', poster: 'img/drone-v-0.webp', end: 'img/drone-v-end.webp', once: true }, h: { src: 'media/hero-h2.mp4', poster: 'img/drone-h-0.webp', end: 'img/drone-h-end.webp', once: true } };
   var H = { on: false, user: false, seen: true, hold: false, cap: 'street', done: false };
   function heroKind() { return LAND.matches ? 'h' : 'v'; }
   function heroCaption(state) {
@@ -410,7 +410,7 @@
   D.addEventListener('visibilitychange', function () { if (D.hidden) heroPause(); else heroPlay(); });
   // the film starts once the first screen is drawn (its still is in), never before
   function heroStart() {
-    if ((reduce || lowData) && !LAND.matches) heroImg.src = HERO.v.end;   // no flight: show where it lands
+    if (reduce || lowData) heroImg.src = HERO[heroKind()].end;   // no flight: show where it lands
     var go = function () { setTimeout(heroLoad, 60); };
     if (heroImg.complete) go(); else { heroImg.addEventListener('load', go, { once: true }); heroImg.addEventListener('error', go, { once: true }); }
   }
