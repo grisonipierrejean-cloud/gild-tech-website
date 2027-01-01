@@ -317,10 +317,10 @@
   });
 
   /* ---------- home: a drone flight over Lamai that lands in front of the gate ---------- */
-  // media/hero-v.mp4 (phone) and media/hero-h2.mp4 (wide screens) play once, 8 s, and stop on the gate.
+  // media/hero-v2.mp4 (phone) and media/hero-h3.mp4 (wide screens) play once (7 s, 4.5 s): view from the air, cross-fade, landing on the gate.
   // The still underneath is the film's first frame; once it has played (or with reduced motion) it is the landing.
   var hero = qs('#top'), heroVid = qs('.hero-vid'), heroImg = qs('.hero-still'), heroCap = qs('.hero-cap'), heroBtn = qs('.vid-toggle');
-  var HERO = { v: { src: 'media/hero-v.mp4', poster: 'img/drone-v-0.webp', end: 'img/drone-v-end.webp', once: true }, h: { src: 'media/hero-h2.mp4', poster: 'img/drone-h-0.webp', end: 'img/drone-h-end.webp', once: true } };
+  var HERO = { v: { src: 'media/hero-v2.mp4', poster: 'img/drone-v3-0.webp', end: 'img/drone-v-end.webp', once: true }, h: { src: 'media/hero-h3.mp4', poster: 'img/drone-h3-0.webp', end: 'img/drone-h-end.webp', once: true } };
   var H = { on: false, user: false, seen: true, hold: false, cap: 'street', done: false };
   function heroKind() { return LAND.matches ? 'h' : 'v'; }
   function heroCaption(state) {

@@ -693,7 +693,7 @@ div.name{text-transform:none!important;letter-spacing:normal!important}</style>
     v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
     v.addEventListener('playing',function(){ v.classList.add('on'); },{once:true});
     v.addEventListener('error',function(){ v.remove(); r.classList.remove('film-ok'); });
-    v.src='/assets/film/belgique-ouverture.mp4';
+    v.src='/assets/film/belgique-ouverture-2.mp4';
     z.insertBefore(v,z.firstChild);
     var p=v.play(); if(p&&p.catch) p.catch(function(){ v.remove(); r.classList.remove('film-ok'); });
   }
