@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build gild-tech.com's home page from the Naga Kiri tour.
+"""Build gild-tech.com's home page from the Villa Prakai tour (a GILD-TECH concept villa).
 
-The tour lives in /visite-naga-kiri-7ca3a59e/ (its secret address, with the
+The tour lives in /visite-prakai-7ca3a59e/ (its secret address, with the
 friend's WhatsApp). The home page is the same page, opened from the root:
 a <base> points every relative path at the tour's folder, GT_HOME switches the
 contact to GILD-TECH, and the head says what the page is to search engines.
@@ -12,12 +12,12 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOUR = ROOT / 'visite-naga-kiri-7ca3a59e' / 'index.html'
+TOUR = ROOT / 'visite-prakai-7ca3a59e' / 'index.html'
 HOME = ROOT / 'index.html'
 
 TITLE = 'GILD-TECH · Walk through a villa on your phone, before it is built'
 DESC = ('Fly in, lift the roof, pick a room and look around: a 3D tour made for the phone, '
-        "built by GILD-TECH from the developer's 3D model. Demo: Naga Kiri Villa 15, Lamai, Koh Samui.")
+        "built by GILD-TECH from a 3D model. Demo: Prakai Villa 7, a concept villa on Koh Samui.")
 URL = 'https://gild-tech.com/'
 OG = 'https://gild-tech.com/assets/og/og-visite.jpg'
 
@@ -27,7 +27,7 @@ h = TOUR.read_text(encoding='utf-8')
 h, n = re.subn(r'<script>/\* trailing slash needed for relative paths \*/[^<]*</script>\n?', '', h)
 assert n == 1, 'trailing-slash script not found'
 
-head = ('<base href="/visite-naga-kiri-7ca3a59e/">\n'
+head = ('<base href="/visite-prakai-7ca3a59e/">\n'
         '<script>window.GT_HOME=true</script>\n')
 h = h.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + head, 1)
 assert 'window.GT_HOME' in h

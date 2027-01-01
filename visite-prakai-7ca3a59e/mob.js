@@ -1,15 +1,15 @@
-// Naga Kiri Villa 15 · the film for a phone held upright. Five shots, a clip between each, swipe up to go on.
-// The look-around (panoramas) is the one of app.js, through window.__naga.
+// Prakai Villa 7 · the film for a phone held upright. Five shots, a clip between each, swipe up to go on.
+// The look-around (panoramas) is the one of app.js, through window.__villa.
 (function () {
   'use strict';
-  const N = window.__naga; if (!N) return;
+  const N = window.__villa; if (!N) return;
   const UP = matchMedia('(orientation:portrait) and (pointer:coarse)');
   const $ = id => document.getElementById(id);
   const V = 'a/v/', IW = 1080, IH = 1920, FX = 0.47;   // the frame of the vertical film, and where it is centred
   const TX = {
     en: {
       c: [
-        { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai.', go: 'Fly in' },
+        { k: 'Prakai · Koh Samui', t: 'Villa 7', b: 'A single-storey pool villa with a rooftop sala, in a quiet lane on Koh Samui.', go: 'Fly in' },
         { k: 'From above', t: 'Around the pool', b: 'Three bedrooms on one level, all opening onto the garden and the pool.', go: 'Lift the roof' },
         { k: 'Tap a number', t: 'Choose a room', b: 'Tap a number to see the room, or look around inside.', go: 'Go to the gate' },
         { k: 'Arrival', t: 'The teak gate', b: 'A planted courtyard, then glass doors straight through to the pool.', go: 'Step inside' },
@@ -17,13 +17,13 @@
       ],
       nav: ['The villa', 'From above', 'Rooms', 'Arrival', 'Inside'],
       swipe: 'Swipe up', more: 'Price and contact', look: 'Look around', photo: 'See the photo', plan: 'On the plan', room: 'Room',
-      sheetT: 'Villa 15', deg: 'Look around 240°', ph: 'Photo',
+      sheetT: 'Villa 7', deg: 'Look around 240°', ph: 'Photo',
             wa: 'Ask about this villa on WhatsApp',
       legal: '3D tour by GILD-TECH.'
     },
     fr: {
       c: [
-        { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15', b: 'Une villa de plain-pied avec piscine et sala sur le toit, dans une rue calme de Lamai.', go: 'Entrer en vol' },
+        { k: 'Prakai · Koh Samui', t: 'Villa 7', b: 'Une villa de plain-pied avec piscine et sala sur le toit, dans une rue calme de Koh Samui.', go: 'Entrer en vol' },
         { k: 'Vue du ciel', t: 'Autour de la piscine', b: 'Trois chambres de plain-pied, toutes ouvertes sur le jardin et la piscine.', go: 'Lever le toit' },
         { k: 'Touchez un numéro', t: 'Choisissez une pièce', b: 'Touchez un numéro pour voir la pièce, ou regarder autour de vous.', go: 'Aller au portail' },
         { k: 'Arrivée', t: 'Le portail en teck', b: 'Une cour plantée, puis des baies vitrées jusqu’à la piscine.', go: 'Entrer' },
@@ -31,7 +31,7 @@
       ],
       nav: ['La villa', 'Vue du ciel', 'Pièces', 'Arrivée', 'Intérieur'],
       swipe: 'Glissez vers le haut', more: 'Prix et contact', look: 'Regarder autour', photo: 'Voir la photo', plan: 'Sur le plan', room: 'Pièce',
-      sheetT: 'Villa 15', deg: 'Regarder autour à 240°', ph: 'Photo',
+      sheetT: 'Villa 7', deg: 'Regarder autour à 240°', ph: 'Photo',
             wa: 'Se renseigner sur WhatsApp',
       legal: 'Visite 3D par GILD-TECH.'
     }
@@ -283,7 +283,7 @@
     if (d === 'sheet') return openSheet();
     const [kind, k] = d.split(':');
     if (kind === 'pano') return N.openTurn(k);
-    if (kind === 'photo') { const r = R[k]; return N.openPhoto(r.foto, `Naga Kiri · ${T().room} ${String(r.n).padStart(2, '0')}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
+    if (kind === 'photo') { const r = R[k]; return N.openPhoto(r.foto, `Prakai · ${T().room} ${String(r.n).padStart(2, '0')}`, NM(r), N.lang === 'fr' ? r.det[1] : r.det[0]); }
   });
   // swipe up to go on, down to go back; the sheet closes with a swipe down
   let y0 = null, t0 = 0;

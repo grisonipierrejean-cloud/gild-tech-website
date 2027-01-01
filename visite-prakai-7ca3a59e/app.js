@@ -1,4 +1,4 @@
-// Naga Kiri Villa 15 · the live page. The clips and the photos where the camera stops are drawn on a canvas,
+// Prakai Villa 7 (a GILD-TECH concept villa) · the live page. The clips and the photos where the camera stops are drawn on a canvas,
 // everything else (buttons, the dots of the rooms, the room cards) is HTML. Change ROOMS below for your villa.
 (function () {
   'use strict';
@@ -7,9 +7,9 @@
   const PHONE = !!window.__PHONE;
   let LANG = (navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
   const TX = {
-    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Price and contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane of Lamai, Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, starting price<br>of Naga Kiri villas', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from the project's 3D model: an artist's impression, not contractual. Final finishes may differ.",
+    en: { tabRes: 'The villa', tabRoof: 'From above', tabArr: 'Arrival', tabIn: 'Inside', contact: 'Price and contact', heroP: 'A single-storey pool villa with a rooftop sala, in a quiet lane on Koh Samui. Lift the roof, pick a room and look around inside.', pick: 'Pick a room', s1: 'bedrooms,<br>one level', s2: 'private pool<br>and rooftop sala', s3: 'THB, starting price<br>of Prakai villas', lvRoof: 'Roof', lvOpen: 'Rooms', backRooms: '← The rooms', book: 'Ask about this villa', note: "Computer-generated images from a 3D model: an artist's impression, not contractual. Final finishes may differ.",
       vl: 'Loading the villa', rt: 'Turn your phone', rs: 'This villa is best seen in landscape', allRooms: 'All rooms', theVilla: 'The villa', roof: 'Roof', roofT: 'Hip roofs and rooftop sala', roofD: 'Lift the roof to see every room', openVilla: 'Lift the roof', walk: 'Look around', details: 'Details', room: 'Room', level: 'Level', ground: 'Ground floor', inside: 'Inside', view: '° view', photo: 'Photo and plan', what: 'What you see', rooms: 'Rooms', tapOpen: 'Tap again to open', clickOpen: 'Click to open', drag: 'Drag to look around', dragF: 'Drag with your finger to look around', of: 'of', live: 'look around', tapIn: 'Tap again to go in', tapStep: 'Tap again to step inside', clickStep: 'Click to step inside', villaSub: 'One level · 3 bedrooms · pool', arrival: 'Arrival', insideT: 'Inside', stepIn: 'Step inside', backArr: '← Arrival', inT: 'Living and dining', inD: 'Through the glass doors, to the pool' },
-    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Prix et contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Lamai, à Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, prix de départ<br>des villas Naga Kiri', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir de la maquette 3D du projet : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
+    fr: { tabRes: 'La villa', tabRoof: 'Vue du ciel', tabArr: 'Arrivée', tabIn: 'Intérieur', contact: 'Prix et contact', heroP: 'Une villa de plain-pied avec piscine privée et sala sur le toit, dans une rue calme de Koh Samui. Levez le toit, choisissez une pièce et regardez autour de vous.', pick: 'Choisir une pièce', s1: 'chambres,<br>de plain-pied', s2: 'piscine privée<br>et sala sur le toit', s3: 'THB, prix de départ<br>des villas Prakai', lvRoof: 'Toit', lvOpen: 'Pièces', backRooms: '← Les pièces', book: 'Se renseigner sur cette villa', note: "Images de synthèse réalisées à partir d'une maquette 3D : rendu d'intention, non contractuel. Les finitions réelles peuvent différer.",
       vl: 'Chargement de la villa', rt: 'Tournez votre téléphone', rs: 'Cette villa se regarde à l’horizontale', allRooms: 'Toutes les pièces', theVilla: 'La villa', roof: 'Toit', roofT: 'Toits à quatre pans et sala', roofD: 'Levez le toit pour voir chaque pièce', openVilla: 'Lever le toit', walk: 'Regarder autour', details: 'Détails', room: 'Pièce', level: 'Niveau', ground: 'Rez-de-chaussée', inside: 'À l’intérieur', view: '° de vue', photo: 'Photo et plan', what: 'Ce que vous voyez', rooms: 'Pièces', tapOpen: 'Touchez encore pour ouvrir', clickOpen: 'Cliquez pour ouvrir', drag: 'Faites glisser pour regarder autour', dragF: 'Glissez le doigt pour regarder autour', of: 'sur', live: 'vue à 240°', tapIn: 'Touchez encore pour entrer', tapStep: 'Touchez encore pour entrer', clickStep: 'Cliquez pour entrer', villaSub: 'Plain-pied · 3 chambres · piscine', arrival: 'Arrivée', insideT: 'Intérieur', stepIn: 'Entrer', backArr: '← Arrivée', inT: 'Séjour et salle à manger', inD: 'Par les baies vitrées, jusqu’à la piscine' },
   };
   // a phone held upright gets the quieter page: words in sentence case, not capitals
@@ -17,25 +17,25 @@
     en: { book: 'Ask about this villa', dragF: 'Drag to look around', drag: 'Drag to look around', of: 'of', live: 'look around', room: 'Room', contact: 'Price and contact' },
     fr: { book: 'Se renseigner sur cette villa', dragF: 'Glissez pour regarder autour', drag: 'Glissez pour regarder autour', of: 'sur', live: 'regarder autour', room: 'Pièce', contact: 'Prix et contact' }
   };
-  // what a buyer asks first: figures from the project's published sales listing (Keller Henson, updated August 2026), nothing invented
+  // what a buyer asks first. Prakai is a fictional concept villa: prices set from new 3-bedroom pool villas listed on Koh Samui in 2026
   const INFO = {
-    en: { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15',
-      tiles: [['3', 'bedrooms on one level'], ['275 m²', 'built area'], ['7.5 M', 'THB leasehold, from'], ['11.5 M', 'THB freehold, from']],
-      rows: [['Plots', '400 to 500 m²'], ['Outside', 'Private pool, garden and rooftop sala'], ['Leasehold', '30 years, renewable twice, for foreign buyers'], ['Freehold', 'For a Thai company or a Thai national'], ['Reservation', '500,000 THB, then payments in stages as the works progress'], ['Developer', 'Samui Paradise Group · 16 villas'], ['Beach', 'Lamai beach, 3 minutes away']],
-      ask: 'Ask on WhatsApp for the availability and exact price of villa 15, and the completion date.',
-      src: "Project details from its published sales listing (August 2026): indicative, to be confirmed. Images: an artist's impression from the 3D model, not contractual." },
-    fr: { k: 'Naga Kiri · Lamai, Koh Samui', t: 'Villa 15',
-      tiles: [['3', 'chambres de plain-pied'], ['275 m²', 'construits'], ['7,5 M', 'THB en bail longue durée, dès'], ['11,5 M', 'THB en pleine propriété, dès']],
-      rows: [['Terrains', '400 à 500 m²'], ['Extérieur', 'Piscine privée, jardin et sala sur le toit'], ['Bail', '30 ans, renouvelable deux fois, pour un acheteur étranger'], ['Pleine propriété', 'Pour une société thaïe ou un ressortissant thaï'], ['Réservation', '500 000 THB, puis paiements échelonnés selon l’avancement des travaux'], ['Promoteur', 'Samui Paradise Group · 16 villas'], ['Plage', 'Plage de Lamai à 3 minutes']],
-      ask: 'Demandez sur WhatsApp la disponibilité et le prix exact de la villa 15, ainsi que la date de livraison.',
-      src: 'Informations issues de l’annonce de vente publiée du projet (août 2026) : indicatives, à confirmer. Images de synthèse réalisées à partir de la maquette 3D : vue d’artiste, non contractuelle.' }
+    en: { k: 'Prakai · Koh Samui', t: 'Villa 7',
+      tiles: [['3', 'bedrooms on one level'], ['280 m²', 'built area'], ['11.9 M', 'THB leasehold, from'], ['13.4 M', 'THB freehold, from']],
+      rows: [['Plot', '440 m²'], ['Outside', 'Private pool, garden and rooftop sala'], ['Leasehold', '30 years for foreign buyers, renewal terms set in the contract'], ['Freehold', 'For a Thai company or a Thai national'], ['Reservation', 'A 10% deposit, then payments in stages as the works progress'], ['Project', 'A GILD-TECH concept project · a private estate of 8 pool villas'], ['Beach', '5 minutes away']],
+      ask: 'Ask on WhatsApp for the availability and exact price of villa 7, and the completion date.',
+      src: "Concept project by GILD-TECH. Fictional villa, shown as an example. Prices are indicative, set from new pool villas listed on Koh Samui in 2026. Images: an artist's impression from a 3D model, not contractual." },
+    fr: { k: 'Prakai · Koh Samui', t: 'Villa 7',
+      tiles: [['3', 'chambres de plain-pied'], ['280 m²', 'construits'], ['11,9 M', 'THB en bail longue durée, dès'], ['13,4 M', 'THB en pleine propriété, dès']],
+      rows: [['Terrain', '440 m²'], ['Extérieur', 'Piscine privée, jardin et sala sur le toit'], ['Bail', '30 ans pour un acheteur étranger, conditions de renouvellement fixées dans le contrat'], ['Pleine propriété', 'Pour une société thaïe ou un ressortissant thaï'], ['Réservation', 'Un acompte de 10 %, puis paiements échelonnés selon l’avancement des travaux'], ['Projet', 'Un projet concept GILD-TECH · un domaine privé de 8 villas avec piscine'], ['Plage', 'À 5 minutes']],
+      ask: 'Demandez sur WhatsApp la disponibilité et le prix exact de la villa 7, ainsi que la date de livraison.',
+      src: 'Projet concept GILD-TECH. Villa fictive, présentée à titre d’exemple. Prix indicatifs, établis d’après les villas neuves avec piscine annoncées à Koh Samui en 2026. Images de synthèse réalisées à partir d’une maquette 3D : vue d’artiste, non contractuelle.' }
   };
   // on gild-tech.com itself the tour is GILD-TECH's showcase: the questions come to GILD-TECH, not to the villa
   const HOME = !!window.GT_HOME;
   if (HOME) {
     TX.en.book = TXU.en.book = 'Get this tour for your project'; TX.fr.book = TXU.fr.book = 'La même visite pour votre projet';
-    INFO.en.ask = "This tour is a GILD-TECH demo, made from the developer's 3D model of villa 15. Want the same for your project?";
-    INFO.fr.ask = 'Cette visite est une démo GILD-TECH, réalisée à partir de la maquette 3D du promoteur. Vous voulez la même pour votre projet ?';
+    INFO.en.ask = 'This tour is a GILD-TECH demo of a concept villa. Want the same for your project?';
+    INFO.fr.ask = 'Cette visite est une démo GILD-TECH d’une villa concept. Vous voulez la même pour votre projet ?';
     // on the home page the visitor is told whose work this is: one quiet line, above the title and under the wordmark
     TX.en.by = '3D tour by GILD-TECH'; TX.fr.by = 'Visite 3D par GILD-TECH';
     const h1 = document.querySelector('.hero h1'); if (h1) h1.insertAdjacentHTML('beforebegin', '<p class="by" data-t="by">3D tour by GILD-TECH</p>');
@@ -96,7 +96,7 @@
   }
   // ------------------------------------------------------------------ units
   function stats() {
-    $('st3').innerHTML = '7.5<sup>M</sup>';
+    $('st3').innerHTML = (LANG === 'fr' ? '11,9' : '11.9') + '<sup>M</sup>';
     for (const s of $('lang').querySelectorAll('span')) s.classList.toggle('on', s.dataset.l === LANG);
     document.documentElement.lang = LANG;
     for (const e of document.querySelectorAll('[data-t]')) e.innerHTML = t_(e.dataset.t);
@@ -396,7 +396,7 @@
     hoverRoom(null); const lv = stop;
     panel = { mode: 'list', side: 'l' }; document.body.classList.remove('info');
     hp.className = 'ui hp glass off';
-    hp.innerHTML = `<button class="x" data-act="close" aria-label="Close">×</button><div class="in list"><div class="k">${KEYS[lv].length} ${t_('rooms')}</div><h3>Naga Kiri · Villa 15</h3>
+    hp.innerHTML = `<button class="x" data-act="close" aria-label="Close">×</button><div class="in list"><div class="k">${KEYS[lv].length} ${t_('rooms')}</div><h3>Prakai · Villa 7</h3>
       ${KEYS[lv].map(k => { const r = ROOMS[k]; return `<button class="rowh" data-row="${k}"><b>${String(r.n).padStart(2, '0')}</b><span><b>${NM(r)}</b><small>${DT(r)}</small></span>${r.turn ? `<i>${r.deg}°</i>` : '<i hidden></i>'}</button>`; }).join('')}</div>`;
     hp.scrollTop = 0; requestAnimationFrame(() => show(hp, true));
     show($('card'), false);
@@ -430,7 +430,7 @@
     for (const e of document.querySelectorAll('.arr [data-s]')) e.classList.toggle('on', e.dataset.s === String(i));
     for (const e of document.querySelectorAll('.pin.st')) e.classList.toggle('hv', e.dataset.s === String(i));
   }
-  function arrAct(i) { const q = ARRIVO[i]; if (q.go) return go(q.go); if (q.walk) return openTurn(q.walk); openPhoto(q.foto, L2('Naga Kiri · Arrival', 'Naga Kiri · Arrivée'), L2(q.nome[0], q.nome[1]), L2(q.det[0], q.det[1])); }
+  function arrAct(i) { const q = ARRIVO[i]; if (q.go) return go(q.go); if (q.walk) return openTurn(q.walk); openPhoto(q.foto, L2('Prakai · Arrival', 'Prakai · Arrivée'), L2(q.nome[0], q.nome[1]), L2(q.det[0], q.det[1])); }
 
   // ------------------------------------------------------------------ the room: the turn you drag (and the photos)
   const modal = $('modal'), view = $('view'), tv = $('tv');
@@ -490,14 +490,14 @@
   function openTurn(key) {
     const r = ROOMS[key]; if (!r.turn) return;
     hoverRoom(null); setSel(key); closePanel(true);
-    if (!glInit()) { openPhoto(r.foto, `NAGA KIRI · ${t_('room')} ${String(r.n).padStart(2, '0')}`, NM(r), DT(r)); return; }
+    if (!glInit()) { openPhoto(r.foto, `PRAKAI · ${t_('room')} ${String(r.n).padStart(2, '0')}`, NM(r), DT(r)); return; }
     M.open = true; M.kind = 'turn'; M.key = key; M.deg = 240; M.pos = 0.5; M.target = 0.5; M.v = 0; M.moved = false; M.drag = null; M.T = turn(r.turn);
     view.classList.remove('still'); tv.hidden = false; $('comp').hidden = false; $('hint').style.opacity = 1;
     // until the panorama is ready, the room's photo holds the place
     const st = $('still'); if (!M.T.ok) { st.src = DIR + r.foto + '.webp'; st.hidden = false; } else st.hidden = true;
     $('degs').textContent = `${t_('of')} 240° · ${t_('live')}`;
     $('hint').innerHTML = `‹&nbsp;&nbsp;&nbsp;${touchy() ? t_('dragF') : t_('drag')}&nbsp;&nbsp;&nbsp;›`;
-    $('mk').textContent = `Naga Kiri · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
+    $('mk').textContent = `Prakai · ${t_('room')} ${String(r.n).padStart(2, '0')}`; $('mn').textContent = NM(r); $('md').textContent = DT(r);
     modal.hidden = false; requestAnimationFrame(() => { modal.classList.remove('off'); requestAnimationFrame(turnLoop); });
     // a short look to the side and back, so you see it turns
     peekT.forEach(clearTimeout);
@@ -533,7 +533,7 @@
   function heroLabel(k, x, y) {
     body.classList.toggle('hot', !!k);
     if (!k) { show($('lbl'), false); return; }
-    $('lbt').textContent = 'Naga Kiri · Villa 15'; $('lbs').textContent = t_('villaSub');
+    $('lbt').textContent = 'Prakai · Villa 7'; $('lbs').textContent = t_('villaSub');
     $('lbe').textContent = touchy() ? t_('tapStep') : t_('clickStep');
     const l = $('lbl'), r = l.getBoundingClientRect();
     const lx = clamp(x - 20, 8, VW - (r.width || 200) - 8), ly = clamp(y - (r.height || 80) - 22, 8, VH - 90);
@@ -557,7 +557,7 @@
   // ------------------------------------------------------------------ buttons, pins, rows
   // the «ask» button: the WhatsApp of the person who answers buyers (empty = the buttons are hidden)
   const WA_NUMBER = HOME ? '33699080539' : '447378992318';
-  const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(HOME ? L2('Hello, I have just seen the Naga Kiri 3D tour on gild-tech.com and I would like the same for my project.', 'Bonjour, je viens de voir la visite 3D de Naga Kiri sur gild-tech.com et j’aimerais la même pour mon projet.') : L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
+  const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(HOME ? L2('Hello, I have just seen the Prakai 3D tour on gild-tech.com and I would like the same for my project.', 'Bonjour, je viens de voir la visite 3D de Prakai sur gild-tech.com et j’aimerais la même pour mon projet.') : L2('Hello, I saw Prakai Villa 7 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 7 de Prakai en 3D et j’aimerais en savoir plus.'));
   if (!WA_NUMBER) { const st = document.createElement('style'); st.textContent = '[data-book],[data-act=book]{display:none!important}'; document.head.appendChild(st); }
   function setLang(l) { if (l === LANG) return; LANG = l; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel && panel.mode === 'info') openInfo(); else if (panel) openList(); }
   document.addEventListener('click', e => {
@@ -643,5 +643,5 @@
   if (!UPRIGHT.matches) desk();
   // a phone held upright loads nothing of the computer's version; turned on its side, it gets it (with the veil)
   UPRIGHT.addEventListener('change', () => { if (!UPRIGHT.matches) desk(); try { ui(stop); } catch (e) {} });
-  window.__naga = { HOME, riseHTML, INFO, openInfo, go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
+  window.__villa = { HOME, riseHTML, INFO, openInfo, go, openTurn, openPanel, get stop() { return stop; }, get moving() { return moving; }, get M() { return M; }, get sel() { return sel; }, get panel() { return panel; }, PANO, ROOMS, openPhoto, setLang, get lang() { return LANG; }, preload: n => turn(n) };
 })();

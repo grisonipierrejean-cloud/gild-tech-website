@@ -1,4 +1,4 @@
-/* Naga Kiri · programme site. Language, villa picker, WhatsApp links, the films (home flight, roof lifted by the
+/* Villa Prakai · programme site (a GILD-TECH concept villa). Language, villa picker, WhatsApp links, the films (home flight, roof lifted by the
    scroll), the rooms full screen, the 3D tour over the page, titles that rise. No trackers. */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
   var NN = '\u202F';            // narrow no-break space (French ? ! ;)
   var STORE = 'nk-lang';
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var TOUR = '/visite-naga-kiri-7ca3a59e/';
+  var TOUR = '/visite-prakai-7ca3a59e/';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LAND = window.matchMedia ? matchMedia('(min-aspect-ratio: 1/1)') : { matches: false };
   var conn = navigator.connection || {};
@@ -17,120 +17,124 @@
 
   var STR = {
     en: {
-      title: 'Naga Kiri · Villa 15, a pool villa in Lamai, Koh Samui',
-      desc: 'Villa 15 at Naga Kiri, Lamai, Koh Samui: a private pool, 3 bedrooms, 275 m² built, from 7.5 M THB. Villa 15 in 3D, price and ownership, and the sales team on WhatsApp.',
+      title: 'Prakai · Villa 7, a concept pool villa on Koh Samui',
+      desc: 'Villa 7 at Prakai, a GILD-TECH concept villa on Koh Samui: a private pool, 3 bedrooms, 280 m² built, from 11.9 M THB. The villa in 3D, price and ownership, and questions on WhatsApp.',
       lang_nav: 'Language',
-      hero_alt: 'Villa 15 at Naga Kiri, arriving over the palm trees of Lamai at blue hour',
-      hero_cap: 'Villa 15 · the gate', hero_cap_top: 'Villa 15 · from above',
+      hero_alt: 'Villa 7 at Prakai, arriving over the palm trees at blue hour',
+      hero_cap: 'Villa 7 · the gate', hero_cap_top: 'Villa 7 · from above',
       vid_pause: 'Pause the video', vid_play: 'Play the video', vid_replay: 'Replay the flight',
       dn_label: 'Blue hour or day', dn_blue: 'Blue hour', dn_day: 'Day',
       h1: 'Behind the gate, your own pool', h1_em: 'pool',
-      hero_name: 'Villa 15', hero_place: 'Lamai, Koh Samui',
-      st_bed: 'Bedrooms', st_built: 'Built', st_from: 'THB from', v_from: '7.5' + NB + 'M', st_beach: 'To the beach', v_beach3: '3' + NB + 'min',
+      hero_name: 'Villa 7', hero_place: 'Koh Samui',
+      st_bed: 'Bedrooms', st_built: 'Built', st_from: 'THB from', v_from: '11.9' + NB + 'M', st_beach: 'To the beach', v_beach3: '5' + NB + 'min',
       film: 'Film · 15 s', explore: 'Explore',
-      e01: '01 · Pick your villa', h01: 'Sixteen villas to choose from',
-      lede01: 'Tap a plot to see its size, its status and its price. Availability comes straight from the developer\'s sales team.',
-      empty01: 'The masterplan and live availability of the 16 villas are coming from the developer.',
+      e01: '01 · Pick your villa', h01: 'Eight villas to choose from',
+      lede01: 'Tap a plot to see its size, its status and its price.',
+      empty01: 'A private estate of 8 pool villas. The masterplan and live availability show here.',
       ask_avail: 'Ask which villas are available',
-      plan_alt: 'Masterplan of the 16 villas',
+      plan_alt: 'Masterplan of the 8 villas',
       lg_av: 'Available', lg_re: 'Reserved', lg_so: 'Sold',
       s_available: 'Available', s_reserved: 'Reserved', s_sold: 'Sold',
       pi_villa: 'Villa {n}', pi_plot: 'Plot', pi_price: 'Price', on_request: 'On request',
       pi_ask: 'Ask about villa {n}',
       plot_aria: 'Villa {n}, {s}, plot {m}, {p}',
-      e02: '02 · Villa 15 in 3D', h02: 'Step inside',
+      e02: '02 · Villa 7 in 3D', h02: 'Step inside',
       lede02: 'Fly over the roof, lift it, pick a room and look around inside.',
-      roof_1: '3 bedrooms', roof_2: '275' + NB + 'm² built', roof_3: 'Private pool, rooftop sala',
-      tour_alt: 'Villa 15 seen from above with the roof lifted, the rooms and the pool lit at night',
+      roof_1: '3 bedrooms', roof_2: '280' + NB + 'm² built', roof_3: 'Private pool, rooftop sala',
+      tour_alt: 'Villa 7 seen from above with the roof lifted, the rooms and the pool lit at night',
       tour_cta: 'Open the 3D tour', tour_direct: 'Open the tour on its own page',
-      t3d_label: '3D tour of villa 15', t3d_close: 'Close the 3D tour', t3d_loading: 'Loading the 3D tour',
+      t3d_label: '3D tour of villa 7', t3d_close: 'Close the 3D tour', t3d_loading: 'Loading the 3D tour',
       e03: '03 · The villa',
-      living_alt: 'Living room of villa 15', living_cap: 'Living room',
-      sp_bed: 'Bedrooms', sp_built: 'Built area', sp_plots: 'Plots', sp_out: 'Outside', sp_beach: 'Lamai beach',
-      v_plots: '400 to 500' + NB + 'm²', v_out: 'Private pool, rooftop sala', v_beach: '3 minutes',
-      gal_label: 'Photos of villa 15',
-      pool_alt: 'Pool terrace of villa 15', pool_cap: 'Pool terrace',
-      suite_alt: 'Master suite of villa 15', suite_cap: 'Master suite',
+      living_alt: 'Living room of villa 7', living_cap: 'Living room',
+      sp_bed: 'Bedrooms', sp_built: 'Built area', sp_plots: 'Plot', sp_out: 'Outside', sp_beach: 'Beach',
+      v_plots: '440' + NB + 'm²', v_out: 'Private pool, rooftop sala', v_beach: '5 minutes',
+      gal_label: 'Photos of villa 7',
+      pool_alt: 'Pool terrace of villa 7', pool_cap: 'Pool terrace',
+      suite_alt: 'Master suite of villa 7', suite_cap: 'Master suite',
       photo_open: 'View the whole photo', lb_close: 'Close the photos', lb_prev: 'Previous photo', lb_next: 'Next photo',
       e04: '04 · Price and ownership',
-      p_lease_v: '7.5' + NB + 'M', p_lease: 'THB · leasehold, from',
-      p_free_v: '11.5' + NB + 'M', p_free: 'THB · freehold, from',
-      t_lease: '<b>Leasehold:</b> 30-year lease for foreign buyers, renewal terms set in the contract.',
-      t_free: '<b>Freehold:</b> through a Thai company or a Thai national.',
-      t_inc: '<b>Included:</b> building permit, VAT, four air conditioners, salt pool system.',
-      t_exc: '<b>Not included:</b> kitchen and furniture. Furniture package 1.2&nbsp;M&nbsp;THB.',
-      t_res: '<b>Reservation:</b> 500,000&nbsp;THB, then payments by stage of construction.',
-      source: 'From the project\'s published sales listing, August 2026. Indicative, to be confirmed by the developer.',
-      e05: '05 · The developer',
-      logo_alt: 'Samui Paradise Group logo',
+      p_lease_v: '11.9' + NB + 'M', p_lease: 'THB · leasehold, from',
+      p_free_v: '13.4' + NB + 'M', p_free: 'THB · freehold, from',
+      t_lease: '<span class="tk">Leasehold</span> 30-year lease for foreign buyers, renewal terms set in the contract.',
+      t_free: '<span class="tk">Freehold</span> Through a Thai company or a Thai national.',
+      t_inc: '<span class="tk">Included</span> Building permit, air conditioning in every bedroom, saltwater pool system.',
+      t_exc: '<span class="tk">Not included</span> Furniture, offered as an optional package.',
+      t_res: '<span class="tk">Reservation</span> A 10% deposit holds the villa, the balance is paid by stage of construction.',
+      source: 'Indicative prices, set from new 3-bedroom pool villas listed on Koh Samui in 2026.',
+      e05: '05 · The project',
+      logo_alt: 'GILD-TECH logo',
+      dev_name: 'A GILD-TECH concept project', dev_sub: 'A private estate of 8 pool villas · Koh Samui',
+      honest: 'Concept project by GILD-TECH. Fictional villa, shown as an example.',
       contact_h: 'Ask about villa {n}',
-      contact_p: 'The sales team answers on WhatsApp and already knows which villa you looked at.',
-      wa_btn: 'WhatsApp the sales team',
-      foot: 'Artist\'s impressions made from the developer\'s 3D model. Naga Kiri · Lamai, Koh Samui.',
-      film_label: 'Naga Kiri film', film_close: 'Close the film',
+      contact_p: 'Ask on WhatsApp: your message already says which villa you looked at.',
+      wa_btn: 'Ask on WhatsApp',
+      foot: 'Artist\'s impressions made from a 3D model. Prakai · Koh Samui.',
+      film_label: 'Prakai film', film_close: 'Close the film',
       sec_home: 'home', sec_villas: 'villa selection', sec_tour: '3D tour', sec_villa: 'villa details', sec_price: 'price and ownership',
-      msg_villa: 'Hello, I\'m on the Naga Kiri page, looking at villa {n} (section: {s}). Could you tell me more?',
-      msg_avail: 'Hello, which Naga Kiri villas are still available? (section: villa selection)'
+      msg_villa: 'Hello, I\'m on the Prakai page, looking at villa {n} (section: {s}). Could you tell me more?',
+      msg_avail: 'Hello, which Prakai villas are still available? (section: villa selection)'
     },
     fr: {
-      title: 'Naga Kiri · Villa 15, villa avec piscine à Lamai, Koh Samui',
-      desc: 'La villa 15 de Naga Kiri, à Lamai, Koh Samui' + NB + ': piscine privée, 3 chambres, 275 m² construits, à partir de 7,5 M THB. La villa 15 en 3D, les prix, la propriété, et l\'équipe commerciale sur WhatsApp.',
+      title: 'Prakai · Villa 7, villa concept avec piscine à Koh Samui',
+      desc: 'La villa 7 de Prakai, villa concept GILD-TECH à Koh Samui' + NB + ': piscine privée, 3 chambres, 280 m² construits, à partir de 11,9 M THB. La villa en 3D, les prix, la propriété, et vos questions sur WhatsApp.',
       lang_nav: 'Langue',
-      hero_alt: 'La villa 15 de Naga Kiri, en arrivant au-dessus des cocotiers de Lamai, à l\'heure bleue',
-      hero_cap: 'Villa 15 · le portail', hero_cap_top: 'Villa 15 · vue du ciel',
+      hero_alt: 'La villa 7 de Prakai, en arrivant au-dessus des cocotiers, à l\'heure bleue',
+      hero_cap: 'Villa 7 · le portail', hero_cap_top: 'Villa 7 · vue du ciel',
       vid_pause: 'Mettre la vidéo en pause', vid_play: 'Lire la vidéo', vid_replay: 'Revoir le vol',
       dn_label: 'Heure bleue ou jour', dn_blue: 'Heure bleue', dn_day: 'Jour',
       h1: 'Passé la porte, votre piscine', h1_em: 'piscine',
-      hero_name: 'Villa 15', hero_place: 'Lamai, Koh Samui',
-      st_bed: 'Chambres', st_built: 'Construits', st_from: 'THB', v_from: 'Dès 7,5' + NB + 'M', st_beach: 'De la plage', v_beach3: '3' + NB + 'min',
+      hero_name: 'Villa 7', hero_place: 'Koh Samui',
+      st_bed: 'Chambres', st_built: 'Construits', st_from: 'THB', v_from: 'Dès 11,9' + NB + 'M', st_beach: 'De la plage', v_beach3: '5' + NB + 'min',
       film: 'Film · 15 s', explore: 'Explorer',
-      e01: '01 · Choisissez votre villa', h01: 'Seize villas au choix',
-      lede01: 'Touchez une parcelle pour voir sa surface, sa disponibilité et son prix. Les disponibilités viennent directement de l\'équipe commerciale du promoteur.',
-      empty01: 'Le plan de masse et les disponibilités en direct des 16 villas nous seront transmis par le promoteur.',
+      e01: '01 · Choisissez votre villa', h01: 'Huit villas au choix',
+      lede01: 'Touchez une parcelle pour voir sa surface, sa disponibilité et son prix.',
+      empty01: 'Un domaine privé de 8 villas avec piscine. Le plan de masse et les disponibilités en direct s\'affichent ici.',
       ask_avail: 'Demander les disponibilités',
-      plan_alt: 'Plan de masse des 16 villas',
+      plan_alt: 'Plan de masse des 8 villas',
       lg_av: 'Disponible', lg_re: 'Réservée', lg_so: 'Vendue',
       s_available: 'Disponible', s_reserved: 'Réservée', s_sold: 'Vendue',
       pi_villa: 'Villa {n}', pi_plot: 'Parcelle', pi_price: 'Prix', on_request: 'Sur demande',
       pi_ask: 'Se renseigner sur la villa {n}',
       plot_aria: 'Villa {n}, {s}, parcelle de {m}, {p}',
-      e02: '02 · La villa 15 en 3D', h02: 'Poussez la porte',
+      e02: '02 · La villa 7 en 3D', h02: 'Poussez la porte',
       lede02: 'Survolez le toit, levez-le, choisissez une pièce et regardez tout autour.',
-      roof_1: '3 chambres', roof_2: '275' + NB + 'm² construits', roof_3: 'Piscine privée, sala sur le toit',
-      tour_alt: 'La villa 15 vue du dessus, toit levé, avec les pièces et la piscine éclairées de nuit',
+      roof_1: '3 chambres', roof_2: '280' + NB + 'm² construits', roof_3: 'Piscine privée, sala sur le toit',
+      tour_alt: 'La villa 7 vue du dessus, toit levé, avec les pièces et la piscine éclairées de nuit',
       tour_cta: 'Ouvrir la visite 3D', tour_direct: 'Ouvrir la visite dans sa propre page',
-      t3d_label: 'Visite 3D de la villa 15', t3d_close: 'Fermer la visite 3D', t3d_loading: 'Chargement de la visite 3D',
+      t3d_label: 'Visite 3D de la villa 7', t3d_close: 'Fermer la visite 3D', t3d_loading: 'Chargement de la visite 3D',
       e03: '03 · La villa',
-      living_alt: 'Le séjour de la villa 15', living_cap: 'Séjour',
-      sp_bed: 'Chambres', sp_built: 'Surface construite', sp_plots: 'Parcelles', sp_out: 'Extérieur', sp_beach: 'Plage de Lamai',
-      v_plots: '400 à 500' + NB + 'm²', v_out: 'Piscine privée, sala sur le toit', v_beach: '3 minutes',
-      gal_label: 'Photos de la villa 15',
-      pool_alt: 'La terrasse de la piscine de la villa 15', pool_cap: 'Terrasse de la piscine',
-      suite_alt: 'La suite parentale de la villa 15', suite_cap: 'Suite parentale',
+      living_alt: 'Le séjour de la villa 7', living_cap: 'Séjour',
+      sp_bed: 'Chambres', sp_built: 'Surface construite', sp_plots: 'Parcelle', sp_out: 'Extérieur', sp_beach: 'Plage',
+      v_plots: '440' + NB + 'm²', v_out: 'Piscine privée, sala sur le toit', v_beach: '5 minutes',
+      gal_label: 'Photos de la villa 7',
+      pool_alt: 'La terrasse de la piscine de la villa 7', pool_cap: 'Terrasse de la piscine',
+      suite_alt: 'La suite parentale de la villa 7', suite_cap: 'Suite parentale',
       photo_open: 'Voir la photo entière', lb_close: 'Fermer les photos', lb_prev: 'Photo précédente', lb_next: 'Photo suivante',
       e04: '04 · Prix et propriété',
-      p_lease_v: '7,5' + NB + 'M', p_lease: 'THB · bail, à partir de',
-      p_free_v: '11,5' + NB + 'M', p_free: 'THB · pleine propriété, à partir de',
-      t_lease: '<b>Bail (leasehold)&nbsp;:</b> bail de 30 ans pour les acheteurs étrangers, conditions de renouvellement fixées dans le contrat.',
-      t_free: '<b>Pleine propriété (freehold)&nbsp;:</b> via une société thaïlandaise ou un ressortissant thaïlandais.',
-      t_inc: '<b>Inclus&nbsp;:</b> permis de construire, TVA, quatre climatiseurs, traitement de la piscine au sel.',
-      t_exc: '<b>Non inclus&nbsp;:</b> cuisine et mobilier. Pack mobilier&nbsp;: 1,2&nbsp;M&nbsp;THB.',
-      t_res: '<b>Réservation&nbsp;:</b> 500&#8239;000&nbsp;THB, puis paiements échelonnés selon l\'avancement du chantier.',
-      source: 'D\'après l\'annonce de vente publiée pour le programme, août 2026. Indicatif, à confirmer par le promoteur.',
-      e05: '05 · Le promoteur',
-      logo_alt: 'Logo de Samui Paradise Group',
+      p_lease_v: '11,9' + NB + 'M', p_lease: 'THB · bail, à partir de',
+      p_free_v: '13,4' + NB + 'M', p_free: 'THB · pleine propriété, à partir de',
+      t_lease: '<span class="tk">Bail (leasehold)</span> Bail de 30 ans pour les acheteurs étrangers, conditions de renouvellement fixées dans le contrat.',
+      t_free: '<span class="tk">Pleine propriété (freehold)</span> Via une société thaïlandaise ou un ressortissant thaïlandais.',
+      t_inc: '<span class="tk">Inclus</span> Permis de construire, climatisation dans chaque chambre, piscine au sel.',
+      t_exc: '<span class="tk">Non inclus</span> Le mobilier, proposé en option.',
+      t_res: '<span class="tk">Réservation</span> Un acompte de 10&#8239;% réserve la villa, le solde est payé par étapes selon l\'avancement du chantier.',
+      source: 'Prix indicatifs, établis d\'après les villas neuves de 3 chambres avec piscine annoncées à Koh Samui en 2026.',
+      e05: '05 · Le projet',
+      logo_alt: 'Logo GILD-TECH',
+      dev_name: 'Un projet concept GILD-TECH', dev_sub: 'Un domaine privé de 8 villas avec piscine · Koh Samui',
+      honest: 'Projet concept GILD-TECH. Villa fictive, présentée à titre d\'exemple.',
       contact_h: 'La villa {n} vous intéresse' + NN + '?',
-      contact_p: 'L\'équipe commerciale vous répond sur WhatsApp et sait déjà quelle villa vous avez regardée.',
+      contact_p: 'Écrivez sur WhatsApp' + NB + ': votre message précise déjà quelle villa vous avez regardée.',
       wa_btn: 'Écrire sur WhatsApp',
-      foot: 'Images de synthèse réalisées à partir de la maquette 3D du promoteur. Naga Kiri · Lamai, Koh Samui.',
-      film_label: 'Film Naga Kiri', film_close: 'Fermer le film',
+      foot: 'Images de synthèse réalisées à partir d\'une maquette 3D. Prakai · Koh Samui.',
+      film_label: 'Film Prakai', film_close: 'Fermer le film',
       sec_home: 'accueil', sec_villas: 'choix de la villa', sec_tour: 'visite 3D', sec_villa: 'détails de la villa', sec_price: 'prix et propriété',
-      msg_villa: 'Bonjour, je suis sur la page Naga Kiri et je regarde la villa {n} (rubrique' + NB + ': {s}). Pouvez-vous m\'en dire plus' + NB + '?',
-      msg_avail: 'Bonjour, quelles villas de Naga Kiri sont encore disponibles' + NB + '? (rubrique' + NB + ': choix de la villa)'
+      msg_villa: 'Bonjour, je suis sur la page Prakai et je regarde la villa {n} (rubrique' + NB + ': {s}). Pouvez-vous m\'en dire plus' + NB + '?',
+      msg_avail: 'Bonjour, quelles villas de Prakai sont encore disponibles' + NB + '? (rubrique' + NB + ': choix de la villa)'
     }
   };
 
-  var S = { lang: 'en', villa: 15, section: 'home', wa: '447378992318', plots: [], selected: null };
+  var S = { lang: 'en', villa: 7, section: 'home', wa: '447378992318', plots: [], selected: null };
 
   function qs(s, r) { return (r || D).querySelector(s); }
   function qsa(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
@@ -316,7 +320,7 @@
     if (img.complete && img.currentSrc && !img.naturalWidth) img.closest('.room').hidden = true;
   });
 
-  /* ---------- home: a drone flight over Lamai that lands in front of the gate ---------- */
+  /* ---------- home: a drone flight over the island that lands in front of the gate ---------- */
   // media/hero-v2.mp4 (phone) and media/hero-h3.mp4 (wide screens) play once (7 s, 4.5 s): view from the air, cross-fade, landing on the gate.
   // The still underneath is the film's first frame; once it has played (or with reduced motion) it is the landing.
   var hero = qs('#top'), heroVid = qs('.hero-vid'), heroImg = qs('.hero-still'), heroCap = qs('.hero-cap'), heroBtn = qs('.vid-toggle');
@@ -601,9 +605,9 @@
   function tourLang() {   // the tour speaks the page's language
     var w = tourWin();
     try {
-      if (!w || !w.__naga || w.document.readyState === 'loading' || w.__naga.lang === S.lang) return;
+      if (!w || !w.__villa || w.document.readyState === 'loading' || w.__villa.lang === S.lang) return;
       var b = w.matchMedia('(orientation:portrait) and (pointer:coarse)').matches && w.document.querySelector('.vlang button[data-ml="' + S.lang + '"]');
-      if (b) b.click(); else w.__naga.setLang(S.lang);
+      if (b) b.click(); else w.__villa.setLang(S.lang);
     } catch (e) {}
   }
   function tourHook() {
@@ -613,13 +617,13 @@
       if (!frame || tries > 300) return clearInterval(iv);
       try {
         if (w !== frame.contentWindow) w = frame.contentWindow;
-        if (!w.__naga || w.document.readyState === 'loading') return;
+        if (!w.__villa || w.document.readyState === 'loading') return;
         clearInterval(iv);
         tourLang();
         // Escape: what is open inside the tour closes first (a photo, a card, the sheet), then the tour itself
         w.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
-          var N = w.__naga, sh = w.document.getElementById('vsheet');
+          var N = w.__villa, sh = w.document.getElementById('vsheet');
           if ((N && N.M && N.M.open) || (N && N.panel) || (sh && !sh.hidden && !sh.classList.contains('off'))) return;
           e.preventDefault(); e.stopImmediatePropagation();
           tourClose();
