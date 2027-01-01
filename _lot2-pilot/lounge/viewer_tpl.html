@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Villa 15, séjour à 360°</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0d11;overflow:hidden;color:#f3f6fa;font:500 14px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.bar{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,14,19,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.bar button{all:unset;box-sizing:border-box;min-width:112px;height:44px;text-align:center;border-radius:999px;cursor:pointer;font-weight:600}
+.bar button[aria-pressed=true]{background:#fff;color:#0c0d11}
+.bar button:focus-visible{box-shadow:0 0 0 2px #fff}
+h1{position:fixed;left:20px;top:calc(18px + env(safe-area-inset-top,0px));margin:0;font-size:17px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none}
+#msg{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Vue à 360° du séjour. Glissez, ou utilisez les flèches gauche et droite."></canvas>
+<h1>Séjour et salle à manger</h1>
+<div class="bar"><button id="day" aria-pressed="true">Jour</button><button id="blue" aria-pressed="false">Heure bleue</button></div>
+<div id="msg">Chargement…</div>
+<script>
+const SRC=/*SRC*/{};
+const c=document.getElementById('c'),msg=document.getElementById('msg'),gl=c.getContext('webgl',{antialias:false,alpha:false});
+const q=new URLSearchParams(location.search),TAU=Math.PI*2;
+let yaw=(+(q.get('yaw')||0))*Math.PI/180,v=0,drag=null,mode=q.get('m')==='blue'?'blue':'day',tex={},size={},dirty=true,prog;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+function init(){prog=gl.createProgram();
+ gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+ // deux demi-images : chacune porte quelques pixels de l'autre, donc aucune ligne au raccord
+ gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D a,b;uniform vec2 res,tv;uniform float yaw,tm,pad;void main(){vec2 n=gl_FragCoord.xy/res*2.-1.;float x=n.x*tv.x,y=n.y*tv.y;float u=fract((yaw+atan(x))/6.28318530718+.5)*2.;float t=.5-y/sqrt(1.+x*x)/(2.*tm);float k=step(1.,u);u=(u-k)*(1.-2.*pad)+pad;vec3 A=texture2D(a,vec2(u,t)).rgb,B=texture2D(b,vec2(u,t)).rgb;gl_FragColor=vec4(mix(A,B,k),1.);}'));
+ gl.linkProgram(prog);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const l=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)}
+function up(im){const M=gl.getParameter(gl.MAX_TEXTURE_SIZE);let s=im;if(im.naturalWidth>M){s=document.createElement('canvas');s.width=M;s.height=Math.round(im.naturalHeight*M/im.naturalWidth);s.getContext('2d').drawImage(im,0,0,s.width,s.height)}
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);
+ for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);return t}
+const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function use(m){mode=m;for(const k of['day','blue'])document.getElementById(k).setAttribute('aria-pressed',k===m);
+ if(!tex[m]){msg.textContent='Chargement…';try{const im=await Promise.all(SRC[m].map(load));tex[m]=im.map(up);size[m]=im[0]}catch(e){msg.textContent='Image indisponible, rechargez la page.';return}}
+ msg.textContent='';dirty=true}
+function lens(){const asp=c.width/c.height,tv=Math.min(.74,.66/Math.pow(asp,.35));return[tv*asp,tv]}
+function draw(){const T=tex[mode];if(!T)return;gl.viewport(0,0,c.width,c.height);const L=lens(),U=n=>gl.getUniformLocation(prog,n),s=size[mode],pad=8/s.naturalWidth;
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T[0]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,T[1]);gl.uniform1i(U('a'),0);gl.uniform1i(U('b'),1);
+ gl.uniform2f(U('res'),c.width,c.height);gl.uniform2f(U('tv'),L[0],L[1]);gl.uniform1f(U('yaw'),yaw);gl.uniform1f(U('pad'),pad);gl.uniform1f(U('tm'),.7854);gl.drawArrays(gl.TRIANGLES,0,3)}
+function fit(){const d=Math.min(devicePixelRatio||1,3);c.width=innerWidth*d;c.height=innerHeight*d;dirty=true}
+const per=()=>2*Math.atan(lens()[0])/innerWidth;
+c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,t:e.timeStamp};v=0});
+c.addEventListener('pointermove',e=>{if(!drag)return;const d=(drag.x-e.clientX)*per(),dt=Math.max(1,e.timeStamp-drag.t);yaw+=d;v=.7*v+.3*d/dt*16;drag={x:e.clientX,t:e.timeStamp};dirty=true});
+for(const k of['pointerup','pointercancel'])c.addEventListener(k,e=>{if(drag&&e.timeStamp-drag.t>80)v=0;drag=null});
+addEventListener('keydown',e=>{const k={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(k){yaw+=k;dirty=true}});
+for(const k of['day','blue'])document.getElementById(k).onclick=()=>use(k);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(){if(!drag&&Math.abs(v)>1e-5){if(calm)v=0;yaw+=v;v*=.94;dirty=true}yaw=(yaw+TAU)%TAU;if(dirty&&prog){dirty=false;draw()}requestAnimationFrame(loop)})();
+addEventListener('resize',fit);
+if(!gl)msg.textContent='Ce navigateur ne peut pas afficher la vue 360.';else{init();fit();use(mode)}
+</script></body></html>
