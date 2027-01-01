@@ -20,7 +20,7 @@
   /* one family: --display is the condensed role (titles, capitals), --sans the normal width (text, labels, figures) */
   --display:"Archivo Variable","Archivo","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
   --sans:"Archivo Variable","Archivo",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --cond:72%;
+  --cond:72%;--dw:460;--dls:.03em;   /* display: condensed, regular-to-book weight, open tracking */
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bk);-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -42,8 +42,10 @@ h1,h2,p,figure,dl,dd,ul{margin:0}
 em,i{font-style:normal}
 .eyebrow{font-size:11.5px;font-weight:500;letter-spacing:.14em;line-height:1.5;color:var(--tx2);text-transform:uppercase}
 /* display: condensed capitals, tight lines, lining figures */
-.h1,.h2,.room-name,.roof-lines li,.pi-name,.dev-name,.prices b{font-family:var(--display);font-stretch:var(--cond);font-weight:620;text-transform:uppercase;letter-spacing:.005em;font-variant-numeric:lining-nums;font-synthesis:none;word-spacing:.1em}
-.h2{font-size:31px;line-height:.98;letter-spacing:.008em;text-wrap:balance}
+.h1,.h2,.room-name,.roof-lines li,.pi-name,.dev-name{font-family:var(--display);font-stretch:var(--cond);font-weight:var(--dw);text-transform:uppercase;letter-spacing:var(--dls);font-variant-numeric:lining-nums;font-synthesis:none;word-spacing:.1em}
+/* figures: one way everywhere (hero stats, prices, cotes, specs): normal width, weight 500, lining tabular figures, no tracking */
+.stat dd,.cote-v,.prices b,.specs dd{font-family:var(--sans);font-stretch:100%;font-weight:500;letter-spacing:0;word-spacing:normal;text-transform:none;font-variant-numeric:lining-nums tabular-nums;font-synthesis:none}
+.h2{font-size:29px;line-height:1.02;text-wrap:balance}
 .lede{font-size:16px;line-height:1.6;color:var(--lede);text-wrap:pretty}
 
 /* header, laid over the film */
@@ -83,16 +85,16 @@ em,i{font-style:normal}
 .hero-media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,13,11,.72) 0,rgba(14,13,11,.3) 9%,rgba(14,13,11,0) 17%,rgba(14,13,11,0) 36%,rgba(14,13,11,.62) 58%,rgba(14,13,11,.9) 78%,#0E0D0B 100%)}
 .day{z-index:1;clip-path:inset(0 calc(100% - var(--x,0%)) 0 0)}
 .day-line{position:absolute;top:0;bottom:0;left:var(--x,0%);z-index:2;width:1px;background:var(--tx);pointer-events:none}
-/* the cover: masthead and place, then the title very large in condensed capitals with one word in a thin weight, the figures and the button in small */
+/* the cover: masthead and place, then the title large in condensed capitals, one weight across the line (the last word in the secondary tone), the figures and the button in small */
 .hero-body{position:relative;z-index:3;padding:0 var(--pad) calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}.hero-kicker{position:relative;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-shadow:0 1px 14px rgba(14,13,11,.55)}
 /* soft shade under the masthead only, tied to it rather than to the screen height: AA on short phones and on any frame */
 .hero-kicker::before{content:"";position:absolute;z-index:-1;left:-140px;right:-150px;top:-80px;bottom:-70px;pointer-events:none;background:radial-gradient(closest-side,rgba(14,13,11,.5),rgba(14,13,11,.46) 50%,rgba(14,13,11,.2) 80%,rgba(14,13,11,0))}
 .hk-name{font-size:12.5px;font-weight:600;letter-spacing:.3em;line-height:1.2;text-transform:uppercase;color:var(--tx);white-space:nowrap}
 .hk-place{font-size:13px;font-weight:400;letter-spacing:.02em;line-height:1.3;color:var(--tx)}
-.h1{font-size:clamp(34px,10.6vw,46px);line-height:.96;letter-spacing:.005em;text-wrap:balance;color:var(--tx)}
-.hero .h1{margin-top:18px;font-size:clamp(40px,14.2vw,80px);line-height:.94;letter-spacing:.004em;font-weight:640}
-/* the one quiet word: same family and width, thin weight, no italic */
-.hero .h1 em{font-style:normal;font-weight:300;letter-spacing:.012em}
+.h1{font-size:clamp(32px,9.8vw,42px);line-height:1;text-wrap:balance;color:var(--tx)}
+.hero .h1{margin-top:18px;font-size:clamp(38px,12.4vw,72px);line-height:.98}
+/* the one quiet word: same family, width and weight as the rest of the line, only the secondary tone */
+.hero .h1 em{font-style:normal;color:var(--tx2)}
 .hero .rw>span{transition-duration:1.05s}
 /* optical edge: the B (EN) and the P (FR) that open the first line sit .06em in; pull them to the masthead's edge, same shift in the curtain */
 .hero .h1::first-letter{margin-left:-.05em}
@@ -101,8 +103,8 @@ em,i{font-style:normal}
 .hero-side{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stats stats" "cote cote" "cta ctrl";column-gap:16px;row-gap:14px;align-items:center}
 .stats{grid-area:stats;display:flex;column-gap:28px;padding-top:12px;border-top:1px solid var(--line)}
 .stat{flex:0 1 auto;min-width:0;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:1px}
-.stat dd{font-size:15px;font-weight:500;line-height:1.35;letter-spacing:0;white-space:nowrap;color:var(--tx);font-variant-numeric:lining-nums tabular-nums}
-.stat dt{font-size:11.5px;font-weight:400;letter-spacing:.02em;line-height:1.35;color:var(--tx2)}
+.stat dd{font-size:15px;line-height:1.35;white-space:nowrap;color:var(--tx)}
+.stat dt{font-size:11.5px;font-weight:400;letter-spacing:.02em;line-height:1.35;color:var(--tx)}
 @media (max-width:379px){.stats{column-gap:20px}}   /* four figures on one line on small phones */
 /* a dimension line, as on a drawing: a thin rule in the line colour, a tick at each end, the measure at its centre.
    Only real figures of the page: the plots (hero) and the built area (price). */
@@ -111,7 +113,7 @@ em,i{font-style:normal}
 .cote::before{border-left:1px solid var(--line2)}
 .cote::after{border-right:1px solid var(--line2)}
 .cote-k{font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-.cote-v{margin-left:.5em;font-size:12.5px;font-weight:500;color:var(--tx);font-variant-numeric:lining-nums tabular-nums}
+.cote-v{margin-left:.5em;font-size:12.5px;color:var(--tx)}
 .hero .cote{grid-area:cote;padding:2px 0}
 .light .cote{color:var(--g1)}
 .light .cote::before,.light .cote::after{border-color:var(--g2);background-image:linear-gradient(var(--g2),var(--g2))}
@@ -174,14 +176,14 @@ em,i{font-style:normal}
 .sw-so{background:var(--sold)}
 .plot-info{display:flex;flex-direction:column;gap:var(--gap);scroll-margin-bottom:96px}
 .pi-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.pi-name{font-size:30px;line-height:1;letter-spacing:.008em}
+.pi-name{font-size:28px;line-height:1}
 .pi-status{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
 
 /* spec rows */
 .specs{display:flex;flex-direction:column;border-top:1px solid var(--tx)}
 .specs>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
 .specs dt{color:var(--tx2);flex:none}
-.specs dd{font-weight:400;text-align:right;color:var(--tx);font-variant-numeric:lining-nums tabular-nums}
+.specs dd{text-align:right;color:var(--tx)}
 
 /* ---------- 02 · the roof lifts as you scroll ---------- */
 .roof{position:relative;background:var(--bk);color:var(--tx)}
@@ -206,7 +208,7 @@ em,i{font-style:normal}
 .roof-foot{display:contents}
 .roof-cta{margin-top:auto}
 .roof-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.roof-lines li{overflow:hidden;padding:.2em 0 .16em;margin:-.2em 0 -.16em;font-size:clamp(25px,7vw,29px);line-height:1;letter-spacing:.01em;text-transform:none;text-shadow:0 1px 2px rgba(14,13,11,.4),0 0 12px rgba(14,13,11,.5)}
+.roof-lines li{overflow:hidden;padding:.2em 0 .16em;margin:-.2em 0 -.16em;font-size:clamp(23px,6.5vw,27px);line-height:1.04;letter-spacing:.012em;text-transform:none;text-shadow:0 1px 2px rgba(14,13,11,.4),0 0 12px rgba(14,13,11,.5)}
 .roof-lines li>span{display:inline-block;text-wrap:balance}
 .roof-cta{display:flex;flex-direction:column;gap:12px}
 .tour-direct{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-size:14px;line-height:1.3;color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -233,7 +235,7 @@ em,i{font-style:normal}
 .room-open:focus-visible::after{outline:2px solid var(--tx);outline-offset:3px}
 .room-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(28px + var(--bar) + env(safe-area-inset-bottom));z-index:4;pointer-events:none;display:flex;flex-direction:column;gap:10px}
 .room-n{font-size:11.5px;font-weight:500;letter-spacing:.14em;color:var(--tx);font-variant-numeric:lining-nums tabular-nums}
-.room-name{display:block;font-size:clamp(38px,12vw,140px);line-height:.94;letter-spacing:.005em;text-wrap:balance;color:var(--tx)}
+.room-name{display:block;font-size:clamp(34px,10.6vw,120px);line-height:.98;text-wrap:balance;color:var(--tx)}
 .room .daynight{position:absolute;z-index:5;left:var(--pad);top:calc(16px + env(safe-area-inset-top))}
 .rooms-tail{height:30vh;height:30svh}
 
@@ -244,9 +246,9 @@ em,i{font-style:normal}
 .prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .prices>div{display:flex;flex-direction:column;gap:4px;padding:0 12px 14px 0}
 .prices>div+div{padding:0 0 14px 14px;border-left:1px solid var(--rule)}
-.prices b{font-size:40px;line-height:1;letter-spacing:.005em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
-.prices span{font-size:12.5px;line-height:1.45;color:var(--g1);text-wrap:balance}
-.terms{display:flex;flex-direction:column;gap:12px;font-size:14.5px;line-height:1.6;color:var(--body)}
+.prices b{font-size:34px;line-height:1.05;white-space:nowrap}
+.prices span{font-size:12.5px;line-height:1.5;letter-spacing:0;word-spacing:normal;color:var(--g1);text-wrap:balance}
+.terms{display:flex;flex-direction:column;gap:12px;font-size:14.5px;line-height:1.65;letter-spacing:0;word-spacing:normal;color:var(--body)}
 .terms b{color:var(--ink);font-weight:600}
 .source{font-size:11.5px;line-height:1.55;color:var(--g2)}
 .sec.dev{padding:40px var(--pad) 56px;border-top:1px solid var(--rule);margin:0 var(--pad);padding-left:0;padding-right:0}
@@ -254,12 +256,12 @@ em,i{font-style:normal}
 .dev-logo{width:72px;height:72px;flex:none}
 .dev-logo img{width:100%;height:100%;object-fit:contain}
 .dev-txt{display:flex;flex-direction:column;gap:2px}
-.dev-name{font-size:26px;line-height:1;letter-spacing:.01em}
+.dev-name{font-size:24px;line-height:1}
 .dev-sub{font-size:13px;color:var(--g1)}
 
 /* contact + footer */
 .contact .sec{padding:56px var(--pad) 0;--gap:14px}
-.contact .h2{font-size:36px}
+.contact .h2{font-size:33px}
 .btn-wa{min-height:56px;font-size:12.5px;letter-spacing:.12em}
 .contact .btn-wa{flex:none;margin-top:6px}
 .foot{padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom))}
@@ -335,8 +337,9 @@ em,i{font-style:normal}
   .hero-body{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad) 36px}
   .hk-name{font-size:13px;letter-spacing:.32em}
   .hk-place{font-size:14px}
-  .hero .h1{margin-top:22px;font-size:clamp(64px,7.6vw,124px);line-height:.92;letter-spacing:.002em}
-  .hero-side{margin-top:34px;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"stats cta ctrl" "cote cote cote";column-gap:56px;padding-top:18px;border-top:1px solid var(--line)}
+  .hero .h1{margin-top:22px;max-width:11em;font-size:clamp(58px,6.5vw,108px);line-height:.96}   /* two lines in EN and FR, not a banner */
+  /* the band: rule, figures and button, then the cote on its own with 36px of air above it */
+  .hero-side{margin-top:34px;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"stats cta ctrl" "cote cote cote";column-gap:56px;row-gap:36px;padding-top:20px;border-top:1px solid var(--line)}
   .stats{column-gap:44px;padding-top:0;border-top:0}
   .stat dd{font-size:16.5px}
   .stat dt{font-size:12.5px}
@@ -348,7 +351,7 @@ em,i{font-style:normal}
   #villas{padding-top:128px;padding-bottom:128px}
   .sec-head{--gap:18px;padding-top:20px;border-top:1px solid var(--tx)}
   .sec-body{padding-top:20px;border-top:1px solid var(--tx)}
-  .h2{font-size:clamp(38px,3.4vw,54px);line-height:.96}
+  .h2{font-size:clamp(36px,3.1vw,50px);line-height:1}
   .lede{font-size:17px;max-width:38ch}
   .lede-lg{font-size:clamp(24px,2vw,30px);line-height:1.3;max-width:28ch}
   .plan-empty{gap:28px}
@@ -363,7 +366,7 @@ em,i{font-style:normal}
   .roof-txt{justify-content:space-between;gap:24px}
   .roof-foot{display:flex;flex-direction:column;gap:22px;max-width:min(560px,40vw)}
   .roof-cta{margin-top:0}
-  .roof-lines li{font-size:clamp(32px,2.9vw,44px)}
+  .roof-lines li{font-size:clamp(30px,2.6vw,40px)}
   .roof-cta .lede{max-width:40ch}
   .roof-stage::before{display:none}
   .roof-stage::after{background:linear-gradient(90deg,rgba(14,13,11,.9) 0,rgba(14,13,11,.8) 26%,rgba(14,13,11,.45) 42%,rgba(14,13,11,0) 60%),linear-gradient(180deg,rgba(14,13,11,.66) 0,rgba(14,13,11,0) 24%,rgba(14,13,11,0) 60%,rgba(14,13,11,.6) 100%)}
@@ -373,7 +376,7 @@ em,i{font-style:normal}
   .villa-intro .specs{border-top:0}
   .room-cap{left:0;right:0;max-width:1440px;margin:0 auto;padding:0 var(--pad);bottom:56px;gap:14px}
   .room-n{font-size:11.5px}
-  .room-name{font-size:clamp(64px,6.8vw,120px);line-height:.92;max-width:7.6em}
+  .room-name{font-size:clamp(58px,6vw,104px);line-height:.96;max-width:7.6em}
   .room-open::after{top:auto;bottom:56px;right:var(--pad)}
   .room .daynight{left:auto;right:calc(var(--pad) + 60px);top:auto;bottom:56px}
   .rooms-tail{height:40vh}
@@ -382,18 +385,18 @@ em,i{font-style:normal}
   .price .sec-head,.price .sec-body{border-top-color:var(--ink)}
   .prices>div{padding:0 24px 8px 0}
   .prices>div+div{padding:0 0 8px 28px}
-  .prices b{font-size:clamp(54px,4.8vw,76px)}
+  .prices b{font-size:clamp(46px,4vw,60px)}
   .prices span{font-size:13.5px}
-  .terms{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;font-size:15.5px}
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;font-size:15.5px;line-height:1.65}
   .source{font-size:12px}
   .sec.dev{margin:0 auto;padding:0 var(--pad) 112px;border-top:0}
   .dev .sec-head,.dev .sec-body{border-top-color:var(--ink)}
-  .dev-name{font-size:32px}
+  .dev-name{font-size:30px}
   .dev-sub{font-size:14px}
 
   .contact .sec{padding:128px var(--pad) 0}
   .contact .sec-head,.contact .sec-body{border-top:0;padding-top:0}
-  .contact .h2{font-size:clamp(40px,3.8vw,58px)}   /* "la villa 15 / vous intéresse ?" holds on two lines in the left column */
+  .contact .h2{font-size:clamp(38px,3.5vw,54px)}   /* "la villa 15 / vous intéresse ?" holds on two lines in the left column */
   .contact .btn-wa{align-self:flex-start;min-width:360px;padding:0 28px}
   .foot{max-width:1440px;margin:0 auto;padding:64px var(--pad) 40px}
   .foot p{font-size:12px}
