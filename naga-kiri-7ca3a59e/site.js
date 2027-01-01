@@ -130,7 +130,7 @@
     }
   };
 
-  var S = { lang: 'en', villa: 15, section: 'home', wa: '61413330087', plots: [], selected: null };
+  var S = { lang: 'en', villa: 15, section: 'home', wa: '447378992318', plots: [], selected: null };
 
   function qs(s, r) { return (r || D).querySelector(s); }
   function qsa(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }

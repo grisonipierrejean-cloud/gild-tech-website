@@ -556,7 +556,7 @@
 
   // ------------------------------------------------------------------ buttons, pins, rows
   // the «ask» button: the WhatsApp of the person who answers buyers (empty = the buttons are hidden)
-  const WA_NUMBER = HOME ? '33699080539' : '61413330087';
+  const WA_NUMBER = HOME ? '33699080539' : '447378992318';
   const WA = () => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(HOME ? L2('Hello, I have just seen the Naga Kiri 3D tour on gild-tech.com and I would like the same for my project.', 'Bonjour, je viens de voir la visite 3D de Naga Kiri sur gild-tech.com et j’aimerais la même pour mon projet.') : L2('Hello, I saw Naga Kiri Villa 15 in 3D and would like to know more.', 'Bonjour, j’ai vu la villa 15 de Naga Kiri en 3D et j’aimerais en savoir plus.'));
   if (!WA_NUMBER) { const st = document.createElement('style'); st.textContent = '[data-book],[data-act=book]{display:none!important}'; document.head.appendChild(st); }
   function setLang(l) { if (l === LANG) return; LANG = l; stats(); ui(stop); if (panel && panel.mode === 'room') openPanel(panel.key); else if (panel && panel.mode === 'info') openInfo(); else if (panel) openList(); }
