@@ -7,16 +7,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Naga Kiri · Villa 15 · Lamai, Koh Samui</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../naga-kiri-7ca3a59e/fonts/archivo-latin-wdth-normal.woff2" crossorigin>
 <meta name="description" content="Naga Kiri Villa 15 in Lamai, Koh Samui, in interactive 3D: fly over the roof, lift it, pick a room and look around inside.">
 
 
 <style>
-:root{--ml:clamp(22px,3.2vw,64px);--tx:243,246,250;--glass:rgba(10,12,17,.56);--line:rgba(255,255,255,.22);--fs:13px}
+/* type: one family, Archivo (variable, width and weight), SIL OFL 1.1, self-hosted with the programme site (../naga-kiri-7ca3a59e/fonts/, licence OFL-archivo.txt).
+   Titles in condensed capitals, text and labels at normal width. No italic, no serif. latin-ext first, latin last: EN and FR load one file. */
+@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
+  src:url(../naga-kiri-7ca3a59e/fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations"),url(../naga-kiri-7ca3a59e/fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");
+  unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+18F,U+192,U+19D,U+1A0-1A1,U+1AF-1B0,U+1C4-1DC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+272,U+2B9-2BA,U+2BC,U+2C7,U+2C9,U+2DD,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323,U+326-328,U+1E24-1E25,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+2113}
+@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
+  src:url(../naga-kiri-7ca3a59e/fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations"),url(../naga-kiri-7ca3a59e/fonts/archivo-latin-wdth-normal.woff2) format("woff2");
+  unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+2010-2011,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF}
+:root{--ml:clamp(22px,3.2vw,64px);--tx:243,246,250;--glass:rgba(10,12,17,.56);--line:rgba(255,255,255,.22);--fs:13px;
+  --display:"Archivo Variable","Archivo","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --sans:"Archivo Variable","Archivo",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--cond:72%}
+em,i{font-style:normal}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;color:rgb(var(--tx));font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:rgb(var(--tx));font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button{all:unset;cursor:pointer;box-sizing:border-box}
 #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
 body.hot #c{cursor:pointer}
@@ -170,8 +180,8 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .veil{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:#07080a;transition:opacity .7s ease,visibility 0s linear .7s}
 .veil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(6px);transform:scale(1.04)}
 .veil div{position:relative;text-align:center}
-.veil b{display:block;font-weight:600;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.01em}
-.veil small{display:block;margin-top:14px;font-weight:500;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(var(--tx),.78)}
+.veil b{display:block;font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:640;font-size:clamp(30px,3.4vw,52px);line-height:1;letter-spacing:.01em}
+.veil small{display:block;margin-top:14px;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(var(--tx),.78)}
 .veil.gone{opacity:0;visibility:hidden;pointer-events:none}
 .veil .err{display:none;margin-top:18px}.veil.fail .err{display:block}
 .veil .err button{padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);font-weight:600;font-size:13px}
@@ -180,7 +190,7 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .mob{display:none}
 /* phone held upright: a page that scrolls, the look-around opens full screen */
 @media (orientation:portrait) and (pointer:coarse){
-  .mob{display:block;position:fixed;inset:0;z-index:15;overflow:hidden;background:#0B1016;color:#F3EEE6;font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.5}
+  .mob{display:block;position:fixed;inset:0;z-index:15;overflow:hidden;background:#0B1016;color:#F3EEE6;font-family:var(--sans);font-size:15px;line-height:1.5}
   body>.ui,body>.tip,#note,.tabs,.veil{display:none!important}
   body{overflow:hidden}
   .modal{background:#000}
@@ -191,13 +201,13 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
   .modal .x{top:calc(env(safe-area-inset-top,0px) + 14px);right:16px}
   .hint{bottom:22px;height:40px;font-size:13px;padding:0 18px}
   .strip{flex-direction:column;align-items:stretch;gap:14px;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px))}
-  .strip .nm{gap:6px;flex-direction:column;align-items:flex-start}.strip .nm b{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500}.strip .nm span{font-size:14px}
+  .strip .nm{gap:6px;flex-direction:column;align-items:flex-start}.strip .nm b{font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-size:30px;font-weight:620;line-height:1}.strip .nm span{font-size:14px}
   .strip .pill{height:50px;font-size:15px;text-transform:none;letter-spacing:0;background:#F2EDE4;color:#0D141C;box-shadow:none}
   .comp span{letter-spacing:0}
 }
 .mob *{box-sizing:border-box}
 .mob button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mob .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.mob .serif{font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:620;letter-spacing:.005em}
 .stage{position:absolute;inset:0;overflow:hidden;background:#0B1016;touch-action:none}
 .stage .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
 .stage video{opacity:0}
@@ -212,12 +222,12 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .segs i::after{content:"";position:absolute;inset:0;background:#F3EEE6;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
 .segs i.on::after{transform:scaleX(1)}
 .vtop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 20px);left:20px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:3}
-.vtop b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.01em}
+.vtop b{font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:640;font-size:21px;line-height:1;letter-spacing:.03em}
 .vlang{display:flex}.vlang button{min-width:44px;height:44px;font-size:13px;font-weight:600;color:rgba(243,238,230,.5)}.vlang button.on{color:#F3EEE6}
 .chap{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:3;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .mob.playing .chap{opacity:0;transform:translateY(14px);pointer-events:none}
 .ix{margin:0 0 10px;font-size:12px;letter-spacing:.12em;color:rgba(243,238,230,.72)}
-.vt{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(46px,14vw,64px);line-height:.95;letter-spacing:-.005em}
+.vt{margin:0;font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:640;font-size:clamp(40px,12vw,58px);line-height:.94;letter-spacing:.005em;text-wrap:balance}
 .vb{margin:12px 0 0;max-width:320px;font-size:16px;line-height:1.45;color:rgba(243,238,230,.86)}
 .vact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
 .mob .vbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#F3EEE6!important;color:#0B1016!important;font-weight:600!important;font-size:15px!important}
@@ -233,16 +243,16 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
 .sheet.off{transform:translateY(105%)}
 .grab{width:40px;height:4px;border-radius:4px;background:rgba(243,238,230,.25);margin:0 auto 14px}
 .vclose{position:absolute;top:10px;right:12px;width:44px;height:44px;display:grid;place-items:center;color:rgba(243,238,230,.8)}
-.sheet h2{margin:6px 0 16px;font-size:34px;line-height:1.05}
+.sheet h2{margin:6px 0 16px;font-size:34px;line-height:.96}
 .vrooms{display:flex;gap:10px;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.vrooms::-webkit-scrollbar{display:none}
 .vrooms button{flex:0 0 46%;scroll-snap-align:start;text-align:left}
 .vrooms img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
-.vrooms b{display:block;margin-top:8px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;line-height:1.15}.vrooms span{font-size:12px;color:#9AA5B1}
+.vrooms b{display:block;margin-top:8px;font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:620;font-size:18px;line-height:1;letter-spacing:.015em}.vrooms span{font-size:12px;color:#9AA5B1}
 .vfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:22px 0 4px;padding-top:18px;border-top:1px solid rgba(243,238,230,.12)}
-.vfacts b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1}.vfacts span{display:block;margin-top:5px;font-size:12.5px;color:#9AA5B1}
+.vfacts b{display:block;font-family:var(--display);font-stretch:var(--cond);font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;font-weight:620;font-size:30px;line-height:1}.vfacts span{display:block;margin-top:5px;font-size:12.5px;color:#9AA5B1}
 .vask{margin:18px 0 16px;font-size:14.5px;line-height:1.5;color:rgba(243,238,230,.8)}
 .vlegal{margin:16px 0 0;font-size:11.5px;line-height:1.5;color:#8893A0}
-.chap.compact .vt{font-size:clamp(42px,12.5vw,56px)}.chap.compact .vb{display:none}.chap.compact .vact{margin-top:16px}
+.chap.compact .vt{font-size:clamp(38px,11vw,52px)}.chap.compact .vb{display:none}.chap.compact .vact{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.vhint svg{animation:none}.chap,.segs i::after,.sheet{transition:none}}
 /* laptops */
 @media (max-width:1500px){
@@ -291,9 +301,9 @@ body:has(#modal:not(.off)) .oc{opacity:0!important;visibility:hidden!important;t
   body:not([data-stop=hero]) .oc{display:none!important}
 }
 
-/* ---- finish: the same hand as the vertical film (warm cream on night blue, serif titles, quiet buttons) */
+/* ---- finish: the same hand as the vertical film (warm cream on night blue, condensed capital titles, quiet buttons) */
 :root{--tx:243,238,230;--glass:rgba(11,16,22,.6);--line:rgba(243,238,230,.18)}
-html,body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html,body{font-family:var(--sans)}
 .pill{text-transform:none;letter-spacing:0;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px rgba(243,238,230,.42)}
 .pill:hover{background:rgba(243,238,230,.12)}
 .pill.fill{background:#F3EEE6;color:#0B1016;box-shadow:none}
@@ -301,15 +311,15 @@ html,body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue
 .tabs{background:rgba(11,16,22,.5)}
 .tabs button{font-weight:500;font-size:14px}
 .tabs button[aria-current=true]{background:#F3EEE6;color:#0B1016}
-.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(58px,5.4vw,104px);line-height:.98;letter-spacing:-.005em}
-.hero h1 b{font-weight:600;font-size:.62em;letter-spacing:.01em;margin-bottom:.1em}.hero h1 span{font-weight:500}
-.stats b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(32px,2.2vw,42px)}
-.strip .nm b,.hp h3,.list h3,.stt h2,.hc b,.lbl b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
-.hp h3{font-size:clamp(30px,2.2vw,42px)}.hc b{font-size:21px}.lbl b{font-size:21px}
+.hero h1{font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:640;font-size:clamp(56px,5.2vw,100px);line-height:.94;letter-spacing:.005em}
+.hero h1 b{font-weight:620;font-size:.5em;letter-spacing:.04em;margin-bottom:.12em}.hero h1 span{font-weight:640}
+.stats b{font-family:var(--display);font-stretch:var(--cond);font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;font-weight:620;font-size:clamp(32px,2.2vw,42px)}
+.strip .nm b,.hp h3,.list h3,.stt h2,.hc b,.lbl b{font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:620;line-height:1;letter-spacing:.01em}
+.hp h3{font-size:clamp(28px,2.1vw,40px)}.hc b{font-size:20px}.lbl b{font-size:20px}
 .hc em{letter-spacing:0;font-weight:500;font-size:12px}
-.strip .nm b{font-size:34px}
+.strip .nm b{font-size:32px}
 .modal .box{background:rgba(11,16,22,.86)}
-.fcard .t b,.fcard .n{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.fcard .t b{font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:620;line-height:1;letter-spacing:.01em}.fcard .n{font-family:var(--display);font-stretch:var(--cond);font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;font-weight:620}.comp b,.list .rowh b{font-family:var(--display);font-stretch:var(--cond);font-variant-numeric:lining-nums tabular-nums;font-synthesis:none}
 .vrooms{scroll-padding-inline:22px}
 body,.mob{font-variant-numeric:lining-nums}
 .tabs{top:50%;transform:translate(-50%,-50%)}
@@ -320,7 +330,7 @@ body:not([data-stop=hero]) .note{top:auto;bottom:10px}
 body.info .note{opacity:0!important;pointer-events:none}
 .hp.info .in{padding:26px 24px 4px}
 .hp.info .tl{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(var(--tx),.12)}
-.hp.info .tl b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,2vw,36px);line-height:1;font-variant-numeric:lining-nums}
+.hp.info .tl b{display:block;font-family:var(--display);font-stretch:var(--cond);font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;font-weight:620;font-size:clamp(28px,2vw,36px);line-height:1}
 .hp.info .tl span{display:block;margin-top:6px;font-size:12.5px;color:rgba(var(--tx),.6)}
 .hp.info .rw{margin-top:22px;border-top:1px solid rgba(var(--tx),.12)}
 .hp.info .rw div{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(var(--tx),.07);font-size:13.5px;line-height:1.45}
@@ -357,7 +367,7 @@ body[data-stop=hero] .hero hr,body[data-stop=hero] .hero .stats{animation:rwFade
 .mob .agl{display:inline;margin:0;font-size:inherit}
 @media (prefers-reduced-motion:reduce){.rw>i,.mob .chap.in .vix,.mob .chap.in .vb,.mob .chap.in .vact,.hero p,.hero #pick,.hero hr,.hero .stats,#cb>button{animation:none!important}}
 .hero .by{margin:0 0 14px;font-size:13px;letter-spacing:.02em;opacity:.8}
-#vtopbar b small{display:block;margin-top:1px;font-family:'DM Sans',system-ui,sans-serif;font-size:11px;font-weight:400;letter-spacing:.02em;opacity:.75}
+#vtopbar b small{display:block;margin-top:3px;font-family:var(--sans);font-stretch:100%;text-transform:none;font-size:11px;font-weight:400;letter-spacing:.02em;opacity:.75}
 body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
 /* the phone's menu: every step one tap away */
 .segs{display:none}
@@ -372,8 +382,8 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
 .mob:not(.ready) .vnav,.mob.playing .vnav{opacity:0;pointer-events:none}
 /* the opening: the title writes itself over the flight */
 .vintro{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 120px);z-index:3;pointer-events:none;opacity:0;transition:opacity .6s ease}
-.vintro small{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:.01em}
-.vintro b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(64px,19vw,88px);line-height:.95}
+.vintro small{display:block;font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:620;font-size:24px;line-height:1;letter-spacing:.04em}
+.vintro b{display:block;font-family:var(--display);font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-weight:640;font-size:clamp(60px,18vw,84px);line-height:.94}
 .mob.intro .vintro{opacity:1}
 .mob.intro .vintro .rw>i{animation:rwUp .9s cubic-bezier(.2,.85,.25,1) both;animation-delay:var(--d,0s)}
 .mob.intro.ready .vintro{opacity:0}
@@ -383,8 +393,6 @@ body[data-stop=hero] .hero .by{animation:rwFade .6s ease both}
 .vwait::after{content:"";position:absolute;inset:0;background:#F3EEE6;transform:scaleX(var(--p,0));transform-origin:left;transition:transform .25s linear}
 .mob.waiting .vwait{opacity:1}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body data-stop="hero">
 <canvas id="c" aria-label="Naga Kiri Villa 15, a tropical pool villa in Lamai, Koh Samui"></canvas>
