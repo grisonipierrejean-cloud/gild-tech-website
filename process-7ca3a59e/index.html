@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* relative paths need the trailing slash */if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<script>/* js: pictures below the first screen wait until they are near. Removed if process.js never runs. */(function(d){d.classList.add('js');setTimeout(function(){if(!window.__gt)d.classList.remove('js')},4000)})(document.documentElement)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>GILD-TECH · From 3D file to photo</title>
+<meta name="description" content="From the developer's 3D file to the photo buyers see: same camera, same walls, same furniture. Drag to compare three rooms of one villa.">
+<meta name="theme-color" content="#0E0D0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From your 3D file to the photo your buyers see">
+<meta property="og:description" content="Same camera, same walls, same furniture. We only add the light, the materials and the life.">
+<meta property="og:image" content="https://gild-tech.com/process-7ca3a59e/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:,">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin-wdth-normal.woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/pool-3d-800.webp 800w, img/pool-3d-1200.webp 1200w, img/pool-3d-1600.webp 1600w" imagesizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="img/pool-photo-800.webp 800w, img/pool-photo-1200.webp 1200w, img/pool-photo-1600.webp 1600w" imagesizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" fetchpriority="high">
+<link rel="stylesheet" href="process.css?v=2">
+<script src="process.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="hdr wrap">
+  <span class="brand">GILD-TECH</span>
+</header>
+
+<main>
+
+<section class="hero wrap" aria-labelledby="h1">
+  <h1 class="h1" id="h1">From your 3D file to the photo your buyers&nbsp;see</h1>
+  <p class="lede">Same camera, same walls, same furniture. We only add the light, the materials and the life.</p>
+</section>
+
+<section class="pairs" aria-label="Three rooms of one villa, before and after">
+
+  <figure class="pair" id="pair-pool">
+    <div class="cmp" data-intro style="--op:58% 50%">
+      <img class="cmp-after" src="img/pool-photo-1200.webp" srcset="img/pool-photo-800.webp 800w, img/pool-photo-1200.webp 1200w, img/pool-photo-1600.webp 1600w" sizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" width="1600" height="900" alt="Pool terrace, the finished photo at blue hour" fetchpriority="high" draggable="false">
+      <div class="cmp-before"><img src="img/pool-3d-1200.webp" srcset="img/pool-3d-800.webp 800w, img/pool-3d-1200.webp 1200w, img/pool-3d-1600.webp 1600w" sizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" width="1600" height="900" alt="Pool terrace, the developer's 3D file" fetchpriority="high" draggable="false"></div>
+      <span class="cmp-tag cmp-tag-l" aria-hidden="true">3D file</span>
+      <span class="cmp-tag cmp-tag-r" aria-hidden="true">Photo</span>
+      <input class="cmp-range" type="range" min="0" max="100" step="1" value="50" aria-label="Pool terrace: move the line between the 3D file and the photo" aria-valuetext="Half 3D file, half photo">
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-handle"><svg width="22" height="12" viewBox="0 0 22 12"><path d="M6 1 L1 6 L6 11 M16 1 L21 6 L16 11" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></span></span>
+    </div>
+    <figcaption class="pair-cap">
+      <span class="pair-name">Pool terrace</span>
+      <span class="switch" role="group" aria-label="Light in the photo" data-day="img/pool-day-800.webp 800w, img/pool-day-1200.webp 1200w, img/pool-day-1600.webp 1600w" data-day-src="img/pool-day-1200.webp" data-day-alt="Pool terrace, the finished photo by day">
+        <button type="button" aria-pressed="true" data-light="blue">Blue hour</button><button type="button" aria-pressed="false" data-light="day">Day</button>
+      </span>
+    </figcaption>
+  </figure>
+
+  <figure class="pair" id="pair-living">
+    <div class="cmp" data-defer style="--op:44% 50%">
+      <img class="cmp-after" src="img/living-photo-1200.webp" srcset="img/living-photo-800.webp 800w, img/living-photo-1200.webp 1200w, img/living-photo-1600.webp 1600w" sizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" width="1600" height="900" alt="Living room, the finished photo at blue hour" loading="lazy" decoding="async" draggable="false">
+      <div class="cmp-before"><img src="img/living-3d-1200.webp" srcset="img/living-3d-800.webp 800w, img/living-3d-1200.webp 1200w, img/living-3d-1600.webp 1600w" sizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" width="1600" height="900" alt="Living room, the developer's 3D file" loading="lazy" decoding="async" draggable="false"></div>
+      <span class="cmp-tag cmp-tag-l" aria-hidden="true">3D file</span>
+      <span class="cmp-tag cmp-tag-r" aria-hidden="true">Photo</span>
+      <input class="cmp-range" type="range" min="0" max="100" step="1" value="50" aria-label="Living room: move the line between the 3D file and the photo" aria-valuetext="Half 3D file, half photo">
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-handle"><svg width="22" height="12" viewBox="0 0 22 12"><path d="M6 1 L1 6 L6 11 M16 1 L21 6 L16 11" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></span></span>
+    </div>
+    <figcaption class="pair-cap"><span class="pair-name">Living room</span></figcaption>
+  </figure>
+
+  <figure class="pair" id="pair-suite">
+    <div class="cmp" data-defer style="--op:46% 50%">
+      <img class="cmp-after" src="img/suite-photo-1200.webp" srcset="img/suite-photo-800.webp 800w, img/suite-photo-1200.webp 1200w, img/suite-photo-1600.webp 1600w" sizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" width="1600" height="900" alt="Master suite, the finished photo at blue hour" loading="lazy" decoding="async" draggable="false">
+      <div class="cmp-before"><img src="img/suite-3d-1200.webp" srcset="img/suite-3d-800.webp 800w, img/suite-3d-1200.webp 1200w, img/suite-3d-1600.webp 1600w" sizes="(max-width: 599px) 134vw, (max-width: 1439px) calc(100vw - 64px), 1312px" width="1600" height="900" alt="Master suite, the developer's 3D file" loading="lazy" decoding="async" draggable="false"></div>
+      <span class="cmp-tag cmp-tag-l" aria-hidden="true">3D file</span>
+      <span class="cmp-tag cmp-tag-r" aria-hidden="true">Photo</span>
+      <input class="cmp-range" type="range" min="0" max="100" step="1" value="50" aria-label="Master suite: move the line between the 3D file and the photo" aria-valuetext="Half 3D file, half photo">
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-handle"><svg width="22" height="12" viewBox="0 0 22 12"><path d="M6 1 L1 6 L6 11 M16 1 L21 6 L16 11" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></span></span>
+    </div>
+    <figcaption class="pair-cap"><span class="pair-name">Master suite</span></figcaption>
+  </figure>
+
+</section>
+
+<section class="get wrap" aria-labelledby="h-get">
+  <div class="get-txt">
+    <h2 class="h2" id="h-get">What you get from the same work</h2>
+    <ul class="get-list">
+      <li>Photos for the brochure and the website</li>
+      <li>A launch film</li>
+      <li>Vertical cuts for social media</li>
+      <li>A 3D tour on the phone, where buyers lift the roof and step into each room</li>
+    </ul>
+  </div>
+  <figure class="get-fig" data-defer>
+    <img src="img/roof-v-800.webp" srcset="img/roof-v-800.webp 800w, img/roof-v-1080.webp 1080w" sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 899px) 560px, 36vw" width="1080" height="1350" alt="The same villa in the 3D tour, seen from above with the roof lifted at night" loading="lazy" decoding="async">
+  </figure>
+  <a class="btn btn-line btn-go" href="/villa-prakai-7ca3a59e/"><span>See the full villa tour</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4 9 L14 9 M10 5 L14 9 L10 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+</section>
+
+<section class="offer" aria-labelledby="h-offer">
+  <div class="offer-in wrap">
+    <h2 class="h2" id="h-offer">Try one villa</h2>
+    <div class="offer-body">
+      <p class="offer-lede">Your villa with two rooms to step into, at day and at blue hour, plus two vertical cuts for social media, on a link that works on any phone, in 7&nbsp;days.</p>
+      <p class="price"><span class="price-v">490</span> <span class="price-u">USD</span></p>
+      <p class="offer-terms">If you go ahead with the full project within 30&nbsp;days, it counts toward the first payment.</p>
+      <div class="contact">
+        <a class="btn btn-dark" href="mailto:ops@gild-tech.com?subject=Try%20one%20villa">Email us</a>
+        <a class="mail" href="mailto:ops@gild-tech.com?subject=Try%20one%20villa">ops@gild-tech.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>Artist's impressions made from a 3D model. Concept project by GILD-TECH, shown as an example.</p>
+</footer>
+
+</body>
+</html>
